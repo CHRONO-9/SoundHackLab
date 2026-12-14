@@ -86,10 +86,7 @@
         英語でコード進行を「Chord Progression」と呼びます。Progression とは「前進・物語の進展」という意味。たった3〜4個のコードの並びが時代や国境を超えて何万もの名曲の背骨になっているのは、Level 2 で学んだ倍音やトライトーンの引力が、そのまま人間の感情の呼吸と重なっているからなのです。
       </div>
 
-      <div class="step-nav">
-        <a href="article-28.html">← Level 2 最終回：転回形と声部連結へ戻る</a>
-        <a href="article-6.html">次の公開ステップ（Level 4）：ドラムの「合いの手」入門 →</a>
-      </div>
+      <div class="related-nav" id="related-nav"></div>
     </article>
   </main>
 
@@ -125,8 +122,10 @@
     </div>
   </div>
 
+  <script src="js/articles-data.js"></script>
   <script src="js/piano-dock.js"></script>
   <script>
+    initRelatedNav('column-2');
     function playStoryProgression() {
       const seq = [
         { notes: ['E4','G4','C5'], label: '1. 出発（C）：明るい日差しの中を歩き出す' },

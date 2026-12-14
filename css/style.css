@@ -1080,6 +1080,81 @@ a.column-strip .column-strip-badge {
 
 .step-nav a:hover { text-decoration: underline; }
 
+/* Dynamic Related Navigation (Prerequisites + Related Topics) */
+.related-nav {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.related-group-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.related-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink-primary);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.related-card-meta {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.related-card-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.45;
+}
+
+.related-footer-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 8px;
+  font-size: 0.86rem;
+}
+
+.related-footer-links a {
+  color: var(--ink-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.related-footer-links a:hover {
+  text-decoration: underline;
+}
+
 /* Fixed Piano Dock */
 .piano-dock {
   position: fixed;

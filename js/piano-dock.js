@@ -318,8 +318,60 @@
     }
   });
 
+  // Shared Related Navigation Renderer (Prerequisites + Related Topics)
+  window.initRelatedNav = function (itemId) {
+    if (!itemId) return;
+    const allItems = [
+      ...(window.SOUNDHACK_ARTICLES || []),
+      ...(window.SOUNDHACK_COLUMNS || [])
+    ];
+    if (allItems.length === 0) return;
+
+    const byId = new Map(allItems.map(item => [item.id, item]));
+    const current = byId.get(itemId);
+    const target = document.getElementById('related-nav') || document.querySelector('.article-body .step-nav');
+    if (!target) return;
+
+    function renderGroup(label, ids) {
+      const resolved = (ids || []).map(id => byId.get(id)).filter(item => item && item.url);
+      if (resolved.length === 0) return '';
+      const cards = resolved.map(item => `
+        <a href="${item.url}" class="related-card">
+          <span class="related-card-meta">${item.levelLabel}</span>
+          <span class="related-card-title">${item.title}</span>
+        </a>
+      `).join('');
+      return `
+        <div class="related-group">
+          <div class="related-group-label">${label}</div>
+          <div class="related-grid">${cards}</div>
+        </div>
+      `;
+    }
+
+    const prereqHtml = current ? renderGroup('前提となる記事（PREREQUISITES）', current.prereq) : '';
+    const relatedHtml = current ? renderGroup('関連・次に広げる記事（RELATED TOPICS）', current.related) : '';
+
+    const container = document.createElement('div');
+    container.className = 'related-nav';
+    container.id = 'related-nav';
+    container.innerHTML = `
+      ${prereqHtml}
+      ${relatedHtml}
+      <div class="related-footer-links">
+        <a href="index.html">← 記事一覧（TOP）へ戻る</a>
+        <a href="columns.html">読み物コラム一覧 →</a>
+      </div>
+    `;
+    target.replaceWith(container);
+  };
+
   // Shared Learning Progress Helper for Article Pages
   window.initArticleProgress = function (articleId) {
+    if (typeof window.initRelatedNav === 'function') {
+      window.initRelatedNav(articleId);
+    }
+
     const STORAGE_KEY = 'soundhack_done_articles';
     const missionBox = document.querySelector('.mission-strip');
     if (!missionBox || !articleId) return;
@@ -337,7 +389,7 @@
     function render() {
       const done = getSet().has(articleId);
       btn.className = done ? 'check-btn done' : 'check-btn';
-      btn.textContent = done ? '✓ このステップを習得済み' : 'このステップを習得済みにする';
+      btn.textContent = done ? '✓ この記事を習得済み' : 'この記事を習得済みにする';
     }
 
     btn.onclick = function () {

@@ -44,6 +44,40 @@ foreach ($file in $htmlFiles) {
     if ($content -match '\{\{[A-Z0-9_]+\}\}') {
         $errors += "$($file.Name): Unreplaced template placeholder found"
     }
+    if ($file.Name -match '^(article-\d+|column-\d+)\.html$') {
+        if ($content -notmatch 'js/articles-data\.js') {
+            $errors += "$($file.Name): Missing js/articles-data.js script"
+        }
+        if ($content -notmatch 'id="related-nav"') {
+            $errors += "$($file.Name): Missing #related-nav element"
+        }
+    }
+}
+
+# Check articles-data.js link integrity if node is available
+if (Get-Command node -ErrorAction SilentlyContinue) {
+    $dataCheck = node -e "
+      const fs = require('fs');
+      const window = {};
+      eval(fs.readFileSync('js/articles-data.js', 'utf8'));
+      const all = [...(window.SOUNDHACK_ARTICLES || []), ...(window.SOUNDHACK_COLUMNS || [])];
+      const ids = new Set(all.map(x => x.id));
+      const bad = [];
+      for (const item of all) {
+        for (const key of ['prereq', 'related']) {
+          for (const ref of (item[key] || [])) {
+            if (!ids.has(ref)) bad.push(item.id + '.' + key + ' -> ' + ref);
+            if (ref === item.id) bad.push(item.id + '.' + key + ' -> self');
+          }
+        }
+        if (item.url && !fs.existsSync(item.url)) bad.push(item.id + ' missing file ' + item.url);
+      }
+      if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
+      console.log('articles-data.js OK (' + all.length + ' items)');
+    " 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        $errors += "articles-data.js integrity check failed: $dataCheck"
+    }
 }
 
 if ($errors.Count -eq 0) {
