@@ -55,6 +55,14 @@
       <div class="next-step-card" id="next-step-card"></div>
     </div>
 
+    <div class="latest-panel" id="latest-panel">
+      <div class="latest-header">
+        <span class="latest-label">LATEST ARTICLES</span>
+        <span class="latest-sub">新着記事・コラム</span>
+      </div>
+      <div class="latest-list" id="latest-list"></div>
+    </div>
+
     <div class="finder-tabs" id="finder-tabs">
       <button class="finder-tab active" data-level="all" onclick="filterArticles('all', this)">すべて表示</button>
       <button class="finder-tab" data-level="lv1" onclick="filterArticles('lv1', this)">Level 1：基礎知識</button>
@@ -264,7 +272,42 @@
       renderArticles(currentFilter);
     };
 
+    function renderLatestArticles() {
+      const container = document.getElementById('latest-list');
+      if (!container) return;
+
+      const articles = [...(window.SOUNDHACK_ARTICLES || [])].sort((a, b) => {
+        const numA = parseInt((a.id.match(/\d+/) || [0])[0], 10);
+        const numB = parseInt((b.id.match(/\d+/) || [0])[0], 10);
+        return numB - numA;
+      });
+
+      const latestItems = [
+        {
+          url: 'column-1.html',
+          badge: 'NEW · COLUMN',
+          title: '「音を追う耳」から「響きを味わう耳」へ — Level 1→2 橋渡しコラム'
+        },
+        ...articles.slice(0, 2).map(a => ({
+          url: a.url,
+          badge: `NEW · ${a.step}`,
+          title: a.title
+        }))
+      ];
+
+      container.innerHTML = latestItems.map(item => `
+        <a href="${item.url}" class="latest-item">
+          <div class="latest-item-main">
+            <span class="latest-badge">${item.badge}</span>
+            <span class="latest-item-title">${item.title}</span>
+          </div>
+          <span class="latest-item-arrow">読む →</span>
+        </a>
+      `).join('');
+    }
+
     updateTabCounts();
+    renderLatestArticles();
     renderArticles(currentFilter);
   </script>
 </body>
