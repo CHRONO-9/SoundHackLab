@@ -18,6 +18,7 @@
       </div>
       <nav class="nav-links">
         <a href="index.html" style="color:var(--ink-primary); font-weight:700;">Articles</a>
+        <a href="columns.html">Columns</a>
         <a href="lesson.html">Lesson</a>
       </nav>
     </div>
@@ -71,13 +72,14 @@
       <button class="finder-tab" data-level="lv4" onclick="filterArticles('lv4', this)">Level 4：アンサンブル</button>
       <button class="finder-tab" data-level="lv5" onclick="filterArticles('lv5', this)">Level 5：アレンジ</button>
       <button class="finder-tab" data-level="goal" onclick="filterArticles('goal', this)">Goal：アドリブ・作曲</button>
+      <button class="finder-tab" data-level="column" onclick="filterArticles('column', this)">読み物コラム</button>
     </div>
 
     <div class="article-index-list" id="article-index-list"></div>
 
     <div class="section-head" id="columns" style="margin-top: 40px;">
       <h2>読み物コラム</h2>
-      <span class="section-num">BRIDGE COLUMNS</span>
+      <a href="columns.html" class="section-num" style="color:var(--ink-primary); text-decoration:none; font-weight:700;">コラム一覧ページへ →</a>
     </div>
 
     <div class="column-list">
@@ -146,12 +148,15 @@
 
     function updateTabCounts() {
       const articles = window.SOUNDHACK_ARTICLES || [];
+      const columns = (window.SOUNDHACK_COLUMNS || []).filter(c => c.status === 'published');
       document.querySelectorAll('#finder-tabs .finder-tab').forEach(btn => {
         const level = btn.dataset.level;
         if (!level) return;
         const count = level === 'all'
           ? articles.length
-          : articles.filter(a => a.level === level).length;
+          : level === 'column'
+            ? columns.length
+            : articles.filter(a => a.level === level).length;
 
         let badge = btn.querySelector('.tab-count');
         if (!badge) {
@@ -206,6 +211,44 @@
       const container = document.getElementById('article-index-list');
       const doneSet = getDoneSet();
       const nextId = renderProgressAndNext(doneSet);
+
+      if (filterLevel === 'column') {
+        const cols = window.SOUNDHACK_COLUMNS || [];
+        const rows = cols.map(c => {
+          if (c.status === 'published' && c.url) {
+            return `
+              <a href="${c.url}" class="index-bridge-row" style="text-decoration:none;">
+                <div class="index-bridge-badge">${c.badge}</div>
+                <div class="index-content">
+                  <span class="index-bridge-meta">${c.levelLabel}</span>
+                  <span class="index-bridge-title">${c.title}</span>
+                  <div class="index-practice">${c.summary}</div>
+                </div>
+                <span class="index-bridge-cta">コラムを読む →</span>
+              </a>
+            `;
+          }
+          return `
+            <div class="index-row" style="cursor:default; opacity:0.65;">
+              <div class="index-step">${c.badge}</div>
+              <div class="index-content">
+                <span class="index-meta">${c.levelLabel}</span>
+                <div class="index-title">${c.title}</div>
+                <div class="index-practice">${c.summary}</div>
+              </div>
+              <span style="font-size:0.76rem; color:var(--ink-muted); white-space:nowrap;">準備中</span>
+            </div>
+          `;
+        }).join('');
+        container.innerHTML = rows + `
+          <a href="columns.html" class="index-row" style="text-decoration:none; justify-content:space-between; display:flex;">
+            <div class="index-title" style="font-size:0.88rem; color:var(--ink-secondary);">読み物コラム専用ページで一覧を見る</div>
+            <span class="index-bridge-cta">columns.html へ →</span>
+          </a>
+        `;
+        return;
+      }
+
       const items = (window.SOUNDHACK_ARTICLES || []).filter(a => filterLevel === 'all' || a.level === filterLevel);
 
       if (items.length === 0) {

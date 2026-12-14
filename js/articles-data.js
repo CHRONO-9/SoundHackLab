@@ -156,3 +156,27 @@ window.SOUNDHACK_ARTICLES = [
     practice: "練習：合いの手ありのビートを聴きながら2〜3音でリズムの隙間を弾く"
   }
 ];
+
+/**
+ * SoundHack Lab — Bridge & Feature Columns Master Data
+ */
+window.SOUNDHACK_COLUMNS = [
+  {
+    id: "column-1",
+    badge: "COL 01",
+    url: "column-1.html",
+    levelLabel: "BRIDGE COLUMN 01 / LEVEL 01 → 02",
+    title: "「音を追う耳」から「響きを味わう耳」へ",
+    summary: "Level 2へ進む前のひと休み：1音ずつ追う体験から、重なりを味わう耳へ",
+    status: "published"
+  },
+  {
+    id: "column-flute",
+    badge: "COL",
+    url: null,
+    levelLabel: "BRIDGE COLUMN / LEVEL 03 → 04（準備中）",
+    title: "フルートから学ぶ「息と歌心」— 倍音の体感と単旋律の表情づけ",
+    summary: "呼吸と間（ま）が音楽に命を吹き込む仕組みを読み解くコラム（順次公開予定）",
+    status: "upcoming"
+  }
+];
