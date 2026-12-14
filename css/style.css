@@ -1155,6 +1155,14 @@ a.column-strip .column-strip-badge {
   text-decoration: underline;
 }
 
+.score-img {
+  display: block;
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  margin: 4px auto 8px;
+}
+
 /* Fixed Piano Dock */
 .piano-dock {
   position: fixed;
