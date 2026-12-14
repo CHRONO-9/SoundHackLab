@@ -25,6 +25,29 @@ from playwright.sync_api import sync_playwright
 SAMPLE_RATE = 44100
 DEFAULT_VOICE = "ja-JP-NanamiNeural"
 
+# Reading overrides so TTS never misreads 「分音符 / 分休符」 as 「ふん (minutes)」
+PRONUNCIATION_MAP = [
+    ("三十二分音符", "さんじゅうにぶんおんぷ"),
+    ("三十二分休符", "さんじゅうにぶんきゅうふ"),
+    ("十六分音符", "じゅうろくぶんおんぷ"),
+    ("十六分休符", "じゅうろくぶんきゅうふ"),
+    ("八分音符", "はちぶんおんぷ"),
+    ("八分休符", "はちぶんきゅうふ"),
+    ("四分音符", "しぶんおんぷ"),
+    ("四分休符", "しぶんきゅうふ"),
+    ("二分音符", "にぶんおんぷ"),
+    ("二分休符", "にぶんきゅうふ"),
+    ("一分音符", "いちぶんおんぷ"),
+    ("一分休符", "いちぶんきゅうふ"),
+]
+
+
+def normalize_narration_for_tts(text: str) -> str:
+    """Apply musical pronunciation rules before sending text to TTS."""
+    for src, reading in PRONUNCIATION_MAP:
+        text = text.replace(src, reading)
+    return text
+
 NOTE_FREQS = {
     "C3": 130.81, "D3": 146.83, "E3": 164.81, "F3": 174.61, "G3": 196.00, "A3": 220.00, "B3": 246.94,
     "C4": 261.63, "C#4": 277.18, "Db4": 277.18, "D4": 293.66, "D#4": 311.13, "Eb4": 311.13,
@@ -166,6 +189,7 @@ def tts_to_wav(
     text: str, out_wav: Path, ffmpeg_exe: str, voice: str = DEFAULT_VOICE, engine: str = "edge", speaker_id: int = 0
 ) -> np.ndarray:
     """Generate Japanese narration WAV via edge-tts or local VOICEVOX/AivisSpeech API."""
+    text = normalize_narration_for_tts(text)
     if engine in ("voicevox", "aivis"):
         import urllib.parse
         import urllib.request
