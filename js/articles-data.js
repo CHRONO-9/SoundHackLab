@@ -111,56 +111,47 @@ window.SOUNDHACK_ARTICLES = [
     practice: "練習：1・2・3 → 1・2・3・4・5 の親指くぐりを滑らかに動かす"
   },
   {
-    id: "article-15",
-    step: "#13",
-    url: "article-15.html",
-    level: "lv1",
-    levelLabel: "#13 / LEVEL 01 / FOUNDATION FINAL",
-    title: "【Level 1 修了】初めての1曲を奏でる ＆ 「耳で音を探す」基礎ワーク",
-    practice: "練習：課題メロディを強弱つきで弾き、2音チャレンジで音を探す"
-  },
-  {
     id: "article-1",
-    step: "#14",
+    step: "#13",
     url: "article-1.html",
     level: "lv2",
-    levelLabel: "#14 / LEVEL 02 / MECHANISM",
+    levelLabel: "#13 / LEVEL 02 / MECHANISM",
     title: "なぜ「ドとソ」は美しいのか？ピタゴラスが見つけた『2：3』の魔法",
     practice: "練習：どの音からでも1度と5度（完全5度）を押さえる"
   },
   {
     id: "article-4",
-    step: "#15",
+    step: "#14",
     url: "article-4.html",
     level: "lv2",
-    levelLabel: "#15 / LEVEL 02 / MECHANISM",
+    levelLabel: "#14 / LEVEL 02 / MECHANISM",
     title: "固定ド・移動ド・度数 — 「響きの関係」を数字で捉える",
     practice: "練習：キーを変えても1・3・5度の明るい響きを見つけられる"
   },
   {
     id: "article-5",
-    step: "#16",
+    step: "#15",
     url: "article-5.html",
     level: "lv2",
-    levelLabel: "#16 / LEVEL 02 / MECHANISM",
+    levelLabel: "#15 / LEVEL 02 / MECHANISM",
     title: "明るい音と暗い音 — たった1音（3度）の違いで表情が変わる仕組み",
     practice: "練習：3度の音を半音上下させてメジャーとマイナーを弾き分ける"
   },
   {
     id: "article-8",
-    step: "#17",
+    step: "#16",
     url: "article-8.html",
     level: "lv2",
-    levelLabel: "#17 / LEVEL 02 / MECHANISM",
+    levelLabel: "#16 / LEVEL 02 / MECHANISM",
     title: "スケールの組み立て方 — 「全・全・半・全・全・全・半」の法則",
     practice: "練習：レ（D）から同じ歩幅でDメジャースケールを組み立てて弾く"
   },
   {
     id: "article-6",
-    step: "#18",
+    step: "#17",
     url: "article-6.html",
     level: "lv4",
-    levelLabel: "#18 / LEVEL 04 / ENSEMBLE",
+    levelLabel: "#17 / LEVEL 04 / ENSEMBLE",
     title: "ドラムの「合いの手」入門 — 会話の相槌のように音楽を色付ける仕組み",
     practice: "練習：合いの手ありのビートを聴きながら2〜3音でリズムの隙間を弾く"
   }
