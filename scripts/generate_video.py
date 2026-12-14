@@ -70,7 +70,7 @@ def synth_intro_jingle() -> np.ndarray:
     return np.clip(buf, -0.9, 0.9)
 
 
-def synth_ambient_bgm(total_sec: float) -> np.ndarray:
+def synth_ambient_bgm(total_sec: float, gain: float = 0.13) -> np.ndarray:
     """Synthesize a soft, warm electric-piano chord loop (Cmaj7 -> Am7 -> Fmaj7 -> G6)."""
     prog = [
         ["C3", "E4", "G4", "B4"],
@@ -91,7 +91,7 @@ def synth_ambient_bgm(total_sec: float) -> np.ndarray:
         for nname in chord:
             freq = NOTE_FREQS[nname]
             chord_sig += np.sin(2 * math.pi * freq * t) + 0.18 * np.sin(2 * math.pi * freq * 2 * t)
-        chord_sig = (chord_sig / len(chord)) * env * 0.055
+        chord_sig = (chord_sig / len(chord)) * env * gain
         end = min(loop_n, start + len(chord_sig))
         loop_buf[start:end] += chord_sig[: end - start]
 
@@ -157,13 +157,37 @@ def read_wav_mono(path: Path) -> np.ndarray:
         return arr
 
 
-async def _edge_tts_save(text: str, mp3_path: Path, voice: str, rate: str = "+0%") -> None:
-    communicate = edge_tts.Communicate(text, voice=voice, rate=rate)
+async def _edge_tts_save(text: str, mp3_path: Path, voice: str, rate: str = "-4%", pitch: str = "-2Hz") -> None:
+    communicate = edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch)
     await communicate.save(str(mp3_path))
 
 
-def tts_to_wav(text: str, out_wav: Path, ffmpeg_exe: str, voice: str = DEFAULT_VOICE) -> np.ndarray:
-    """Generate natural Japanese narration WAV via edge-tts neural voice."""
+def tts_to_wav(
+    text: str, out_wav: Path, ffmpeg_exe: str, voice: str = DEFAULT_VOICE, engine: str = "edge", speaker_id: int = 0
+) -> np.ndarray:
+    """Generate Japanese narration WAV via edge-tts or local VOICEVOX/AivisSpeech API."""
+    if engine in ("voicevox", "aivis"):
+        import urllib.parse
+        import urllib.request
+
+        base_url = "http://127.0.0.1:10101" if engine == "aivis" else "http://127.0.0.1:50021"
+        q_url = f"{base_url}/audio_query?text={urllib.parse.quote(text)}&speaker={speaker_id}"
+        req = urllib.request.Request(q_url, method="POST")
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            query_json = resp.read()
+        s_url = f"{base_url}/synthesis?speaker={speaker_id}"
+        s_req = urllib.request.Request(
+            s_url, data=query_json, headers={"Content-Type": "application/json"}, method="POST"
+        )
+        raw_wav = out_wav.with_suffix(".raw.wav")
+        with urllib.request.urlopen(s_req, timeout=30) as resp:
+            raw_wav.write_bytes(resp.read())
+        subprocess.run(
+            [ffmpeg_exe, "-y", "-i", str(raw_wav), "-ar", str(SAMPLE_RATE), "-ac", "1", str(out_wav)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        return read_wav_mono(out_wav)
+
     raw_mp3 = out_wav.with_suffix(".mp3")
     asyncio.run(_edge_tts_save(text, raw_mp3, voice=voice))
     subprocess.run(
@@ -371,7 +395,15 @@ def make_still_clip(ffmpeg_exe: str, png_path: Path, dur_sec: float, out_mp4: Pa
     )
 
 
-def generate_video(script_path: Path, output_path: Path, project_root: Path, voice: str = DEFAULT_VOICE) -> None:
+def generate_video(
+    script_path: Path,
+    output_path: Path,
+    project_root: Path,
+    voice: str = DEFAULT_VOICE,
+    tts_engine: str = "edge",
+    speaker_id: int = 0,
+    bgm_gain: float = 0.13,
+) -> None:
     data = json.loads(script_path.read_text(encoding="utf-8"))
     scenes = data.get("scenes", [])
     if not scenes:
@@ -387,12 +419,19 @@ def generate_video(script_path: Path, output_path: Path, project_root: Path, voi
         duck_ranges = []
         cursor_sec = 0.0
 
-        # 1. Generate all neural TTS narration tracks before starting Playwright
+        # 1. Generate all narration tracks before starting Playwright
         narration_tracks = []
         for idx, scene in enumerate(scenes, start=1):
             narration_wav = tmp_dir / f"narration_{idx:02d}.wav"
             narration_tracks.append(
-                tts_to_wav(scene.get("narration", ""), narration_wav, ffmpeg_exe, voice=voice)
+                tts_to_wav(
+                    scene.get("narration", ""),
+                    narration_wav,
+                    ffmpeg_exe,
+                    voice=voice,
+                    engine=tts_engine,
+                    speaker_id=speaker_id,
+                )
             )
 
         with sync_playwright() as p:
@@ -483,7 +522,7 @@ def generate_video(script_path: Path, output_path: Path, project_root: Path, voi
 
         # 4. Mix foreground audio + ducked ambient BGM
         fg_audio = np.concatenate(audio_segments)
-        bgm = synth_ambient_bgm(len(fg_audio) / SAMPLE_RATE)
+        bgm = synth_ambient_bgm(len(fg_audio) / SAMPLE_RATE, gain=bgm_gain)
         for s_sec, e_sec in duck_ranges:
             s_i = max(0, int(s_sec * SAMPLE_RATE))
             e_i = min(len(bgm), int(e_sec * SAMPLE_RATE))
@@ -518,7 +557,18 @@ if __name__ == "__main__":
     parser.add_argument("script", type=Path, help="Path to scene JSON script")
     parser.add_argument("-o", "--output", type=Path, required=True, help="Output MP4 path")
     parser.add_argument("--voice", default=DEFAULT_VOICE, help="edge-tts voice (e.g. ja-JP-NanamiNeural, ja-JP-KeitaNeural)")
+    parser.add_argument("--tts-engine", default="edge", choices=["edge", "voicevox", "aivis"], help="TTS engine")
+    parser.add_argument("--speaker-id", type=int, default=0, help="Speaker ID for voicevox/aivis")
+    parser.add_argument("--bgm-gain", type=float, default=0.13, help="Ambient BGM volume (default: 0.13)")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
-    generate_video(args.script, args.output, root, voice=args.voice)
+    generate_video(
+        args.script,
+        args.output,
+        root,
+        voice=args.voice,
+        tts_engine=args.tts_engine,
+        speaker_id=args.speaker_id,
+        bgm_gain=args.bgm_gain,
+    )
     print(f"Generated: {args.output}")
