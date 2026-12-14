@@ -5,20 +5,22 @@ generates Japanese narration via Windows SAPI, and assembles MP4 via FFmpeg.
 """
 
 import argparse
+import asyncio
 import base64
 import json
 import math
-import os
 import subprocess
 import tempfile
 import wave
 from pathlib import Path
 
+import edge_tts
 import imageio_ffmpeg
 import numpy as np
 from playwright.sync_api import sync_playwright
 
 SAMPLE_RATE = 44100
+DEFAULT_VOICE = "ja-JP-NanamiNeural"
 
 NOTE_FREQS = {
     "C3": 130.81, "D3": 146.83, "E3": 164.81, "F3": 174.61, "G3": 196.00, "A3": 220.00, "B3": 246.94,
@@ -96,26 +98,17 @@ def read_wav_mono(path: Path) -> np.ndarray:
         return arr
 
 
-def tts_to_wav(text: str, out_wav: Path, ffmpeg_exe: str, rate: int = 1) -> np.ndarray:
-    """Generate Japanese narration WAV using Windows SAPI and resample to 44.1kHz."""
-    raw_wav = out_wav.with_suffix(".raw.wav")
-    ps_script = f"""
-Add-Type -AssemblyName System.Speech
-$s = New-Object System.Speech.Synthesis.SpeechSynthesizer
-try {{ $s.SelectVoice('Microsoft Haruka Desktop') }} catch {{}}
-$s.Rate = {rate}
-$s.SetOutputToWaveFile('{str(raw_wav).replace("'", "''")}')
-$s.Speak(@'
-{text}
-'@)
-$s.Dispose()
-"""
+async def _edge_tts_save(text: str, mp3_path: Path, voice: str, rate: str = "+0%") -> None:
+    communicate = edge_tts.Communicate(text, voice=voice, rate=rate)
+    await communicate.save(str(mp3_path))
+
+
+def tts_to_wav(text: str, out_wav: Path, ffmpeg_exe: str, voice: str = DEFAULT_VOICE) -> np.ndarray:
+    """Generate natural Japanese narration WAV via edge-tts neural voice."""
+    raw_mp3 = out_wav.with_suffix(".mp3")
+    asyncio.run(_edge_tts_save(text, raw_mp3, voice=voice))
     subprocess.run(
-        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps_script],
-        check=True,
-    )
-    subprocess.run(
-        [ffmpeg_exe, "-y", "-i", str(raw_wav), "-ar", str(SAMPLE_RATE), "-ac", "1", str(out_wav)],
+        [ffmpeg_exe, "-y", "-i", str(raw_mp3), "-ar", str(SAMPLE_RATE), "-ac", "1", str(out_wav)],
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
@@ -205,7 +198,7 @@ def build_slide_html(scene: dict, project_root: Path, index: int, total: int) ->
 </html>"""
 
 
-def generate_video(script_path: Path, output_path: Path, project_root: Path) -> None:
+def generate_video(script_path: Path, output_path: Path, project_root: Path, voice: str = DEFAULT_VOICE) -> None:
     data = json.loads(script_path.read_text(encoding="utf-8"))
     scenes = data.get("scenes", [])
     if not scenes:
@@ -218,6 +211,14 @@ def generate_video(script_path: Path, output_path: Path, project_root: Path) -> 
         tmp_dir = Path(tmp)
         clip_paths = []
 
+        # Generate all neural TTS narration tracks before starting Playwright's event loop
+        narration_tracks = []
+        for idx, scene in enumerate(scenes, start=1):
+            narration_wav = tmp_dir / f"narration_{idx:02d}.wav"
+            narration_tracks.append(
+                tts_to_wav(scene.get("narration", ""), narration_wav, ffmpeg_exe, voice=voice)
+            )
+
         with sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": 1920, "height": 1080})
@@ -228,8 +229,7 @@ def generate_video(script_path: Path, output_path: Path, project_root: Path) -> 
                 page.set_content(html, wait_until="load")
                 page.screenshot(path=str(slide_png))
 
-                narration_wav = tmp_dir / f"narration_{idx:02d}.wav"
-                narration_samples = tts_to_wav(scene.get("narration", ""), narration_wav, ffmpeg_exe)
+                narration_samples = narration_tracks[idx - 1]
 
                 chunks = [np.zeros(int(SAMPLE_RATE * 0.25), dtype=np.float64), narration_samples]
                 if scene.get("audio_demo"):
@@ -281,7 +281,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("script", type=Path, help="Path to scene JSON script")
     parser.add_argument("-o", "--output", type=Path, required=True, help="Output MP4 path")
+    parser.add_argument("--voice", default=DEFAULT_VOICE, help="edge-tts voice (e.g. ja-JP-NanamiNeural, ja-JP-KeitaNeural)")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
-    generate_video(args.script, args.output, root)
+    generate_video(args.script, args.output, root, voice=args.voice)
     print(f"Generated: {args.output}")
