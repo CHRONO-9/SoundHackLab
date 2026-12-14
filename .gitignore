@@ -3,3 +3,6 @@ Thumbs.db
 *.tmp
 *.log
 node_modules/
+
+# Generated explainer videos (upload to YouTube, keep scripts in git)
+videos/*.mp4

@@ -1,0 +1,47 @@
+{
+  "id": "article-2",
+  "title": "初心者のための譜面の読み方 — まずは覚える最小限の基礎",
+  "scenes": [
+    {
+      "kicker": "LEVEL 01 / FOUNDATION",
+      "heading": "譜面は「全部暗記」しなくていい！",
+      "body_html": "五線譜は<strong>「音の高さの階段」</strong>と<strong>「長さのルール」</strong>の2つだけ押さえれば、すぐに読めるようになります。",
+      "subtitle": "SoundHack Lab：初心者のための譜面の読み方（約1分）",
+      "narration": "サウンドハックラボへようこそ。楽譜は最初から全部丸暗記する必要はありません。まずは音の高さと長さ、この2つの仕組みだけを押さえましょう。"
+    },
+    {
+      "kicker": "1. PITCH / 音の高さ",
+      "heading": "目印は「ソ」と「ド」の2つだけ",
+      "body_html": "ト音記号の渦巻きの中心が<strong>「ソ」</strong>、五線の下に短い線を足した場所が<strong>「ド」</strong>。そこから線と間を交互に1段ずつ登るだけです。",
+      "image": "images/scores/article-2-scale.png",
+      "subtitle": "ド・レ・ミ・ファ・ソを実際の音で聴いてみましょう",
+      "narration": "音の高さは階段のようになっています。ト音記号の渦巻きの中心がソ、五線の下の短い線がドです。ド、レ、ミ、ファ、ソと階段を登る音を聴いてみましょう。",
+      "audio_demo": {
+        "type": "sequence",
+        "notes": ["C4", "D4", "E4", "F4", "G4"],
+        "step_ms": 480,
+        "dur_ms": 650
+      }
+    },
+    {
+      "kicker": "2. DURATION / 音の長さ",
+      "heading": "まずは3種類の音符だけ覚えよう",
+      "body_html": "4拍子の基準は<strong>四分音符（1拍）</strong>。白い丸に棒がつくと<strong>二分音符（2拍）</strong>、白い丸だけなら<strong>全音符（4拍）</strong>になります。",
+      "image": "images/scores/article-2-note-values.png",
+      "subtitle": "全音符（4拍）・二分音符（2拍）・四分音符（1拍）",
+      "narration": "次に音の長さです。まずは3つだけ覚えましょう。基準となる1拍が四分音符、2拍伸ばすのが二分音符、4拍伸ばすのが全音符です。"
+    },
+    {
+      "kicker": "PRACTICE / 実験しよう",
+      "heading": "記事下の常設鍵盤で確かめてみよう",
+      "body_html": "記事ページの実験ボタンや画面下の鍵盤で、<strong>「ド・レ・ミ・ファ・ソ」</strong>を1音ずつゆっくり弾いてみましょう。",
+      "subtitle": "次は記事内の実験パネルと常設鍵盤で音を鳴らしてみてください！",
+      "narration": "仕組みがわかったら、記事の中にある実験ボタンや画面下の鍵盤を使って、ド、レ、ミ、ファ、ソを自分の指で確かめてみてください。",
+      "audio_demo": {
+        "type": "chord",
+        "notes": ["C4", "E4", "G4"],
+        "dur_ms": 1400
+      }
+    }
+  ]
+}
