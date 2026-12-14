@@ -186,6 +186,19 @@ async def _edge_tts_save(text: str, mp3_path: Path, voice: str, rate: str = "-4%
     await communicate.save(str(mp3_path))
 
 
+def _get_env_or_winreg(name: str) -> str | None:
+    val = os.environ.get(name)
+    if val:
+        return val
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Environment") as k:
+            v, _ = winreg.QueryValueEx(k, name)
+            return v
+    except Exception:
+        return None
+
+
 def tts_to_wav(
     text: str,
     out_wav: Path,
@@ -194,9 +207,43 @@ def tts_to_wav(
     engine: str = "edge",
     speaker_id: int = 0,
     openai_voice: str = "coral",
+    gemini_voice: str = "Kore",
 ) -> np.ndarray:
-    """Generate Japanese narration WAV via edge-tts, OpenAI TTS, or local VOICEVOX/AivisSpeech API."""
+    """Generate Japanese narration WAV via edge-tts, Gemini TTS, OpenAI TTS, or local VOICEVOX/AivisSpeech."""
     text = normalize_narration_for_tts(text)
+    if engine == "gemini":
+        import urllib.request
+
+        api_key = _get_env_or_winreg("GEMINI_API_KEY") or _get_env_or_winreg("GOOGLE_API_KEY")
+        if not api_key:
+            raise RuntimeError("GEMINI_API_KEY が環境変数に設定されていません。")
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"gemini-2.5-flash-preview-tts:generateContent?key={api_key}"
+        )
+        payload = json.dumps({
+            "contents": [{"parts": [{"text": f"Say warmly and clearly like a friendly music theory teacher in Japanese: {text}"}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": gemini_voice}}},
+            },
+        }).encode("utf-8")
+        req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            res = json.loads(resp.read().decode("utf-8"))
+        pcm_b64 = res["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
+        raw_wav = out_wav.with_suffix(".raw24k.wav")
+        with wave.open(str(raw_wav), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(24000)
+            wf.writeframes(base64.b64decode(pcm_b64))
+        subprocess.run(
+            [ffmpeg_exe, "-y", "-i", str(raw_wav), "-ar", str(SAMPLE_RATE), "-ac", "1", str(out_wav)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        return read_wav_mono(out_wav)
+
     if engine == "openai":
         import urllib.request
 
@@ -465,6 +512,7 @@ def generate_video(
     tts_engine: str = "edge",
     speaker_id: int = 0,
     openai_voice: str = "coral",
+    gemini_voice: str = "Kore",
     bgm_gain: float = 0.13,
 ) -> None:
     data = json.loads(script_path.read_text(encoding="utf-8"))
@@ -495,6 +543,7 @@ def generate_video(
                     engine=tts_engine,
                     speaker_id=speaker_id,
                     openai_voice=openai_voice,
+                    gemini_voice=gemini_voice,
                 )
             )
 
@@ -621,9 +670,10 @@ if __name__ == "__main__":
     parser.add_argument("script", type=Path, help="Path to scene JSON script")
     parser.add_argument("-o", "--output", type=Path, required=True, help="Output MP4 path")
     parser.add_argument("--voice", default=DEFAULT_VOICE, help="edge-tts voice (e.g. ja-JP-NanamiNeural, ja-JP-KeitaNeural)")
-    parser.add_argument("--tts-engine", default="edge", choices=["edge", "openai", "voicevox", "aivis"], help="TTS engine")
+    parser.add_argument("--tts-engine", default="edge", choices=["edge", "gemini", "openai", "voicevox", "aivis"], help="TTS engine")
     parser.add_argument("--speaker-id", type=int, default=0, help="Speaker ID for voicevox/aivis")
     parser.add_argument("--openai-voice", default="coral", help="OpenAI TTS voice (e.g. coral, sage, nova, alloy)")
+    parser.add_argument("--gemini-voice", default="Kore", help="Gemini TTS voice (e.g. Kore, Aoede, Puck, Charon)")
     parser.add_argument("--bgm-gain", type=float, default=0.13, help="Ambient BGM volume (default: 0.13)")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
@@ -635,6 +685,7 @@ if __name__ == "__main__":
         tts_engine=args.tts_engine,
         speaker_id=args.speaker_id,
         openai_voice=args.openai_voice,
+        gemini_voice=args.gemini_voice,
         bgm_gain=args.bgm_gain,
     )
     print(f"Generated: {args.output}")
