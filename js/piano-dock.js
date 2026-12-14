@@ -339,12 +339,26 @@
     const ytId = current ? extractYouTubeId(current.youtubeId) : null;
     const videoBox = document.querySelector('.article-body .video-frame');
     if (ytId && videoBox) {
-      videoBox.classList.add('is-embedded');
-      videoBox.innerHTML = `
-        <div class="video-embed-wrap">
-          <iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0" title="${current.title || 'SoundHack Lab Video'}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-      `;
+      const isLocalFile = window.location.protocol === 'file:';
+      if (!isLocalFile) videoBox.classList.add('is-embedded');
+      videoBox.innerHTML = isLocalFile
+        ? `
+          <span class="video-tag">Concept Video (YouTube)</span>
+          <div style="font-size:0.95rem; font-weight:600; margin-bottom:14px;">${current.title || 'SoundHack Lab Video'}</div>
+          <a href="https://youtu.be/${ytId}" target="_blank" rel="noopener noreferrer" class="video-yt-btn">▶ YouTube で動画を再生する</a>
+          <div style="font-size:0.76rem; color:#a1a1aa; margin-top:10px;">※ ローカルファイル（file://）直開きでは YouTube の仕様上埋め込み再生が制限されるため、公開サイト（https://）上で埋め込み再生されます。</div>
+        `
+        : `
+          <div class="video-embed-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/${ytId}?rel=0"
+              title="${current.title || 'SoundHack Lab Video'}"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy"></iframe>
+          </div>
+        `;
     }
 
     const target = document.getElementById('related-nav') || document.querySelector('.article-body .step-nav');
