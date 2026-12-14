@@ -280,6 +280,11 @@ def tts_to_wav(
         import urllib.request
 
         base_url = "http://127.0.0.1:10101" if engine == "aivis" else "http://127.0.0.1:50021"
+        if engine == "aivis" and speaker_id == 0:
+            with urllib.request.urlopen(f"{base_url}/speakers", timeout=5) as resp:
+                speakers = json.loads(resp.read().decode("utf-8"))
+                if speakers and speakers[0].get("styles"):
+                    speaker_id = speakers[0]["styles"][0]["id"]
         q_url = f"{base_url}/audio_query?text={urllib.parse.quote(text)}&speaker={speaker_id}"
         req = urllib.request.Request(q_url, method="POST")
         with urllib.request.urlopen(req, timeout=15) as resp:
