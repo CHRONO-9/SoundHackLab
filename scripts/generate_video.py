@@ -1,7 +1,10 @@
 """
-SoundHack Lab — Automated Explainer Video Generator
-Renders 1920x1080 slides via Playwright, synthesizes musical demos via NumPy,
-generates Japanese narration via Windows SAPI, and assembles MP4 via FFmpeg.
+SoundHack Lab — Automated Interactive Explainer Video Generator
+Features:
+- Opening brand intro with synthesized Cmaj9 arpeggio jingle
+- Natural Japanese neural TTS (edge-tts)
+- Warm ambient BGM with automatic ducking during musical demos
+- Interactive-style piano keyboard strip with per-note synchronized key lighting
 """
 
 import argparse
@@ -30,12 +33,20 @@ NOTE_FREQS = {
     "C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46, "G5": 783.99,
 }
 
+WHITE_KEYS = [
+    ("C4", "ド"), ("D4", "レ"), ("E4", "ミ"), ("F4", "ファ"),
+    ("G4", "ソ"), ("A4", "ラ"), ("B4", "シ"), ("C5", "ド"),
+]
+BLACK_KEYS = [
+    ("C#4", 0.68), ("D#4", 1.68), ("F#4", 3.68), ("G#4", 4.68), ("A#4", 5.68),
+]
+
 
 def synth_piano_tone(freq: float, dur_sec: float, gain: float = 0.35) -> np.ndarray:
     """Synthesize a warm piano-like tone with harmonics and exponential decay."""
     n = int(SAMPLE_RATE * dur_sec)
     t = np.arange(n, dtype=np.float64) / SAMPLE_RATE
-    env = np.minimum(1.0, t / 0.015) * np.exp(-3.2 * t / max(dur_sec, 0.2))
+    env = np.minimum(1.0, t / 0.015) * np.exp(-3.0 * t / max(dur_sec, 0.2))
     wave_sig = (
         1.00 * np.sin(2 * math.pi * freq * t)
         + 0.42 * np.sin(2 * math.pi * freq * 2 * t) * np.exp(-1.5 * t)
@@ -43,6 +54,54 @@ def synth_piano_tone(freq: float, dur_sec: float, gain: float = 0.35) -> np.ndar
         + 0.08 * np.sin(2 * math.pi * freq * 4 * t) * np.exp(-4.0 * t)
     )
     return (wave_sig / 1.68) * env * gain
+
+
+def synth_intro_jingle() -> np.ndarray:
+    """Synthesize a bright, welcoming Cmaj9 arpeggio jingle (~2.4s)."""
+    notes = ["C4", "E4", "G4", "B4", "D5"]
+    step_sec = 0.14
+    total_sec = 2.45
+    buf = np.zeros(int(SAMPLE_RATE * total_sec), dtype=np.float64)
+    for idx, nname in enumerate(notes):
+        tone = synth_piano_tone(NOTE_FREQS[nname], 1.8 - idx * 0.1, gain=0.22)
+        start = int(idx * step_sec * SAMPLE_RATE)
+        end = min(len(buf), start + len(tone))
+        buf[start:end] += tone[: end - start]
+    return np.clip(buf, -0.9, 0.9)
+
+
+def synth_ambient_bgm(total_sec: float) -> np.ndarray:
+    """Synthesize a soft, warm electric-piano chord loop (Cmaj7 -> Am7 -> Fmaj7 -> G6)."""
+    prog = [
+        ["C3", "E4", "G4", "B4"],
+        ["A3", "E4", "G4", "C5"],
+        ["F3", "E4", "A4", "C5"],
+        ["G3", "D4", "E4", "B4"],
+    ]
+    bar_sec = 2.4
+    loop_sec = bar_sec * len(prog)
+    loop_n = int(SAMPLE_RATE * loop_sec)
+    loop_buf = np.zeros(loop_n, dtype=np.float64)
+
+    for idx, chord in enumerate(prog):
+        start = int(idx * bar_sec * SAMPLE_RATE)
+        t = np.arange(int(SAMPLE_RATE * bar_sec), dtype=np.float64) / SAMPLE_RATE
+        env = np.minimum(1.0, t / 0.18) * np.exp(-0.55 * t)
+        chord_sig = np.zeros_like(t)
+        for nname in chord:
+            freq = NOTE_FREQS[nname]
+            chord_sig += np.sin(2 * math.pi * freq * t) + 0.18 * np.sin(2 * math.pi * freq * 2 * t)
+        chord_sig = (chord_sig / len(chord)) * env * 0.055
+        end = min(loop_n, start + len(chord_sig))
+        loop_buf[start:end] += chord_sig[: end - start]
+
+    total_n = int(SAMPLE_RATE * total_sec)
+    reps = math.ceil(total_n / loop_n)
+    full = np.tile(loop_buf, reps)[:total_n]
+    fade_n = min(int(SAMPLE_RATE * 1.2), total_n // 4)
+    if fade_n > 0:
+        full[-fade_n:] *= np.linspace(1.0, 0.0, fade_n)
+    return full
 
 
 def synth_demo_audio(demo: dict) -> np.ndarray:
@@ -58,7 +117,7 @@ def synth_demo_audio(demo: dict) -> np.ndarray:
             freq = NOTE_FREQS.get(note)
             if not freq:
                 continue
-            tone = synth_piano_tone(freq, dur_sec, gain=0.35)
+            tone = synth_piano_tone(freq, dur_sec, gain=0.38)
             start = int(idx * step_sec * SAMPLE_RATE)
             end = min(len(buf), start + len(tone))
             buf[start:end] += tone[: end - start]
@@ -67,7 +126,7 @@ def synth_demo_audio(demo: dict) -> np.ndarray:
         notes = demo.get("notes", [])
         dur_sec = demo.get("dur_ms", 1400) / 1000.0
         buf = np.zeros(int(SAMPLE_RATE * (dur_sec + 0.15)), dtype=np.float64)
-        per_gain = 0.55 / max(1, len(notes))
+        per_gain = 0.58 / max(1, len(notes))
         for note in notes:
             freq = NOTE_FREQS.get(note)
             if not freq:
@@ -123,7 +182,87 @@ def image_to_data_uri(img_path: Path) -> str:
     return f"data:image/{ext};base64,{b64}"
 
 
-def build_slide_html(scene: dict, project_root: Path, index: int, total: int) -> str:
+def build_piano_svg(active_notes: list[str], label: str = "Experiment Keyboard") -> str:
+    """Render an interactive-style 1-octave+ SVG keyboard with lit active notes."""
+    active_set = set(active_notes or [])
+    key_w = 72
+    total_w = key_w * len(WHITE_KEYS)
+    whites = []
+    for i, (note, jp) in enumerate(WHITE_KEYS):
+        x = i * key_w
+        is_on = note in active_set
+        fill = "#fef3c7" if is_on else "#ffffff"
+        stroke = "#b45309" if is_on else "#cbd5e1"
+        sw = "3" if is_on else "1.5"
+        text_fill = "#b45309" if is_on else "#64748b"
+        whites.append(
+            f'<rect x="{x}" y="0" width="{key_w - 4}" height="128" rx="6" '
+            f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+            f'<text x="{x + (key_w - 4)/2}" y="112" font-size="16" font-weight="700" '
+            f'text-anchor="middle" fill="{text_fill}">{jp}</text>'
+        )
+    blacks = []
+    for note, pos in BLACK_KEYS:
+        x = pos * key_w
+        is_on = note in active_set
+        fill = "#b45309" if is_on else "#1e293b"
+        blacks.append(
+            f'<rect x="{x}" y="0" width="40" height="76" rx="5" fill="{fill}"/>'
+        )
+    return (
+        f'<div class="piano-strip">'
+        f'<div class="piano-strip-label">{label}</div>'
+        f'<svg viewBox="0 0 {total_w} 132" width="{total_w}" height="132" xmlns="http://www.w3.org/2000/svg">'
+        f'{"".join(whites)}{"".join(blacks)}</svg></div>'
+    )
+
+
+def build_intro_html(title: str) -> str:
+    """Build 1920x1080 opening intro card."""
+    keyboard_svg = build_piano_svg(["C4", "E4", "G4", "B4", "C5"], "INTERACTIVE MUSIC THEORY")
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    width: 1920px; height: 1080px;
+    font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+    background: radial-gradient(circle at 25% 20%, #1e293b 0%, #0f172a 75%);
+    color: #f8fafc;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 34px; padding: 80px; text-align: center;
+  }}
+  .pill {{
+    font-size: 20px; font-weight: 700; letter-spacing: 0.18em;
+    color: #fbbf24; border: 1.5px solid rgba(251, 191, 36, 0.45);
+    padding: 10px 26px; border-radius: 999px; background: rgba(251, 191, 36, 0.08);
+  }}
+  .brand {{ font-size: 84px; font-weight: 800; letter-spacing: 0.03em; }}
+  .brand span {{ color: #f59e0b; }}
+  .title {{ font-size: 38px; font-weight: 600; color: #cbd5e1; max-width: 1300px; line-height: 1.4; }}
+  .piano-strip {{
+    margin-top: 12px; background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; padding: 18px 28px;
+  }}
+  .piano-strip-label {{
+    font-size: 14px; letter-spacing: 0.16em; color: #94a3b8; font-weight: 700; margin-bottom: 10px;
+  }}
+</style>
+</head>
+<body>
+  <div class="pill">INTERACTIVE SOUND &amp; THEORY</div>
+  <div class="brand">Sound<span>Hack</span> Lab</div>
+  <div class="title">{title}</div>
+  {keyboard_svg}
+</body>
+</html>"""
+
+
+def build_slide_html(
+    scene: dict, project_root: Path, index: int, total: int, active_notes: list[str] | None = None
+) -> str:
     """Build 1920x1080 HTML for a single video scene."""
     kicker = scene.get("kicker", "SOUNDHACK LAB")
     heading = scene.get("heading", "")
@@ -137,6 +276,11 @@ def build_slide_html(scene: dict, project_root: Path, index: int, total: int) ->
             uri = image_to_data_uri(img_path)
             img_block = f'<div class="score-card"><img src="{uri}" alt=""></div>'
 
+    notes_to_show = active_notes if active_notes is not None else scene.get("piano_highlight")
+    piano_block = ""
+    if notes_to_show is not None:
+        piano_block = build_piano_svg(notes_to_show, "Experiment Keyboard（鳴っている音）")
+
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -149,34 +293,45 @@ def build_slide_html(scene: dict, project_root: Path, index: int, total: int) ->
     background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 100%);
     color: #18181b;
     display: flex; flex-direction: column; justify-content: space-between;
-    padding: 56px 84px 48px;
+    padding: 44px 84px 40px;
   }}
   .top-bar {{
     display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 2px solid #e2e8f0; padding-bottom: 18px;
+    border-bottom: 2px solid #e2e8f0; padding-bottom: 14px;
   }}
-  .brand {{ font-size: 30px; font-weight: 800; letter-spacing: 0.04em; color: #0f172a; }}
+  .brand {{ font-size: 28px; font-weight: 800; letter-spacing: 0.04em; color: #0f172a; }}
   .brand span {{ color: #b45309; }}
-  .kicker {{ font-size: 22px; font-weight: 700; letter-spacing: 0.1em; color: #64748b; }}
+  .kicker {{ font-size: 20px; font-weight: 700; letter-spacing: 0.1em; color: #64748b; }}
   .main {{
-    flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 32px;
-    padding: 24px 0;
+    flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px;
+    padding: 12px 0;
   }}
-  h1 {{ font-size: 56px; line-height: 1.28; font-weight: 800; color: #0f172a; }}
-  .body-text {{ font-size: 32px; line-height: 1.65; color: #334155; max-width: 1620px; }}
+  h1 {{ font-size: 50px; line-height: 1.25; font-weight: 800; color: #0f172a; }}
+  .body-text {{ font-size: 30px; line-height: 1.55; color: #334155; max-width: 1620px; }}
   .body-text strong {{ color: #b45309; }}
+  .visual-row {{
+    display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  }}
   .score-card {{
-    background: #ffffff; border: 2px solid #cbd5e1; border-radius: 18px;
-    padding: 28px 36px; display: flex; justify-content: center; align-items: center;
+    flex: 1; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 18px;
+    padding: 22px 28px; display: flex; justify-content: center; align-items: center;
     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
   }}
-  .score-card img {{ max-width: 100%; max-height: 360px; height: auto; }}
+  .score-card img {{ max-width: 100%; max-height: 290px; height: auto; }}
+  .piano-strip {{
+    background: #ffffff; border: 2px solid #cbd5e1; border-radius: 18px;
+    padding: 16px 22px; display: flex; flex-direction: column; align-items: center;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+  }}
+  .piano-strip-label {{
+    font-size: 15px; font-weight: 700; color: #64748b; letter-spacing: 0.06em; margin-bottom: 10px;
+  }}
   .subtitle-bar {{
-    background: rgba(15, 23, 42, 0.9); color: #f8fafc;
-    border-radius: 14px; padding: 20px 32px;
+    background: rgba(15, 23, 42, 0.92); color: #f8fafc;
+    border-radius: 14px; padding: 18px 30px;
     display: flex; justify-content: space-between; align-items: center; gap: 24px;
   }}
-  .subtitle-text {{ font-size: 28px; font-weight: 600; line-height: 1.45; }}
+  .subtitle-text {{ font-size: 26px; font-weight: 600; line-height: 1.4; }}
   .page-num {{ font-size: 20px; color: #94a3b8; font-weight: 700; white-space: nowrap; }}
 </style>
 </head>
@@ -188,7 +343,10 @@ def build_slide_html(scene: dict, project_root: Path, index: int, total: int) ->
   <div class="main">
     <h1>{heading}</h1>
     {f'<div class="body-text">{body_html}</div>' if body_html else ''}
-    {img_block}
+    <div class="visual-row">
+      {img_block}
+      {piano_block}
+    </div>
   </div>
   <div class="subtitle-bar">
     <div class="subtitle-text">{subtitle}</div>
@@ -196,6 +354,21 @@ def build_slide_html(scene: dict, project_root: Path, index: int, total: int) ->
   </div>
 </body>
 </html>"""
+
+
+def make_still_clip(ffmpeg_exe: str, png_path: Path, dur_sec: float, out_mp4: Path) -> None:
+    """Create a silent video clip from a still PNG."""
+    subprocess.run(
+        [
+            ffmpeg_exe, "-y",
+            "-loop", "1", "-t", f"{dur_sec:.3f}", "-i", str(png_path),
+            "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", "30",
+            str(out_mp4),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
 
 
 def generate_video(script_path: Path, output_path: Path, project_root: Path, voice: str = DEFAULT_VOICE) -> None:
@@ -209,9 +382,12 @@ def generate_video(script_path: Path, output_path: Path, project_root: Path, voi
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
-        clip_paths = []
+        video_clips = []
+        audio_segments = []
+        duck_ranges = []
+        cursor_sec = 0.0
 
-        # Generate all neural TTS narration tracks before starting Playwright's event loop
+        # 1. Generate all neural TTS narration tracks before starting Playwright
         narration_tracks = []
         for idx, scene in enumerate(scenes, start=1):
             narration_wav = tmp_dir / f"narration_{idx:02d}.wav"
@@ -223,57 +399,117 @@ def generate_video(script_path: Path, output_path: Path, project_root: Path, voi
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": 1920, "height": 1080})
 
+            # 2. Opening Intro with Cmaj9 jingle
+            intro_png = tmp_dir / "intro.png"
+            page.set_content(build_intro_html(data.get("title", "")), wait_until="load")
+            page.screenshot(path=str(intro_png))
+            intro_audio = synth_intro_jingle()
+            intro_dur = len(intro_audio) / SAMPLE_RATE
+            intro_mp4 = tmp_dir / "intro.mp4"
+            make_still_clip(ffmpeg_exe, intro_png, intro_dur, intro_mp4)
+            video_clips.append(intro_mp4)
+            audio_segments.append(intro_audio)
+            duck_ranges.append((cursor_sec, cursor_sec + intro_dur))
+            cursor_sec += intro_dur
+
+            # 3. Main Scenes with synchronized piano key animations
             for idx, scene in enumerate(scenes, start=1):
-                slide_png = tmp_dir / f"scene_{idx:02d}.png"
-                html = build_slide_html(scene, project_root, idx, len(scenes))
-                page.set_content(html, wait_until="load")
-                page.screenshot(path=str(slide_png))
-
                 narration_samples = narration_tracks[idx - 1]
+                lead_sil = np.zeros(int(SAMPLE_RATE * 0.25), dtype=np.float64)
+                nar_dur = (len(lead_sil) + len(narration_samples)) / SAMPLE_RATE
 
-                chunks = [np.zeros(int(SAMPLE_RATE * 0.25), dtype=np.float64), narration_samples]
-                if scene.get("audio_demo"):
-                    demo_samples = synth_demo_audio(scene["audio_demo"])
-                    if len(demo_samples) > 0:
-                        chunks.append(np.zeros(int(SAMPLE_RATE * 0.35), dtype=np.float64))
-                        chunks.append(demo_samples)
-                chunks.append(np.zeros(int(SAMPLE_RATE * 0.45), dtype=np.float64))
+                base_png = tmp_dir / f"scene_{idx:02d}_base.png"
+                page.set_content(build_slide_html(scene, project_root, idx, len(scenes)), wait_until="load")
+                page.screenshot(path=str(base_png))
 
-                scene_wav = tmp_dir / f"scene_{idx:02d}.wav"
-                write_wav_mono(scene_wav, np.concatenate(chunks))
+                demo = scene.get("audio_demo")
+                if not demo:
+                    tail_sil = np.zeros(int(SAMPLE_RATE * 0.45), dtype=np.float64)
+                    seg_audio = np.concatenate([lead_sil, narration_samples, tail_sil])
+                    seg_dur = len(seg_audio) / SAMPLE_RATE
+                    seg_mp4 = tmp_dir / f"scene_{idx:02d}.mp4"
+                    make_still_clip(ffmpeg_exe, base_png, seg_dur, seg_mp4)
+                    video_clips.append(seg_mp4)
+                    audio_segments.append(seg_audio)
+                    cursor_sec += seg_dur
+                    continue
 
-                scene_mp4 = tmp_dir / f"scene_{idx:02d}.mp4"
-                subprocess.run(
-                    [
-                        ffmpeg_exe, "-y",
-                        "-loop", "1", "-i", str(slide_png),
-                        "-i", str(scene_wav),
-                        "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p",
-                        "-c:a", "aac", "-b:a", "192k", "-shortest",
-                        str(scene_mp4),
-                    ],
-                    check=True,
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                )
-                clip_paths.append(scene_mp4)
+                # Narration part (before demo)
+                gap_sil = np.zeros(int(SAMPLE_RATE * 0.30), dtype=np.float64)
+                pre_audio = np.concatenate([lead_sil, narration_samples, gap_sil])
+                pre_dur = len(pre_audio) / SAMPLE_RATE
+                pre_mp4 = tmp_dir / f"scene_{idx:02d}_pre.mp4"
+                make_still_clip(ffmpeg_exe, base_png, pre_dur, pre_mp4)
+                video_clips.append(pre_mp4)
+                audio_segments.append(pre_audio)
+                cursor_sec += pre_dur
+
+                # Musical demo part (duck BGM + animate piano keys!)
+                demo_audio = synth_demo_audio(demo)
+                tail_sil = np.zeros(int(SAMPLE_RATE * 0.45), dtype=np.float64)
+                demo_full_audio = np.concatenate([demo_audio, tail_sil])
+                demo_total_dur = len(demo_full_audio) / SAMPLE_RATE
+                duck_ranges.append((cursor_sec, cursor_sec + demo_total_dur))
+
+                if demo.get("type") == "sequence":
+                    notes = demo.get("notes", [])
+                    step_sec = demo.get("step_ms", 480) / 1000.0
+                    for n_idx, note in enumerate(notes):
+                        step_dur = step_sec if n_idx < len(notes) - 1 else max(0.2, demo_total_dur - step_sec * (len(notes) - 1))
+                        note_png = tmp_dir / f"scene_{idx:02d}_n{n_idx}.png"
+                        page.set_content(
+                            build_slide_html(scene, project_root, idx, len(scenes), active_notes=[note]),
+                            wait_until="load",
+                        )
+                        page.screenshot(path=str(note_png))
+                        note_mp4 = tmp_dir / f"scene_{idx:02d}_n{n_idx}.mp4"
+                        make_still_clip(ffmpeg_exe, note_png, step_dur, note_mp4)
+                        video_clips.append(note_mp4)
+                else:
+                    chord_png = tmp_dir / f"scene_{idx:02d}_chord.png"
+                    page.set_content(
+                        build_slide_html(scene, project_root, idx, len(scenes), active_notes=demo.get("notes", [])),
+                        wait_until="load",
+                    )
+                    page.screenshot(path=str(chord_png))
+                    chord_mp4 = tmp_dir / f"scene_{idx:02d}_chord.mp4"
+                    make_still_clip(ffmpeg_exe, chord_png, demo_total_dur, chord_mp4)
+                    video_clips.append(chord_mp4)
+
+                audio_segments.append(demo_full_audio)
+                cursor_sec += demo_total_dur
 
             browser.close()
 
+        # 4. Mix foreground audio + ducked ambient BGM
+        fg_audio = np.concatenate(audio_segments)
+        bgm = synth_ambient_bgm(len(fg_audio) / SAMPLE_RATE)
+        for s_sec, e_sec in duck_ranges:
+            s_i = max(0, int(s_sec * SAMPLE_RATE))
+            e_i = min(len(bgm), int(e_sec * SAMPLE_RATE))
+            bgm[s_i:e_i] *= 0.12
+        mixed_wav = tmp_dir / "mixed.wav"
+        write_wav_mono(mixed_wav, np.clip(fg_audio + bgm, -0.95, 0.95))
+
+        # 5. Concat silent video clips and mux with mixed audio
         concat_txt = tmp_dir / "concat.txt"
         concat_txt.write_text(
-            "\n".join(f"file '{str(c).replace(chr(92), '/')}'" for c in clip_paths),
+            "\n".join(f"file '{str(c).replace(chr(92), '/')}'" for c in video_clips),
             encoding="utf-8",
+        )
+        silent_mp4 = tmp_dir / "silent.mp4"
+        subprocess.run(
+            [ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(silent_mp4)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         subprocess.run(
             [
                 ffmpeg_exe, "-y",
-                "-f", "concat", "-safe", "0", "-i", str(concat_txt),
-                "-c", "copy", str(output_path),
+                "-i", str(silent_mp4), "-i", str(mixed_wav),
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
+                str(output_path),
             ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
 
 
