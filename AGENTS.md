@@ -23,7 +23,7 @@
 2. **記事執筆・実装**：
    - [`article-template.html`](./article-template.html) をベースに `article-N.html` を作成する。
    - 必ず共通CSS（`css/style.css?v=1`）、常設鍵盤JS（`js/piano-dock.js`）、背景レイヤー（`.bg-landscape`）、常設鍵盤ドック（`#piano-dock`）、および `initArticleProgress('article-N')` を含める。
-   - [`js/articles-data.js`](./js/articles-data.js) に該当レベル（`lv1`: 基礎体力 / `lv2`: 音の仕組み / `lv3`: コード・スケール / `lv4`: アンサンブル / `lv5`: アレンジ / `goal`: アドリブ・作曲）・タイトル・練習目標を登録し、前後ステップリンク（`.step-nav`）を同期する。
+   - [`js/articles-data.js`](./js/articles-data.js) に該当レベル（`lv1`: 基礎知識 / `lv2`: 音の仕組み / `lv3`: コード・スケール / `lv4`: アンサンブル / `lv5`: アレンジ / `goal`: アドリブ・作曲）・タイトル・練習目標を登録し、前後ステップリンク（`.step-nav`）を同期する。
 3. **5段階読者モニターチームによる検証・フィードバック修正（必須）**：
    - 作成した記事を `reader-lv1-zero` 〜 `reader-lv5-pro` の5段階読者モニターに検証させ、得られた指摘（未習用語の噛み砕き、記譜法・図解の正確性、実験の分かりやすさ等）をすべて反映・修正する。
 4. **自動検品**：
