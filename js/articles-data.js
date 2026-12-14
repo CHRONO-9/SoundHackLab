@@ -10,7 +10,8 @@ window.SOUNDHACK_ARTICLES = [
     title: "初心者のための譜面の読み方 — まずは覚える最小限の基礎",
     practice: "練習：ド・レ・ミ・ファ・ソを1音ずつゆっくり弾いてみる",
     prereq: [],
-    related: ["article-3", "article-7", "article-12"]
+    related: ["article-3", "article-7", "article-12"],
+    youtubeId: "oU0vw3y8SKk"
   },
   {
     id: "article-3",
