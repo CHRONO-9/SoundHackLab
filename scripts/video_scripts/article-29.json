@@ -1,0 +1,63 @@
+{
+  "id": "article-29",
+  "title": "完全5度で音階を「生成」する — ピタゴラス音律と5音・7音・12音の誕生",
+  "scenes": [
+    {
+      "kicker": "LEVEL 02 / MECHANISM",
+      "heading": "ドレミは「完全5度」から生まれていた！",
+      "body_html": "ルールはたった2つ：<strong>「周波数を1.5倍（5度上）」</strong>にして、1オクターブを超えたら<strong>「半分（÷2）で折り返す」</strong>だけ。",
+      "image": "images/scores/article-29-fifths-scale.png",
+      "piano_highlight": ["C4", "G4"],
+      "subtitle": "SoundHack Lab：完全5度で音階を生成する仕組み（約1分）",
+      "narration": "サウンドハックラボへようこそ。ドレミファソラシドは、実は完全5度を順番に積み上げて、1オクターブ内に折り返すだけで自然に作り出せます。",
+      "audio_demo": {
+        "type": "sequence",
+        "notes": ["C4", "G4", "D4", "A4", "E4"],
+        "step_ms": 460,
+        "dur_ms": 650
+      }
+    },
+    {
+      "kicker": "1. PENTATONIC / 5音階の誕生",
+      "heading": "ドから4回重ねると「ペンタ（5音）」になる",
+      "body_html": "<strong>「ド → ソ → レ → ラ → ミ」</strong>の5音を低い順に並べ替えると、外れない魔法の5音階<strong>「ド・レ・ミ・ソ・ラ」</strong>が完成します。",
+      "piano_highlight": ["C4", "D4", "E4", "G4", "A4"],
+      "subtitle": "並べ替え：ド・レ・ミ・ソ・ラ（ペンタトニックスケール）",
+      "narration": "ドから5度を4回重ねたド・ソ・レ・ラ・ミを低い順に並べ替えると、世界中で愛されるペンタトニックスケール、ド・レ・ミ・ソ・ラが生まれます。",
+      "audio_demo": {
+        "type": "sequence",
+        "notes": ["C4", "D4", "E4", "G4", "A4", "C5"],
+        "step_ms": 400,
+        "dur_ms": 600
+      }
+    },
+    {
+      "kicker": "2. MAJOR SCALE / 白鍵7音の誕生",
+      "heading": "ファから6回重ねると「白鍵7音」が揃う",
+      "body_html": "ドの5度下<strong>「ファ」</strong>から6回積み上げると<strong>ファ・ド・ソ・レ・ラ・ミ・シ</strong>が揃い、並べ替えればおなじみの<strong>ドレミファソラシド</strong>になります。",
+      "image": "images/scores/article-29-fifths-scale.png",
+      "piano_highlight": ["C4", "D4", "E4", "F4", "G4", "A4", "B4"],
+      "subtitle": "ファから6回 → 並べ替えると Cメジャースケールが完成！",
+      "narration": "さらにファから6回積み上げると白鍵7音がすべて揃い、並べ替えるとドレミファソラシドが完成します。そのままあと5回進めると黒鍵5音もすべて埋まります。",
+      "audio_demo": {
+        "type": "sequence",
+        "notes": ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"],
+        "step_ms": 340,
+        "dur_ms": 550
+      }
+    },
+    {
+      "kicker": "PRACTICE / 実験しよう",
+      "heading": "12回目の「わずかなズレ」も耳で確かめよう",
+      "body_html": "12回目の5度は元のドより<strong>ほんの少し高く（ピタゴラスコンマ）</strong>なります。記事内の実験パネルで「うなり」を聴き比べてみましょう。",
+      "piano_highlight": ["C4", "G4", "B4", "D5"],
+      "subtitle": "記事下の常設鍵盤でも、ド→ソ→レ→ラ→ミを弾いて確かめてください！",
+      "narration": "12回目の5度で生まれるわずかなズレが、現代の12平均律や五度圏を生み出しました。ぜひ記事内の実験ボタンと常設鍵盤で音を確かめてみてください。",
+      "audio_demo": {
+        "type": "chord",
+        "notes": ["C4", "E4", "G4", "B4"],
+        "dur_ms": 1500
+      }
+    }
+  ]
+}
