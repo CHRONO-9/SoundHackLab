@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>なぜ「ドとソ」は美しいのか？ピタゴラスが見つけた『2：3』の魔法 | SoundHack Lab</title>
+  <meta name="description" content="ドとソ（完全5度）がなぜこれほど安定して綺麗に響くのか。ピタゴラスの比率2:3から現代のピアノの平均律、そしてアレンジへの応用までを実験付きで解説します。">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">#14 / LEVEL 02 / MECHANISM</span>
+      <h1>なぜ「ドとソ」は美しいのか？<br>ピタゴラスが見つけた『2：3』の魔法</h1>
+
+      <p>
+        音楽理論の教科書を開くと「完全5度」「ルート」「テンション」といった用語が並び、難しく感じがちです。
+        でも、紀元前の数学者ピタゴラスが見つけた「たった1つのシンプルな比率」を知るだけで、音の響きの仕組みが一本の線で繋がり始めます。
+      </p>
+
+      <div class="video-frame">
+        <span class="video-tag">Concept Video (YouTube Embed)</span>
+        <div class="play-icon">▶</div>
+        <div style="font-size:0.95rem; font-weight:600;">【動画枠】「ドとソ」が心地よく響く理由を鍵盤で実演（約2分）</div>
+      </div>
+
+      <h2 class="section-sub">1. 鍛冶屋の前でピタゴラスが気づいた「2：3」の法則</h2>
+      <p>
+        古代ギリシャのピタゴラスは、同じ太さ・張りの弦の長さを変えて鳴らす実験を行いました。その結果、弦の長さが<strong>「2：3」</strong>になるようにして同時に鳴らしたときに、言葉にできないほど澄みきった安定感のある響きが生まれることを発見しました。これこそが現代でいう<strong>「ドとソ（完全5度）」</strong>です。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 580 120" width="100%" style="max-width:540px;" xmlns="http://www.w3.org/2000/svg">
+          <text x="20" y="34" font-size="12" font-weight="700" fill="#18181b">基準の弦（ド） 長さ 1</text>
+          <rect x="20" y="44" width="520" height="12" rx="3" fill="#18181b"/>
+          <text x="20" y="82" font-size="12" font-weight="700" fill="#b45309">2/3の長さの弦（ソ） 周波数 1.5倍</text>
+          <rect x="20" y="92" width="346" height="12" rx="3" fill="#b45309"/>
+        </svg>
+        <div class="diagram-caption">図1：弦の長さが「2：3」のとき、振動数の比が最もシンプルに調和します</div>
+      </div>
+
+      <h2 class="section-sub">2. 「完璧な5度」と「今のピアノの5度」を聴き比べる</h2>
+      <p>
+        現代のピアノはどのキーにも転調できるよう音をわずかに調整した「12平均律」で調律されています。下のボタンで、完璧な「2：3（純正5度）」と今のピアノの「ドとソ」を聴き比べてみてください。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">音の実験室（純正5度 vs 平均律）</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playInterval(261.6256, 392.4384, '純正5度（2：3）再生中：うなりがゼロの澄んだ響きです')">
+            ▶ 純正5度（2：3）
+          </button>
+          <button class="minimal-btn" onclick="playInterval(261.6256, 391.9954, '平均律の5度再生中：わずかに揺れる響きが聴こえます')">
+            ▶ 今のピアノの5度（平均律）
+          </button>
+          <button class="minimal-btn" onclick="stopAllAudio()">■ 停止</button>
+        </div>
+      </div>
+
+      <h2 class="section-sub">3. 創造への応用：安定した土台の上に「色」を乗せる</h2>
+      <p>
+        「ドとソ」は響きが極めて安定しているため、上にどんな複雑な音を乗せても土台が崩れません。画面下の鍵盤を使って、土台から響きが広がる変化を確かめてみてください。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">常設鍵盤と連動して実験</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="dockPlayChord(['C4','G4'], 'ド＋ソ（2：3）：揺るぎない土台の響き')">
+            ① ド＋ソ（5度）
+          </button>
+          <button class="minimal-btn" onclick="dockPlayChord(['C4','E4','G4'], 'Cメジャー：ミを加えると明るい表情が出ます')">
+            ② Cメジャー
+          </button>
+          <button class="minimal-btn accent" onclick="dockPlayChord(['C4','G4','B4','D5'], 'Cmaj9（土台のド＋ソに、シとレを乗せたおしゃれな響き）')">
+            ③ アレンジ例（Cmaj9）
+          </button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        画面下の鍵盤（またはPCキーボードの A と G）で「ドとソ」を鳴らしたあと、別の音（たとえばレとラ：S と H）でも同じ「5度の安定した響き」を探してみてください。見つけた土台を鳴らしながら、残りの指で好きな白鍵を1〜2音足してみるのも楽しい即興の第一歩です。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 音の雑学：完璧な5度を12回重ねるとズレる？「ピタゴラスコンマ」</span>
+        実は、ピタゴラスが見つけた完璧な「2：3」の5度を12回積み上げても、ちょうど7オクターブ上の元の「ド」には戻らず、ほんの少しだけ高くなってしまいます（ピタゴラスコンマ）。現代のピアノは、このわずかなズレを12の音に均等に分散させる「12平均律」という賢い妥協によって、どのキーでも自由に演奏できるようになっています。
+      </div>
+
+      <div class="step-nav">
+        <a href="article-15.html">← 前のステップ（Level 1 修了）：初めての1曲と耳で探す基礎</a>
+        <a href="article-4.html">次のステップ：固定ド・移動ド・度数 →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜L / W,E,T,Y,U）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/piano-dock.js"></script>
+  <script>initArticleProgress('article-1');</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>初心者のための譜面の読み方 — まずは覚える最小限の基礎 | SoundHack Lab</title>
+  <meta name="description" content="五線譜の読み方を最初からすべて暗記する必要はありません。ト音記号の目印と音符の長さという最小限の基礎だけを整理して解説します。">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">#01 / LEVEL 01 / FOUNDATION</span>
+      <h1>初心者のための譜面の読み方 —<br>まずは覚える最小限の基礎</h1>
+
+      <p>
+        「楽譜を読むのが難しそう」と感じて音楽を諦めてしまう人は少なくありません。でも実は、楽譜のすべての記号を最初から覚える必要はないのです。まずは<strong>「音の高さ」と「音の長さ」の2つのルール</strong>だけを押さえれば、簡単なメロディが読めるようになります。
+      </p>
+
+      <div class="video-frame">
+        <span class="video-tag">Concept Video (YouTube Embed)</span>
+        <div class="play-icon">▶</div>
+        <div style="font-size:0.95rem; font-weight:600;">【動画枠】五線譜の「線と間」・ト音記号の仕組みを図解（約2分）</div>
+      </div>
+
+      <h2 class="section-sub">1. 音の高さ：五線譜は「階段」になっている</h2>
+      <p>
+        五線譜は、5本の線とその間のスペース（間：かん）を使って音の高さを表します。下にいくほど低い音、上にいくほど高い音になる、とてもシンプルな階段です。
+      </p>
+      <p>
+        最初に覚える目印は、<strong>ト音記号の渦巻きの中心が「ソ」の高さ</strong>であること、そして<strong>五線の下に1本短い線を足した場所が「ド」</strong>であること。この2つの基準点さえ覚えれば、あとは階段を1段ずつ数えて「ド・レ・ミ・ファ・ソ」が読めるようになります。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 640 165" width="100%" style="max-width:600px;" xmlns="http://www.w3.org/2000/svg">
+          <!-- 5 Staff Lines (y = 36, 52, 68, 84, 100) -->
+          <line x1="30" y1="36" x2="610" y2="36" stroke="#71717a" stroke-width="1.3"/>
+          <line x1="30" y1="52" x2="610" y2="52" stroke="#71717a" stroke-width="1.3"/>
+          <line x1="30" y1="68" x2="610" y2="68" stroke="#71717a" stroke-width="1.3"/>
+          <line x1="30" y1="84" x2="610" y2="84" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <line x1="30" y1="100" x2="610" y2="100" stroke="#71717a" stroke-width="1.3"/>
+
+          <!-- Treble Clef -->
+          <text x="42" y="103" font-size="92" font-family="serif" fill="#18181b">&#x1D11E;</text>
+          <circle cx="70" cy="84" r="4" fill="#b45309"/>
+          <text x="108" y="80" font-size="11" fill="#b45309" font-weight="700">← 渦巻きの中心が「ソ」の線</text>
+
+          <!-- Do (C4) on ledger line y=116 -->
+          <line x1="255" y1="116" x2="285" y2="116" stroke="#18181b" stroke-width="1.6"/>
+          <ellipse cx="270" cy="116" rx="8" ry="6" transform="rotate(-15 270 116)" fill="#18181b"/>
+          <line x1="277" y1="116" x2="277" y2="74" stroke="#18181b" stroke-width="1.6"/>
+          <text x="270" y="146" font-size="13" text-anchor="middle" font-weight="700" fill="#18181b">ド</text>
+
+          <!-- Re (D4) y=108 -->
+          <ellipse cx="345" cy="108" rx="8" ry="6" transform="rotate(-15 345 108)" fill="#18181b"/>
+          <line x1="352" y1="108" x2="352" y2="66" stroke="#18181b" stroke-width="1.6"/>
+          <text x="345" y="146" font-size="13" text-anchor="middle" font-weight="700" fill="#18181b">レ</text>
+
+          <!-- Mi (E4) y=100 -->
+          <ellipse cx="420" cy="100" rx="8" ry="6" transform="rotate(-15 420 100)" fill="#18181b"/>
+          <line x1="427" y1="100" x2="427" y2="58" stroke="#18181b" stroke-width="1.6"/>
+          <text x="420" y="146" font-size="13" text-anchor="middle" font-weight="700" fill="#18181b">ミ</text>
+
+          <!-- Fa (F4) y=92 -->
+          <ellipse cx="495" cy="92" rx="8" ry="6" transform="rotate(-15 495 92)" fill="#18181b"/>
+          <line x1="502" y1="92" x2="502" y2="50" stroke="#18181b" stroke-width="1.6"/>
+          <text x="495" y="146" font-size="13" text-anchor="middle" font-weight="700" fill="#18181b">ファ</text>
+
+          <!-- Sol (G4) y=84 -->
+          <ellipse cx="570" cy="84" rx="8" ry="6" transform="rotate(-15 570 84)" fill="#b45309"/>
+          <line x1="577" y1="84" x2="577" y2="42" stroke="#b45309" stroke-width="1.6"/>
+          <text x="570" y="146" font-size="13" text-anchor="middle" font-weight="700" fill="#b45309">ソ</text>
+        </svg>
+        <div class="diagram-caption">図1：ト音記号の「ソ」と五線の下の短い線（加線）の「ド」を基準に、線と間を交互に1段ずつ登ります</div>
+      </div>
+
+      <h2 class="section-sub">2. 音の長さ：まずは3種類の音符だけ覚える</h2>
+      <p>
+        音符の長さも、最初は細かいものを覚える必要はありません。一般的な4拍子（心の中で「1・2・3・4」と一定に数えたときの1つ分＝1拍）の曲では、次の3つだけを基礎として覚えましょう。
+      </p>
+      <ul class="level-list" style="font-size:0.94rem; margin-bottom:20px;">
+        <li><strong>四分音符（黒い丸＋棒）</strong>：1拍分の長さ（基準の「タン」）</li>
+        <li><strong>二分音符（白い丸＋棒）</strong>：2拍分の長さ（「ターアン」）</li>
+        <li><strong>全音符（白い丸だけ）</strong>：4拍分の長さ（「ターアアアン」）</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 175" width="100%" style="max-width:560px;" xmlns="http://www.w3.org/2000/svg">
+          <!-- Whole Note (4 beats) -->
+          <g transform="translate(95, 55)">
+            <ellipse cx="0" cy="0" rx="11" ry="7.5" fill="none" stroke="#18181b" stroke-width="2.5"/>
+            <text x="0" y="34" font-size="13" font-weight="700" text-anchor="middle" fill="#18181b">全音符</text>
+            <text x="0" y="52" font-size="11" text-anchor="middle" fill="#71717a">4拍分</text>
+            <rect x="-56" y="66" width="112" height="10" rx="2" fill="#b45309"/>
+          </g>
+          <!-- Half Note (2 beats) -->
+          <g transform="translate(300, 55)">
+            <ellipse cx="0" cy="0" rx="9" ry="6.5" transform="rotate(-18)" fill="none" stroke="#18181b" stroke-width="2.2"/>
+            <line x1="8" y1="-2" x2="8" y2="-42" stroke="#18181b" stroke-width="2"/>
+            <text x="0" y="34" font-size="13" font-weight="700" text-anchor="middle" fill="#18181b">二分音符</text>
+            <text x="0" y="52" font-size="11" text-anchor="middle" fill="#71717a">2拍分</text>
+            <rect x="-28" y="66" width="56" height="10" rx="2" fill="#52525b"/>
+          </g>
+          <!-- Quarter Note (1 beat) -->
+          <g transform="translate(505, 55)">
+            <ellipse cx="0" cy="0" rx="9" ry="6.5" transform="rotate(-18)" fill="#18181b"/>
+            <line x1="8" y1="-2" x2="8" y2="-42" stroke="#18181b" stroke-width="2"/>
+            <text x="0" y="34" font-size="13" font-weight="700" text-anchor="middle" fill="#18181b">四分音符</text>
+            <text x="0" y="52" font-size="11" text-anchor="middle" fill="#71717a">1拍分（基準）</text>
+            <rect x="-14" y="66" width="28" height="10" rx="2" fill="#18181b"/>
+          </g>
+        </svg>
+        <div class="diagram-caption">図2：音符の見た目と長さの比較（バーの長さが拍数を表しています）</div>
+      </div>
+
+      <div class="exp-panel">
+        <span class="exp-label">常設鍵盤で「音の高さの階段」と「音符の長さ」を確かめる</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playScaleStep()">▶ ド・レ・ミ・ファ・ソを聴く</button>
+          <button class="minimal-btn" onclick="playScaleSequence(['C4'], '全音符（4拍分）：じっと長く伸ばす音', 600, 2.2)">▶ 全音符（4拍）</button>
+          <button class="minimal-btn" onclick="playScaleSequence(['C4','C4'], '二分音符（2拍分×2）：半分ずつの長さ', 1100, 1.0)">▶ 二分音符（2拍）</button>
+          <button class="minimal-btn" onclick="playScaleSequence(['C4','C4','C4','C4'], '四分音符（1拍分×4）：基本のタン・タン・タン・タン', 550, 0.48)">▶ 四分音符（1拍）</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        画面下の鍵盤（右下の「開く」を押すと表示されます／またはPCキーボードの A・S・D・F）を使って、「1・2・3・4」と心の中で数えながら、1音ずつゆっくり「ド・レ・ミ・ファ」を弾いてみましょう。最後に G（ソ）まで5音登れたら大成功です。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 音の雑学：なぜ五線譜は「5本」なの？</span>
+        中世ヨーロッパの頃、楽譜の線は4本だったり6本だったりとバラバラでした（ピアノ用の大譜表は上下合わせて11本の仕組みですが、1つの譜表として人間の目が瞬時に見分けられる限界の「5本」に落ち着いたといわれています）。
+      </div>
+
+      <div class="step-nav">
+        <a href="index.html">← 記事一覧へ戻る</a>
+        <a href="article-3.html">次のステップ：鍵盤の並びとリズムの基本 →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜L / W,E,T,Y,U）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/piano-dock.js"></script>
+  <script>
+    function playScaleStep() {
+      playScaleSequence(['C4', 'D4', 'E4', 'F4', 'G4'], 'ド・レ・ミ・ファ・ソの階段を再生中', 450);
+    }
+    initArticleProgress('article-2');
+  </script>
+</body>
+</html>

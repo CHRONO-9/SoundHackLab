@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundHack Lab — 音の「仕組み」を解き明かす実践音楽理論</title>
+  <meta name="description" content="基礎はシンプルに、仕組みは深く。動画と常設鍵盤で音を確かめながら、コード進行・スケール・アルペジオ・アドリブへと一歩ずつ成長できる実践音楽理論サイト。">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" style="color:var(--ink-primary); font-weight:700;">Articles</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="margin-bottom: 36px;">
+    <span class="hero-kicker">Practical Music Theory &amp; Creation</span>
+    <h1>音の仕組みを知り、<br>音楽を自在に創造する。</h1>
+    <p class="hero-lead">
+      基礎はシンプルに、仕組みは深く。動画と画面下の常設鍵盤で音を確かめながら、アレンジやアドリブへと一歩ずつ成長するための実践ラボです。
+    </p>
+
+    <div class="philosophy-quote">
+      <span class="philosophy-label">Philosophy</span>
+      音楽は、神様が人間に与えた最大の贈り物であり、言語を超えた感情との会話です。
+      私たちが音の仕組みを学ぶのは、人々の心の豊かさと平和のために、この贈り物をより自由に、深く分かち合うためです。
+    </div>
+  </section>
+
+  <main class="container">
+
+    <div class="section-head" id="finder" style="margin-top: 24px;">
+      <h2>記事一覧</h2>
+      <span class="section-num">ARTICLES</span>
+    </div>
+
+    <div class="finder-tabs">
+      <button class="finder-tab active" onclick="filterArticles('all', this)">すべて表示</button>
+      <button class="finder-tab" onclick="filterArticles('lv1', this)">Level 1：基礎体力</button>
+      <button class="finder-tab" onclick="filterArticles('lv2', this)">Level 2：音の仕組み</button>
+      <button class="finder-tab" onclick="filterArticles('lv3', this)">Level 3：コード・スケール</button>
+      <button class="finder-tab" onclick="filterArticles('lv4', this)">Level 4：アンサンブル</button>
+      <button class="finder-tab" onclick="filterArticles('lv5', this)">Level 5：アレンジ</button>
+      <button class="finder-tab" onclick="filterArticles('goal', this)">Goal：アドリブ・作曲</button>
+    </div>
+
+    <div class="article-index-list" id="article-index-list"></div>
+
+    <div class="column-strip" style="margin-top: 28px;">
+      <div><strong>Column：</strong>フルートから学ぶ「息と歌心」 — 倍音の体感と単旋律の表情づけ（準備中）</div>
+      <span style="color:var(--ink-muted); font-size:0.8rem;">読み物コラム</span>
+    </div>
+
+  </main>
+
+  <!-- Persistent Experiment Keyboard Dock -->
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜L / W,E,T,Y,U）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js"></script>
+  <script src="js/piano-dock.js"></script>
+  <script>
+    const STORAGE_KEY = 'soundhack_done_articles';
+
+    function getDoneSet() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+      } catch (e) { return new Set(); }
+    }
+
+    function renderArticles(filterLevel) {
+      const container = document.getElementById('article-index-list');
+      const doneSet = getDoneSet();
+      const items = (window.SOUNDHACK_ARTICLES || []).filter(a => filterLevel === 'all' || a.level === filterLevel);
+
+      if (items.length === 0) {
+        container.innerHTML = '<div class="index-row"><div><div class="index-title" style="color:var(--ink-muted);">このレベルの記事は順次公開予定です。</div></div></div>';
+        return;
+      }
+
+      container.innerHTML = items.map(a => {
+        const isDone = doneSet.has(a.id);
+        return `
+          <div class="index-row">
+            <div>
+              <span class="index-meta">${a.levelLabel}</span>
+              <a href="${a.url}" class="index-title">${a.title}</a>
+              <div class="index-practice">${a.practice}</div>
+            </div>
+            <button class="check-btn ${isDone ? 'done' : ''}" onclick="toggleDone('${a.id}', this)">
+              ${isDone ? '✓ 習得済み' : '未習得'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.filterArticles = function (level, btn) {
+      document.querySelectorAll('.finder-tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderArticles(level);
+    };
+
+    window.toggleDone = function (id, btn) {
+      const doneSet = getDoneSet();
+      if (doneSet.has(id)) {
+        doneSet.delete(id);
+        btn.classList.remove('done');
+        btn.textContent = '未習得';
+      } else {
+        doneSet.add(id);
+        btn.classList.add('done');
+        btn.textContent = '✓ 習得済み';
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+    };
+
+    renderArticles('all');
+  </script>
+</body>
+</html>

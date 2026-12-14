@@ -1,0 +1,167 @@
+/**
+ * SoundHack Lab — Articles Master Data (Ordered by Learning Progression)
+ */
+window.SOUNDHACK_ARTICLES = [
+  {
+    id: "article-2",
+    step: "#01",
+    url: "article-2.html",
+    level: "lv1",
+    levelLabel: "#01 / LEVEL 01 / FOUNDATION",
+    title: "初心者のための譜面の読み方 — まずは覚える最小限の基礎",
+    practice: "練習：ド・レ・ミ・ファ・ソを1音ずつゆっくり弾いてみる"
+  },
+  {
+    id: "article-3",
+    step: "#02",
+    url: "article-3.html",
+    level: "lv1",
+    levelLabel: "#02 / LEVEL 01 / FOUNDATION",
+    title: "鍵盤の並びとリズムの基本 — 「ド」の位置と一定の拍子をつかむ",
+    practice: "練習：4拍子メトロノームに合わせて1拍に1音ずつ弾く"
+  },
+  {
+    id: "article-7",
+    step: "#03",
+    url: "article-7.html",
+    level: "lv1",
+    levelLabel: "#03 / LEVEL 01 / FOUNDATION",
+    title: "音の呼び方の地図 — ドレミ・CDEFG・ツェーデー・ハニホを整理する",
+    practice: "練習：まずは「ド＝C」「ソ＝G」「ラ＝A」を英語で言えるようにする"
+  },
+  {
+    id: "article-9",
+    step: "#04",
+    url: "article-9.html",
+    level: "lv1",
+    levelLabel: "#04 / LEVEL 01 / FOUNDATION",
+    title: "音と音の最小距離「半音・全音」と臨時記号（♯・♭・♮）",
+    practice: "練習：ファ♯とシ♭を見つけ、黒鍵なしの半音（ミ-ファ）を確かめる"
+  },
+  {
+    id: "article-10",
+    step: "#05",
+    url: "article-10.html",
+    level: "lv1",
+    levelLabel: "#05 / LEVEL 01 / RHYTHM 01",
+    title: "リズム道場①【Lv1〜5】：四分・八分音符と四分休符の土台",
+    practice: "練習：リズム道場 Lv1〜Lv5 を叩いて休符と八分音符に慣れる"
+  },
+  {
+    id: "article-16",
+    step: "#06",
+    url: "article-16.html",
+    level: "lv1",
+    levelLabel: "#06 / LEVEL 01 / RHYTHM 02",
+    title: "リズム道場②【Lv6〜10】：3/4・6/8拍子と八分休符（裏拍）のノリ",
+    practice: "練習：Lv6（3/4ワルツ）と Lv9（6/8拍子）を精度80%以上で叩く"
+  },
+  {
+    id: "article-17",
+    step: "#07",
+    url: "article-17.html",
+    level: "lv1",
+    levelLabel: "#07 / LEVEL 01 / RHYTHM 03",
+    title: "リズム道場③【Lv11〜15】：タイ（シンコペーション）と十六分音符",
+    practice: "練習：Lv11（タイ）と Lv13（十六分音符）をノーミスで繋ぐ"
+  },
+  {
+    id: "article-18",
+    step: "#08",
+    url: "article-18.html",
+    level: "lv1",
+    levelLabel: "#08 / LEVEL 01 / RHYTHM FINAL",
+    title: "リズム道場④【Lv16〜20＋修了試験】：変拍子と全要素マスター",
+    practice: "練習：🏆 修了試験（8小節チャレンジ）で精度80%以上を達成する"
+  },
+  {
+    id: "article-11",
+    step: "#09",
+    url: "article-11.html",
+    level: "lv1",
+    levelLabel: "#09 / LEVEL 01 / FOUNDATION",
+    title: "音の長さを操る記号「付点・タイ・スラー」と「3拍子」の世界",
+    practice: "練習：3拍子の1拍目でドを押し、3拍伸ばし切る感覚を掴む"
+  },
+  {
+    id: "article-12",
+    step: "#10",
+    url: "article-12.html",
+    level: "lv1",
+    levelLabel: "#10 / LEVEL 01 / FOUNDATION",
+    title: "低音を支える「ヘ音記号」と「大譜表」— 両手で音楽を見る視点",
+    practice: "練習：中央のド（C4）を基準に音域の上下をイメージする"
+  },
+  {
+    id: "article-13",
+    step: "#11",
+    url: "article-13.html",
+    level: "lv1",
+    levelLabel: "#11 / LEVEL 01 / FOUNDATION",
+    title: "楽譜を「感情の地図」として読む（強弱・テンポ・反復記号）",
+    practice: "練習：p（弱く）と f（強く）のニュアンスを意識して弾き分ける"
+  },
+  {
+    id: "article-14",
+    step: "#12",
+    url: "article-14.html",
+    level: "lv1",
+    levelLabel: "#12 / LEVEL 01 / FOUNDATION",
+    title: "指を自在に動かす基礎フォームと運指（指番号1〜5・親指くぐり）",
+    practice: "練習：1・2・3 → 1・2・3・4・5 の親指くぐりを滑らかに動かす"
+  },
+  {
+    id: "article-15",
+    step: "#13",
+    url: "article-15.html",
+    level: "lv1",
+    levelLabel: "#13 / LEVEL 01 / FOUNDATION FINAL",
+    title: "【Level 1 修了】初めての1曲を奏でる ＆ 「耳で音を探す」基礎ワーク",
+    practice: "練習：課題メロディを強弱つきで弾き、2音チャレンジで音を探す"
+  },
+  {
+    id: "article-1",
+    step: "#14",
+    url: "article-1.html",
+    level: "lv2",
+    levelLabel: "#14 / LEVEL 02 / MECHANISM",
+    title: "なぜ「ドとソ」は美しいのか？ピタゴラスが見つけた『2：3』の魔法",
+    practice: "練習：どの音からでも1度と5度（完全5度）を押さえる"
+  },
+  {
+    id: "article-4",
+    step: "#15",
+    url: "article-4.html",
+    level: "lv2",
+    levelLabel: "#15 / LEVEL 02 / MECHANISM",
+    title: "固定ド・移動ド・度数 — 「響きの関係」を数字で捉える",
+    practice: "練習：キーを変えても1・3・5度の明るい響きを見つけられる"
+  },
+  {
+    id: "article-5",
+    step: "#16",
+    url: "article-5.html",
+    level: "lv2",
+    levelLabel: "#16 / LEVEL 02 / MECHANISM",
+    title: "明るい音と暗い音 — たった1音（3度）の違いで表情が変わる仕組み",
+    practice: "練習：3度の音を半音上下させてメジャーとマイナーを弾き分ける"
+  },
+  {
+    id: "article-8",
+    step: "#17",
+    url: "article-8.html",
+    level: "lv2",
+    levelLabel: "#17 / LEVEL 02 / MECHANISM",
+    title: "スケールの組み立て方 — 「全・全・半・全・全・全・半」の法則",
+    practice: "練習：レ（D）から同じ歩幅でDメジャースケールを組み立てて弾く"
+  },
+  {
+    id: "article-6",
+    step: "#18",
+    url: "article-6.html",
+    level: "lv4",
+    levelLabel: "#18 / LEVEL 04 / ENSEMBLE",
+    title: "ドラムの「合いの手」入門 — 会話の相槌のように音楽を色付ける仕組み",
+    practice: "練習：合いの手ありのビートを聴きながら2〜3音でリズムの隙間を弾く"
+  }
+];

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スケールの組み立て方 — 「全・全・半・全・全・全・半」の法則 | SoundHack Lab</title>
+  <meta name="description" content="ドレミファソラシド（メジャースケール）がどうやって組み立てられているのか。全音と半音のルール、黒鍵がない理由、シャープが増える仕組みを解説します。">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">#17 / LEVEL 02 / MECHANISM</span>
+      <h1>スケールの組み立て方 —<br>「全・全・半・全・全・全・半」の法則</h1>
+
+      <p>
+        ここまで「ドとソ」「度数」「メジャーとマイナー」の仕組みを学んできました。次は、音楽のメロディやコードを作るための材料となる<strong>「スケール（音階）」の組み立て方</strong>を解き明かします。実は、どの音から始めても「たった1つの階段のルール」を使うだけで、明るいドレミ（メジャースケール）が作れるのです。
+      </p>
+
+      <div class="video-frame">
+        <span class="video-tag">Concept Video (YouTube Embed)</span>
+        <div class="play-icon">▶</div>
+        <div style="font-size:0.95rem; font-weight:600;">【動画枠】全音と半音の階段で「ドレミ」を組み立てる（約2分）</div>
+      </div>
+
+      <h2 class="section-sub">1. 「全音」と「半音」という2種類の歩幅</h2>
+      <p>
+        ピアノの鍵盤で、黒鍵も含めて<strong>すぐ隣りの鍵盤へ1つ進む距離を「半音」</strong>、<strong>1つ飛ばして2つ進む距離を「全音」</strong>と呼びます。
+      </p>
+      <p>
+        私たちがよく知っている「ド・レ・ミ・ファ・ソ・ラ・シ・ド」は、実は<strong>「全・全・半・全・全・全・半」</strong>という歩幅で階段を登っています。ミとファの間、シとドの間だけは「半音（すぐ隣）」なので、間に黒鍵が挟まっていないのです。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 175" width="100%" style="max-width:560px;" xmlns="http://www.w3.org/2000/svg">
+          <!-- 8 White Keys (C..C) x=60..540, width=60 -->
+          <rect x="60" y="55" width="60" height="95" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+          <rect x="120" y="55" width="60" height="95" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+          <rect x="180" y="55" width="60" height="95" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+          <rect x="240" y="55" width="60" height="95" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+          <rect x="300" y="55" width="60" height="95" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+          <rect x="360" y="55" width="60" height="95" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+          <rect x="420" y="55" width="60" height="95" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+          <rect x="480" y="55" width="60" height="95" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+          <!-- Black keys -->
+          <rect x="103" y="55" width="32" height="58" rx="2" fill="#18181b"/>
+          <rect x="163" y="55" width="32" height="58" rx="2" fill="#18181b"/>
+          <rect x="283" y="55" width="32" height="58" rx="2" fill="#18181b"/>
+          <rect x="343" y="55" width="32" height="58" rx="2" fill="#18181b"/>
+          <rect x="403" y="55" width="32" height="58" rx="2" fill="#18181b"/>
+          <!-- Step arcs -->
+          <path d="M90 50 Q120 22 150 50" fill="none" stroke="#52525b" stroke-width="1.8"/>
+          <text x="120" y="25" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">全</text>
+          <path d="M150 50 Q180 22 210 50" fill="none" stroke="#52525b" stroke-width="1.8"/>
+          <text x="180" y="25" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">全</text>
+          <path d="M210 50 Q240 30 270 50" fill="none" stroke="#b45309" stroke-width="2.2"/>
+          <text x="240" y="25" font-size="12" font-weight="800" text-anchor="middle" fill="#b45309">半</text>
+          <path d="M270 50 Q300 22 330 50" fill="none" stroke="#52525b" stroke-width="1.8"/>
+          <text x="300" y="25" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">全</text>
+          <path d="M330 50 Q360 22 390 50" fill="none" stroke="#52525b" stroke-width="1.8"/>
+          <text x="360" y="25" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">全</text>
+          <path d="M390 50 Q420 22 450 50" fill="none" stroke="#52525b" stroke-width="1.8"/>
+          <text x="420" y="25" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">全</text>
+          <path d="M450 50 Q480 30 510 50" fill="none" stroke="#b45309" stroke-width="2.2"/>
+          <text x="480" y="25" font-size="12" font-weight="800" text-anchor="middle" fill="#b45309">半</text>
+          <!-- Note names -->
+          <text x="90" y="138" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">ド</text>
+          <text x="150" y="138" font-size="12" text-anchor="middle" fill="#52525b">レ</text>
+          <text x="210" y="138" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">ミ</text>
+          <text x="270" y="138" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">ファ</text>
+          <text x="330" y="138" font-size="12" text-anchor="middle" fill="#52525b">ソ</text>
+          <text x="390" y="138" font-size="12" text-anchor="middle" fill="#52525b">ラ</text>
+          <text x="450" y="138" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">シ</text>
+          <text x="510" y="138" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">ド</text>
+        </svg>
+        <div class="diagram-caption">図1：メジャースケールの設計図「全・全・半・全・全・全・半」</div>
+      </div>
+
+      <h2 class="section-sub">2. 別の音から同じルールで組み立ててみる</h2>
+      <p>
+        では、「ソ（G）」からスタートして同じ「全・全・半・全・全・全・半」の階段を登るとどうなるでしょうか？
+        最後に<strong>ミ</strong>から1つ飛ばして進むため（ミとファの間が半音なので）、<strong>「ファ」ではなく黒鍵の「ファ♯」を通る</strong>ことになります。これが、楽譜の最初に♯（シャープ）や♭（フラット）が付く理由であり、ポップス作曲（DAWのスケールハイライトなど）で「このキーで使える音」が決まる正体です。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">常設鍵盤で「スケールの組み立て」を聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playScaleDemo(['C4','D4','E4','F4','G4','A4','B4','C5'], 'Cメジャースケール（白鍵だけで全・全・半・全・全・全・半）')">
+            ▶ Cメジャースケール（ドから）
+          </button>
+          <button class="minimal-btn accent" onclick="playScaleDemo(['G4','A4','B4','C5','D5','E5','F#5','G5'], 'Gメジャースケール（ファ♯を通ることで同じドレミに聴こえます）')">
+            ▶ Gメジャースケール（ソから・ファ♯使用）
+          </button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        画面下の鍵盤で「レ（Sキー）」から始めて、自分で「全・全・半・全・全・全・半」を数えながら1音ずつ押してみてください（音名：レ(D) → ミ(E) → ファ♯(F♯) → ソ(G) → ラ(A) → シ(B) → ド♯(C♯) → レ(D)）。7音が確認できたら、その中から好きな3〜4音だけを選んで、リズムをつけて自由に並べてみましょう（アドリブの原点です）。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 音の雑学：なぜピアノは「ド」から白鍵だけで弾ける形なの？</span>
+        現在のような白鍵と黒鍵の形が定着する前、昔の鍵盤楽器は教会音楽でよく使われた「白鍵の音（7音）」を中心に作られていました。その後、転調や半音表現が必要になるにつれて、白鍵の間に小さな黒鍵が追加されていき、今の「Cメジャーなら白鍵だけで弾けるデザイン」が完成しました。
+      </div>
+
+      <div class="step-nav">
+        <a href="article-5.html">← 前のステップ：明るい音と暗い音</a>
+        <a href="article-6.html">次のステップ（Level 4）：ドラムの「合いの手」入門 →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜L / W,E,T,Y,U）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/piano-dock.js"></script>
+  <script>
+    function playScaleDemo(notes, msg) {
+      playScaleSequence(notes, msg, 380);
+    }
+    initArticleProgress('article-8');
+  </script>
+</body>
+</html>

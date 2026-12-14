@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>リズム道場②【Lv6〜10】：3/4・6/8拍子と八分休符（裏拍） | SoundHack Lab</title>
+  <meta name="description" content="3/4拍子（ワルツ）と6/8拍子の重力の違い、そして表拍を抜いて裏拍を際立たせる「八分休符」のノリをリズム道場（Lv6〜10）で体得します。">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">#06 / LEVEL 01 / RHYTHM 02</span>
+      <h1>リズム道場②【Lv6〜10】：<br>3/4・6/8拍子と八分休符（裏拍）のノリ</h1>
+
+      <p>
+        4/4拍子の基礎が身についたら、次は<strong>「拍子の揺れ（3/4拍子・6/8拍子）」</strong>と<strong>「裏拍のノリ（八分休符）」</strong>に挑戦しましょう。ポップスやクラシックの名曲の多くは、この2つのリズムの魔法で書かれています。
+      </p>
+
+      <div class="video-frame">
+        <span class="video-tag">Concept Video (YouTube Embed)</span>
+        <div class="play-icon">▶</div>
+        <div style="font-size:0.95rem; font-weight:600;">【動画枠】3/4ワルツと6/8のうねり、八分休符（裏拍）の取り方（約2分）</div>
+      </div>
+
+      <h2 class="section-sub">1. 「3/4拍子」と「6/8拍子」の重心のちがい</h2>
+      <ul class="level-list" style="font-size:0.94rem; margin-bottom:20px;">
+        <li><strong>3/4拍子（ワルツ）</strong>：「<strong>1</strong>・2・3、<strong>1</strong>・2・3」と1拍目に重心が落ち、2・3拍目が軽く浮く3拍の循環です。</li>
+        <li><strong>6/8拍子（大きな2拍子）</strong>：「<strong>1</strong>・2・3・<strong>4</strong>・5・6」と3つずつのまとまりで揺れる、波のようなリズムです。</li>
+        <li><strong>八分休符（裏拍）</strong>：「1（ウン）・ト」のように拍の頭を休んで裏で鳴らすと、一気に跳ねるようなグルーヴが生まれます。</li>
+      </ul>
+
+      <h2 class="section-sub">2. リズム道場（Lv6〜10 を練習してみよう）</h2>
+      <p>
+        下のアプリで <strong>Lv6（3/4ワルツ）〜 Lv10（6/8拍子＋八分休符）</strong> を選んで叩いてみましょう。拍子に合わせて上のランプの個数も自動で切り替わります。
+      </p>
+
+      <div id="rhythm-dojo-mount"></div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        Lv6（3/4拍子）と Lv9（6/8拍子）のランプの光り方の違いを目で追いながら、それぞれ精度80%以上を目指して叩いてみましょう。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 音の雑学：なぜ6/8拍子は「3/4」と約分しないの？</span>
+        算数では 6/8 と 3/4 は同じ値に見えますが、音楽では「どこに強い拍（重心）が来るか」が全く異なります。3/4は「2つ割り×3拍」、6/8は「3つ割り×2拍」という別の乗り物なのです。
+      </div>
+
+      <div class="step-nav">
+        <a href="article-10.html">← 前のステップ：リズム道場①【Lv1〜5】</a>
+        <a href="article-17.html">次のステップ：リズム道場③【Lv11〜15】タイと16分音符 →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/piano-dock.js"></script>
+  <script src="js/rhythm-dojo.js"></script>
+  <script>
+    renderRhythmDojo('rhythm-dojo-mount', 'lv6');
+    initArticleProgress('article-16');
+  </script>
+</body>
+</html>
