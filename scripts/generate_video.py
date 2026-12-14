@@ -279,22 +279,23 @@ def tts_to_wav(
         import urllib.parse
         import urllib.request
 
-        base_url = "http://127.0.0.1:10101" if engine == "aivis" else "http://127.0.0.1:50021"
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        base_url = "http://localhost:10101" if engine == "aivis" else "http://localhost:50021"
         if engine == "aivis" and speaker_id == 0:
-            with urllib.request.urlopen(f"{base_url}/speakers", timeout=5) as resp:
+            with opener.open(f"{base_url}/speakers", timeout=5) as resp:
                 speakers = json.loads(resp.read().decode("utf-8"))
                 if speakers and speakers[0].get("styles"):
                     speaker_id = speakers[0]["styles"][0]["id"]
         q_url = f"{base_url}/audio_query?text={urllib.parse.quote(text)}&speaker={speaker_id}"
-        req = urllib.request.Request(q_url, method="POST")
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        req = urllib.request.Request(q_url, data=b"", method="POST")
+        with opener.open(req, timeout=30) as resp:
             query_json = resp.read()
         s_url = f"{base_url}/synthesis?speaker={speaker_id}"
         s_req = urllib.request.Request(
             s_url, data=query_json, headers={"Content-Type": "application/json"}, method="POST"
         )
         raw_wav = out_wav.with_suffix(".raw.wav")
-        with urllib.request.urlopen(s_req, timeout=30) as resp:
+        with opener.open(s_req, timeout=60) as resp:
             raw_wav.write_bytes(resp.read())
         subprocess.run(
             [ffmpeg_exe, "-y", "-i", str(raw_wav), "-ar", str(SAMPLE_RATE), "-ac", "1", str(out_wav)],
