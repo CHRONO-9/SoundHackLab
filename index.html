@@ -44,14 +44,25 @@
       <span class="section-num">ARTICLES</span>
     </div>
 
-    <div class="finder-tabs">
-      <button class="finder-tab active" onclick="filterArticles('all', this)">すべて表示</button>
-      <button class="finder-tab" onclick="filterArticles('lv1', this)">Level 1：基礎体力</button>
-      <button class="finder-tab" onclick="filterArticles('lv2', this)">Level 2：音の仕組み</button>
-      <button class="finder-tab" onclick="filterArticles('lv3', this)">Level 3：コード・スケール</button>
-      <button class="finder-tab" onclick="filterArticles('lv4', this)">Level 4：アンサンブル</button>
-      <button class="finder-tab" onclick="filterArticles('lv5', this)">Level 5：アレンジ</button>
-      <button class="finder-tab" onclick="filterArticles('goal', this)">Goal：アドリブ・作曲</button>
+    <div class="smart-progress-panel" id="smart-progress-panel">
+      <div class="progress-header">
+        <span class="progress-label">LEARNING PROGRESS</span>
+        <span class="progress-stats" id="progress-stats">0 / 0 習得済み (0%)</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="next-step-card" id="next-step-card"></div>
+    </div>
+
+    <div class="finder-tabs" id="finder-tabs">
+      <button class="finder-tab active" data-level="all" onclick="filterArticles('all', this)">すべて表示</button>
+      <button class="finder-tab" data-level="lv1" onclick="filterArticles('lv1', this)">Level 1：基礎体力</button>
+      <button class="finder-tab" data-level="lv2" onclick="filterArticles('lv2', this)">Level 2：音の仕組み</button>
+      <button class="finder-tab" data-level="lv3" onclick="filterArticles('lv3', this)">Level 3：コード・スケール</button>
+      <button class="finder-tab" data-level="lv4" onclick="filterArticles('lv4', this)">Level 4：アンサンブル</button>
+      <button class="finder-tab" data-level="lv5" onclick="filterArticles('lv5', this)">Level 5：アレンジ</button>
+      <button class="finder-tab" data-level="goal" onclick="filterArticles('goal', this)">Goal：アドリブ・作曲</button>
     </div>
 
     <div class="article-index-list" id="article-index-list"></div>
@@ -100,6 +111,7 @@
   <script src="js/piano-dock.js"></script>
   <script>
     const STORAGE_KEY = 'soundhack_done_articles';
+    let currentFilter = 'all';
 
     function getDoneSet() {
       try {
@@ -107,26 +119,89 @@
       } catch (e) { return new Set(); }
     }
 
+    function updateTabCounts() {
+      const articles = window.SOUNDHACK_ARTICLES || [];
+      document.querySelectorAll('#finder-tabs .finder-tab').forEach(btn => {
+        const level = btn.dataset.level;
+        if (!level) return;
+        const count = level === 'all'
+          ? articles.length
+          : articles.filter(a => a.level === level).length;
+
+        let badge = btn.querySelector('.tab-count');
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'tab-count';
+          btn.appendChild(badge);
+        }
+        badge.textContent = count;
+        btn.classList.toggle('is-empty', count === 0);
+      });
+    }
+
+    function renderProgressAndNext(doneSet) {
+      const articles = window.SOUNDHACK_ARTICLES || [];
+      const total = articles.length;
+      const doneCount = articles.filter(a => doneSet.has(a.id)).length;
+      const percent = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      document.getElementById('progress-stats').textContent = `${doneCount} / ${total} 習得済み (${percent}%)`;
+      document.getElementById('progress-fill').style.width = `${percent}%`;
+
+      const nextArticle = articles.find(a => !doneSet.has(a.id));
+      const nextCard = document.getElementById('next-step-card');
+
+      if (!nextArticle) {
+        nextCard.innerHTML = `
+          <div class="next-step-info">
+            <span class="next-step-kicker">ALL COMPLETED</span>
+            <div class="next-step-title">公開中の全 ${total} ステップを習得しました！</div>
+            <div class="next-step-practice">復習したい記事を下の一覧から選ぶか、新しい記事の公開をお待ちください。</div>
+          </div>
+        `;
+        return null;
+      }
+
+      const kickerText = doneCount === 0
+        ? `FIRST STEP · ${nextArticle.step}`
+        : `NEXT STEP · ${nextArticle.step}`;
+
+      nextCard.innerHTML = `
+        <div class="next-step-info">
+          <span class="next-step-kicker">${kickerText}</span>
+          <a href="${nextArticle.url}" class="next-step-title">${nextArticle.title}</a>
+          <div class="next-step-practice">${nextArticle.practice}</div>
+        </div>
+        <a href="${nextArticle.url}" class="next-step-cta">${doneCount === 0 ? 'ここから始める →' : '続きへ進む →'}</a>
+      `;
+      return nextArticle.id;
+    }
+
     function renderArticles(filterLevel) {
       const container = document.getElementById('article-index-list');
       const doneSet = getDoneSet();
+      const nextId = renderProgressAndNext(doneSet);
       const items = (window.SOUNDHACK_ARTICLES || []).filter(a => filterLevel === 'all' || a.level === filterLevel);
 
       if (items.length === 0) {
-        container.innerHTML = '<div class="index-row"><div><div class="index-title" style="color:var(--ink-muted);">このレベルの記事は順次公開予定です。</div></div></div>';
+        container.innerHTML = '<div class="index-row" style="cursor:default;"><div class="index-step">—</div><div class="index-content"><div class="index-title" style="color:var(--ink-muted);">このレベルの記事は順次公開予定です。</div></div></div>';
         return;
       }
 
       container.innerHTML = items.map(a => {
         const isDone = doneSet.has(a.id);
+        const isNext = a.id === nextId;
+        const cleanMeta = a.levelLabel.replace(/^#\d+\s*\/\s*/, '');
+        const rowClass = `index-row${isDone ? ' is-done' : ''}${isNext ? ' is-next' : ''}`;
         return `
-          <div class="index-row">
-            <div>
-              <span class="index-meta">${a.levelLabel}</span>
+          <div class="${rowClass}" onclick="openArticle(event, '${a.url}')">
+            <div class="index-step">${a.step}</div>
+            <div class="index-content">
+              <span class="index-meta">${cleanMeta}</span>
               <a href="${a.url}" class="index-title">${a.title}</a>
               <div class="index-practice">${a.practice}</div>
             </div>
-            <button class="check-btn ${isDone ? 'done' : ''}" onclick="toggleDone('${a.id}', this)">
+            <button class="check-btn ${isDone ? 'done' : ''}" onclick="toggleDone(event, '${a.id}')">
               ${isDone ? '✓ 習得済み' : '未習得'}
             </button>
           </div>
@@ -134,27 +209,32 @@
       }).join('');
     }
 
+    window.openArticle = function (event, url) {
+      if (event.target.closest('a, button')) return;
+      window.location.href = url;
+    };
+
     window.filterArticles = function (level, btn) {
+      currentFilter = level;
       document.querySelectorAll('.finder-tab').forEach(t => t.classList.remove('active'));
       if (btn) btn.classList.add('active');
       renderArticles(level);
     };
 
-    window.toggleDone = function (id, btn) {
+    window.toggleDone = function (event, id) {
+      event.stopPropagation();
       const doneSet = getDoneSet();
       if (doneSet.has(id)) {
         doneSet.delete(id);
-        btn.classList.remove('done');
-        btn.textContent = '未習得';
       } else {
         doneSet.add(id);
-        btn.classList.add('done');
-        btn.textContent = '✓ 習得済み';
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+      renderArticles(currentFilter);
     };
 
-    renderArticles('all');
+    updateTabCounts();
+    renderArticles(currentFilter);
   </script>
 </body>
 </html>
