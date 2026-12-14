@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>キー（調）と調号の法則 — なぜ♯と♭は決まった順番で増えるのか | SoundHack Lab</title>
+  <meta name="description" content="「ファ・ド・ソ・レ・ラ・ミ・シ」の謎を解き明かします。全・全・半・全・全・全・半の法則を別の音から始めると自然に決まる調号の仕組みと、キーの即座な見抜き方。">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">#20 / LEVEL 02 / MECHANISM</span>
+      <h1>キー（調）と調号の法則 — なぜ♯と♭は決まった順番で増えるのか</h1>
+
+      <p>
+        楽譜の最初についている「♯」や「♭」のまとまり（<strong>調号</strong>）。「♯はファ・ド・ソ・レ・ラ・ミ・シの順に増える」と丸暗記させられた経験がある方も多いのではないでしょうか。実はこれ、#16で学んだメジャースケールの歩幅<strong>「全・全・半・全・全・全・半」</strong>を当てはめると、自動的に決まる美しい法則なのです。
+      </p>
+
+      <h2 class="section-sub">1. スタート地点を5度上（ソ）へ移すと、♯が1つ生まれる</h2>
+      <p>
+        白鍵だけの Cメジャー（ドから始まる）の次に、5度上の「ソ（G）」からメジャースケールの歩幅で登ってみましょう。すると、7番目の「ファ」だけ半音低いため、<strong>「ファ♯」に1つだけ変える</strong>と完璧なドレミファソラシドになります。
+      </p>
+      <p>
+        さらにその5度上の「レ（D）」から始めると、今度は「ファ♯」に加えて<strong>「ド♯」</strong>が必要になります。こうして5度上へ進むたびに、♯は必ず「ファ → ド → ソ → レ → ラ → ミ → シ」の順番で1つずつ増えていきます。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 155" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <rect x="20" y="20" width="265" height="115" rx="4" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+          <text x="152" y="45" font-size="11.5" font-weight="700" text-anchor="middle" fill="#18181b">♯が増える順番（5度上へ移動）</text>
+          <text x="152" y="70" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">ファ → ド → ソ → レ → ラ → ミ → シ</text>
+          <text x="152" y="95" font-size="10.5" text-anchor="middle" fill="#52525b">♯1つ(ファ♯) ＝ Gメジャー</text>
+          <text x="152" y="114" font-size="10.5" text-anchor="middle" fill="#52525b">見抜き方：最後の♯の「半音上」がキー</text>
+
+          <rect x="315" y="20" width="265" height="115" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+          <text x="447" y="45" font-size="11.5" font-weight="700" text-anchor="middle" fill="#18181b">♭が増える順番（5度下／4度上へ移動）</text>
+          <text x="447" y="70" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">シ → ミ → ラ → レ → ソ → ド → ファ</text>
+          <text x="447" y="95" font-size="10.5" text-anchor="middle" fill="#52525b">♭1つ(シ♭) ＝ Fメジャー</text>
+          <text x="447" y="114" font-size="10.5" text-anchor="middle" fill="#52525b">見抜き方：最後から2番目の♭がキー</text>
+        </svg>
+        <div class="diagram-caption">図：♯は「ファドソレラミシ」、♭はその逆順「シミラレソドファ」</div>
+      </div>
+
+      <h2 class="section-sub">2. ♭は「4度上（ファ）」へ進むと、逆順で1つずつ増える</h2>
+      <p>
+        反対に、ドから4度上の「ファ（F）」からスタートすると、4番目の「シ」が高すぎるため、<strong>「シ♭」に1つだけ下げる</strong>ことで自然なメジャースケールになります。以降、♭は♯のまったく逆順「シ → ミ → ラ → レ → ソ → ド → ファ」で増えていきます。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">調号がついたスケールを聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playScaleSequence(['C4','D4','E4','F4','G4','A4','B4','C5'], 'Cメジャー（調号なし）')">Cメジャー（♯/♭なし）</button>
+          <button class="minimal-btn accent" onclick="playScaleSequence(['G4','A4','B4','C5','D5','E5','F#5','G5'], 'Gメジャー（ファ♯が1つ：最後のファ♯の半音上がG！）')">Gメジャー（♯1つ：ファ♯）</button>
+          <button class="minimal-btn" onclick="playScaleSequence(['D4','E4','F#4','G4','A4','B4','C#5','D5'], 'Dメジャー（ファ♯・ド♯の2つ：ド♯の半音上がD！）')">Dメジャー（♯2つ：ファ♯・ド♯）</button>
+          <button class="minimal-btn accent" onclick="playScaleSequence(['F4','G4','A4','Bb4','C5','D5','E5','F5'], 'Fメジャー（シ♭が1つ：シ♭で自然な4番目の音になります）')">Fメジャー（♭1つ：シ♭）</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        画面下の鍵盤で「ファ（F）」から白鍵だけで階段を登ってみてください。4番目の「シ（J）」だけ不自然に高く聴こえるはずです。そこを黒鍵の「シ♭（U）」に置き換えて、美しいFメジャースケールを完成させましょう。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / なぜ吹奏楽は「♭系（B♭・E♭・F）」の曲が多いのか？</span>
+        調号が♭1つなら「F」、♭2つ以上なら「最後から2番目の♭」がそのままメジャーキーになります（例：シ♭・ミ♭の2つなら B♭メジャー）。吹奏楽でよく使われるトランペットやクラリネット、サックスの多くは「♭系のキー」で吹きやすいように設計された移調楽器のため、吹奏楽の楽譜には♭が2〜3個ついた曲が多く登場します。
+      </div>
+
+      <div class="step-nav">
+        <a href="article-21.html">← 前のステップ：度数の完全マップ</a>
+        <a href="article-23.html">次のステップ：五度圏（Circle of Fifths）の地図 →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/piano-dock.js"></script>
+  <script>
+    initArticleProgress('article-22');
+  </script>
+</body>
+</html>

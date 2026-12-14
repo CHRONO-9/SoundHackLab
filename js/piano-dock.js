@@ -140,6 +140,52 @@
     });
   };
 
+  window.playChordSequence = function (seq, stepMs, noteDur) {
+    window.stopAllAudio();
+    ensureDockOpen();
+    const interval = stepMs || 850;
+    const dur = noteDur || 0.9;
+    const status = document.getElementById('dock-status');
+    seq.forEach((step, idx) => {
+      const tid = setTimeout(() => {
+        clearLit();
+        (step.notes || []).forEach((n, i) => {
+          litNote(n);
+          const nTid = setTimeout(() => playTone(FREQS[n], dur), i * 35);
+          sequenceTimers.push(nTid);
+        });
+        if (status && step.label) status.textContent = step.label;
+      }, idx * interval);
+      sequenceTimers.push(tid);
+    });
+    const endTid = setTimeout(clearLit, seq.length * interval + 200);
+    sequenceTimers.push(endTid);
+  };
+
+  window.playFreqsTone = function (items, msg, dur) {
+    window.stopAllAudio();
+    const c = getCtx();
+    const now = c.currentTime;
+    const d = dur || 1.6;
+    items.forEach(item => {
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.type = item.type || 'sine';
+      o.frequency.setValueAtTime(item.freq, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.exponentialRampToValueAtTime(item.gain || 0.14, now + 0.03);
+      g.gain.setValueAtTime(item.gain || 0.14, Math.max(now + 0.04, now + d - 0.25));
+      g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+      o.connect(g);
+      g.connect(masterNode);
+      o.start(now);
+      o.stop(now + d + 0.05);
+      activeOscs.push(o);
+    });
+    const status = document.getElementById('dock-status');
+    if (status && msg) status.textContent = msg;
+  };
+
   window.playInterval = function (f1, f2, msg) {
     window.stopAllAudio();
     const c = getCtx();

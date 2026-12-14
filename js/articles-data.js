@@ -147,11 +147,101 @@ window.SOUNDHACK_ARTICLES = [
     practice: "練習：レ（D）から同じ歩幅でDメジャースケールを組み立てて弾く"
   },
   {
-    id: "article-6",
+    id: "article-19",
     step: "#17",
+    url: "article-19.html",
+    level: "lv2",
+    levelLabel: "#17 / LEVEL 02 / MECHANISM",
+    title: "倍音と音色の正体 — 1つの音の中に隠れた「見えないオーケストラ」",
+    practice: "練習：ド（A）を鳴らし、上のド（K）とソ（G5）が倍音として隠れているのを確かめる"
+  },
+  {
+    id: "article-20",
+    step: "#18",
+    url: "article-20.html",
+    level: "lv2",
+    levelLabel: "#18 / LEVEL 02 / MECHANISM",
+    title: "純正律と12平均律 — なぜピアノは「ほんの少し濁らせて」調律するのか",
+    practice: "練習：Cメジャー（A+D+G）の3度の揺れと、5度（A+G）の澄み方を聴き比べる"
+  },
+  {
+    id: "article-21",
+    step: "#19",
+    url: "article-21.html",
+    level: "lv2",
+    levelLabel: "#19 / LEVEL 02 / MECHANISM",
+    title: "度数の完全マップ — 「完全・長・短・増・減」を半音の数で整理する",
+    practice: "練習：ド（A）に対しファ（F）・ファ♯（T）・ソ（G）を鳴らしトライトーンの緊張を掴む"
+  },
+  {
+    id: "article-22",
+    step: "#20",
+    url: "article-22.html",
+    level: "lv2",
+    levelLabel: "#20 / LEVEL 02 / MECHANISM",
+    title: "キー（調）と調号の法則 — なぜ♯と♭は決まった順番で増えるのか",
+    practice: "練習：ファ（F）から白鍵で登り、シをシ♭（U）に変えてFメジャースケールを作る"
+  },
+  {
+    id: "article-23",
+    step: "#21",
+    url: "article-23.html",
+    level: "lv2",
+    levelLabel: "#21 / LEVEL 02 / MECHANISM",
+    title: "五度圏（Circle of Fifths）の地図 — 12のキーをつなぐ魔法の時計",
+    practice: "練習：C（A・D・G）→ F（F・H・K）→ G（G・J・L）→ C の滑らかなつながりを弾く"
+  },
+  {
+    id: "article-24",
+    step: "#22",
+    url: "article-24.html",
+    level: "lv2",
+    levelLabel: "#22 / LEVEL 02 / MECHANISM",
+    title: "マイナースケールの3つの顔 — ナチュラル・ハーモニック・メロディックの正体",
+    practice: "練習：ソ→ラ♭→シ♭→ドから、シ♮・ラ♮へ1音ずつ変えて表情の違いを味わう"
+  },
+  {
+    id: "article-25",
+    step: "#23",
+    url: "article-25.html",
+    level: "lv2",
+    levelLabel: "#23 / LEVEL 02 / MECHANISM",
+    title: "平行調と同主調、そして転調 — 同じ材料で「景色」を切り替える魔法",
+    practice: "練習：CとAmをそれぞれ鳴らしたあと同じ「ミ→レ→ド」を弾き、感情の切り替わりを確かめる"
+  },
+  {
+    id: "article-26",
+    step: "#24",
+    url: "article-26.html",
+    level: "lv2",
+    levelLabel: "#24 / LEVEL 02 / MECHANISM",
+    title: "ペンタトニックスケール（ヨナ抜き）— なぜ「5音」にするとアドリブで外れないのか",
+    practice: "練習：ファとシを封印し、ド・レ・ミ・ソ・ラだけで外れない即興メロディを30秒弾く"
+  },
+  {
+    id: "article-27",
+    step: "#25",
+    url: "article-27.html",
+    level: "lv2",
+    levelLabel: "#25 / LEVEL 02 / MECHANISM",
+    title: "トライアド（3和音）の4つの性格 — 音階から和音が生まれる仕組み",
+    practice: "練習：白鍵1つ飛ばし（A+D+G）を右へずらし、明暗とBdimの緊張感を耳で見つける"
+  },
+  {
+    id: "article-28",
+    step: "#26",
+    url: "article-28.html",
+    level: "lv2",
+    levelLabel: "#26 / LEVEL 02 / MECHANISM FINAL",
+    title: "転回形と声部連結（ヴォイスリーディング）— 「音の引っ越し」を最小にしてプロの音にする",
+    practice: "練習：C第1転回（D・G・K）→ F（F・H・K）→ G第2転回（S・G・J）→ C を最小の動きで弾く"
+  },
+  {
+    id: "article-6",
+    step: "#27",
     url: "article-6.html",
     level: "lv4",
-    levelLabel: "#17 / LEVEL 04 / ENSEMBLE",
+    levelLabel: "#27 / LEVEL 04 / ENSEMBLE",
     title: "ドラムの「合いの手」入門 — 会話の相槌のように音楽を色付ける仕組み",
     practice: "練習：合いの手ありのビートを聴きながら2〜3音でリズムの隙間を弾く"
   }
@@ -168,6 +258,15 @@ window.SOUNDHACK_COLUMNS = [
     levelLabel: "BRIDGE COLUMN 01 / LEVEL 01 → 02",
     title: "「音を追う耳」から「響きを味わう耳」へ",
     summary: "Level 2へ進む前のひと休み：1音ずつ追う体験から、重なりを味わう耳へ",
+    status: "published"
+  },
+  {
+    id: "column-2",
+    badge: "COL 02",
+    url: "column-2.html",
+    levelLabel: "BRIDGE COLUMN 02 / LEVEL 02 → 03",
+    title: "「音の設計図」から「物語を語るコード・スケール」へ",
+    summary: "Level 3へ進む前のひと休み：1つの響きから、時間軸で動く感情の物語へ",
     status: "published"
   },
   {

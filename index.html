@@ -82,22 +82,7 @@
       <a href="columns.html" class="section-num" style="color:var(--ink-primary); text-decoration:none; font-weight:700;">コラム一覧ページへ →</a>
     </div>
 
-    <div class="column-list">
-      <a href="column-1.html" class="column-strip">
-        <div>
-          <span class="column-strip-meta">LEVEL 01 → 02</span>
-          <strong>「音を追う耳」から「響きを味わう耳」へ</strong> — 基礎の先に見えてくる音の響きと空間
-        </div>
-        <span class="column-strip-badge">コラムを読む →</span>
-      </a>
-      <div class="column-strip is-upcoming">
-        <div>
-          <span class="column-strip-meta">LEVEL 03 → 04（準備中）</span>
-          <strong>フルートから学ぶ「息と歌心」</strong> — 倍音の体感と単旋律の表情づけ
-        </div>
-        <span class="column-strip-badge">準備中</span>
-      </div>
-    </div>
+    <div class="column-list" id="top-column-list"></div>
 
   </main>
 
@@ -264,7 +249,7 @@
         const bridgeHtml = (a.id === 'article-14' && (filterLevel === 'all' || filterLevel === 'lv1'))
           ? `
             <a href="column-1.html" class="index-bridge-row">
-              <div class="index-bridge-badge">COL</div>
+              <div class="index-bridge-badge">COL 01</div>
               <div class="index-content">
                 <span class="index-bridge-meta">BRIDGE COLUMN 01 / LEVEL 01 → 02</span>
                 <span class="index-bridge-title">「音を追う耳」から「響きを味わう耳」へ</span>
@@ -273,7 +258,19 @@
               <span class="index-bridge-cta">コラムを読む →</span>
             </a>
           `
-          : '';
+          : (a.id === 'article-28' && (filterLevel === 'all' || filterLevel === 'lv2'))
+            ? `
+              <a href="column-2.html" class="index-bridge-row">
+                <div class="index-bridge-badge">COL 02</div>
+                <div class="index-content">
+                  <span class="index-bridge-meta">BRIDGE COLUMN 02 / LEVEL 02 → 03</span>
+                  <span class="index-bridge-title">「音の設計図」から「物語を語るコード・スケール」へ</span>
+                  <div class="index-practice">Level 3へ進む前のひと休み：1つの響きから、時間軸で動く感情の物語へ</div>
+                </div>
+                <span class="index-bridge-cta">コラムを読む →</span>
+              </a>
+            `
+            : '';
         return `
           <div class="${rowClass}" onclick="openArticle(event, '${a.url}')">
             <div class="index-step">${a.step}</div>
@@ -315,6 +312,34 @@
       renderArticles(currentFilter);
     };
 
+    function renderBottomColumns() {
+      const container = document.getElementById('top-column-list');
+      if (!container) return;
+      const cols = window.SOUNDHACK_COLUMNS || [];
+      container.innerHTML = cols.map(c => {
+        if (c.status === 'published' && c.url) {
+          return `
+            <a href="${c.url}" class="column-strip">
+              <div>
+                <span class="column-strip-meta">${c.levelLabel}</span>
+                <strong>${c.title}</strong> — ${c.summary}
+              </div>
+              <span class="column-strip-badge">コラムを読む →</span>
+            </a>
+          `;
+        }
+        return `
+          <div class="column-strip is-upcoming">
+            <div>
+              <span class="column-strip-meta">${c.levelLabel}</span>
+              <strong>${c.title}</strong> — ${c.summary}
+            </div>
+            <span class="column-strip-badge">準備中</span>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderLatestArticles() {
       const container = document.getElementById('latest-list');
       if (!container) return;
@@ -325,12 +350,15 @@
         return numB - numA;
       });
 
+      const publishedCols = (window.SOUNDHACK_COLUMNS || []).filter(c => c.status === 'published' && c.url);
+      const latestCol = publishedCols[publishedCols.length - 1];
+
       const latestItems = [
-        {
-          url: 'column-1.html',
-          badge: 'NEW · COLUMN',
-          title: '「音を追う耳」から「響きを味わう耳」へ — Level 1→2 橋渡しコラム'
-        },
+        ...(latestCol ? [{
+          url: latestCol.url,
+          badge: `NEW · ${latestCol.badge}`,
+          title: `${latestCol.title}（読み物コラム）`
+        }] : []),
         ...articles.slice(0, 2).map(a => ({
           url: a.url,
           badge: `NEW · ${a.step}`,
@@ -351,6 +379,7 @@
 
     updateTabCounts();
     renderLatestArticles();
+    renderBottomColumns();
     renderArticles(currentFilter);
   </script>
 </body>

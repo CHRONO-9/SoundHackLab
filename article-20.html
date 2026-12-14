@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>純正律と12平均律 — なぜピアノは「ほんの少し濁らせて」調律するのか | SoundHack Lab</title>
+  <meta name="description" content="周波数比4:5:6の完全に澄んだ「純正律」と、どのキーでも演奏できる現代ピアノの「12平均律」の違いを、実際の和音聴き比べ実験で体感します。">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">#18 / LEVEL 02 / MECHANISM</span>
+      <h1>純正律と12平均律 — なぜピアノは「ほんの少し濁らせて」調律するのか</h1>
+
+      <p>
+        倍音の仕組みを学ぶと「きれいな整数比（ド：ミ：ソ ＝ 4：5：6）に調律すれば一番美しいはず！」と思えますよね。ところが現代のピアノは、あえてその完璧な比率から<strong>ほんのわずかだけズラした「12平均律」</strong>で調律されています。なぜそんな不思議な工夫が必要だったのでしょうか？
+      </p>
+
+      <h2 class="section-sub">1. 完璧な響き「純正律」と、自由な地図「12平均律」</h2>
+      <p>
+        基準のド（261.63Hz）に対して、ミを 5/4 倍（327.03Hz）、ソを 3/2 倍（392.44Hz）に合わせる調律を<strong>純正律（Just Intonation）</strong>と呼びます。うなりが一切なく、まるで教会のア・カペラ合唱のように透き通ります。
+      </p>
+      <p>
+        しかし、純正律には「別のキー（たとえばレやミのキー）へ引っ越すと、音程のつじつまが合わず激しく濁ってしまう」という弱点があります。そこで、1オクターブ（2倍）を均等に12等分し、<strong>どのキーで弾いても同じバランスで美しく響くようにした発明</strong>が<strong>12平均律（Equal Temperament）</strong>です。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 155" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <rect x="25" y="20" width="250" height="110" rx="4" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+          <text x="150" y="46" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">純正律（C基準 4:5:6）</text>
+          <text x="150" y="72" font-size="11" text-anchor="middle" fill="#52525b">ド 261.63 / ミ 327.03 / ソ 392.44 Hz</text>
+          <text x="150" y="96" font-size="11" text-anchor="middle" fill="#b45309" font-weight="700">Cメジャーはうなりゼロ！</text>
+          <text x="150" y="116" font-size="10.5" text-anchor="middle" fill="#71717a">ただし別のキーへ転調しにくい</text>
+
+          <rect x="325" y="20" width="250" height="110" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+          <text x="450" y="46" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">12平均律（現代のピアノ）</text>
+          <text x="450" y="72" font-size="11" text-anchor="middle" fill="#52525b">ド 261.63 / ミ 329.63 / ソ 392.00 Hz</text>
+          <text x="450" y="96" font-size="11" text-anchor="middle" fill="#18181b" font-weight="700">ミが約2.6Hz高く少し揺れる</text>
+          <text x="450" y="116" font-size="10.5" text-anchor="middle" fill="#52525b">その代わり12キーすべて自由に転調可能</text>
+        </svg>
+        <div class="diagram-caption">図：純正律と12平均律のトレードオフ</div>
+      </div>
+
+      <h2 class="section-sub">2. 合唱や吹奏楽では「耳で純正律に微調整」する</h2>
+      <p>
+        実はピアノやギターのような鍵盤・フレット楽器以外は、演奏中に音の高さを微調整できます。吹奏楽やアカペラ合唱で「長3度（ミ）をほんの少し低めに吹く（歌う）とハモる！」と指導されるのは、12平均律より少し低い<strong>純正律の 5/4 倍（4：5：6）に耳で合わせている</strong>からなのです。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">「うなりゼロの純正律」と「12平均律」を聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn accent" onclick="playJustTriad()">純正律 Cメジャー (4:5:6)</button>
+          <button class="minimal-btn" onclick="playEqualTriad()">12平均律 Cメジャー (現代ピアノ)</button>
+          <button class="minimal-btn" onclick="dockPlayChord(['D4','F#4','A4'], '12平均律の Dメジャー：どのキーへ移っても均一に響きます')">12平均律 Dメジャー（転調先）</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        PCキーボードの同時押しで <code>C（A＋D＋G）</code> を押さえて、真ん中の「ミ（D）」にわずかな波の揺れ（うなり）があることを聴き取ったあと、<code>ド＋ソ（A＋G）</code> だけの響きと聴き比べてみましょう（スマホ・マウスの方は上の実験ボタンでも確認できます）。「5度はほぼ澄んでいるのに、3度に一番差が出る」ことが耳で分かれば大成功です。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / バッハの『平均律クラヴィーア曲集』は12平均律ではなかった！？</span>
+        音楽の父バッハが24の調すべてで作曲した名曲集『平均律クラヴィーア曲集（The Well-Tempered Clavier）』。実は当時の「Well-Tempered（よく調律された）」は、現代の均等な12平均律ではなく「すべての調が弾けるように工夫された不均等音律」を指していました。そのため、当時は「ハ長調は素朴」「変ホ長調は荘厳」といったキーごとの性格の違いが今よりくっきり聴こえていたといわれています。
+      </div>
+
+      <div class="step-nav">
+        <a href="article-19.html">← 前のステップ：倍音と音色の正体</a>
+        <a href="article-21.html">次のステップ：度数の完全マップ →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/piano-dock.js"></script>
+  <script>
+    initArticleProgress('article-20');
+
+    function playJustTriad() {
+      window.playFreqsTone(
+        [261.63, 327.03, 392.44].map(freq => ({ freq, gain: 0.14, type: 'triangle' })),
+        '純正律 Cメジャー (4:5:6)：うなりがなく澄み切った響き',
+        1.8
+      );
+    }
+
+    function playEqualTriad() {
+      window.playFreqsTone(
+        [261.63, 329.63, 392.00].map(freq => ({ freq, gain: 0.14, type: 'triangle' })),
+        '12平均律 Cメジャー：3度の音がわずかに揺れて聴こえます',
+        1.8
+      );
+    }
+  </script>
+</body>
+</html>

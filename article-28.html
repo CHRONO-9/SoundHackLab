@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>転回形と声部連結（ヴォイスリーディング）— 「音の引っ越し」を最小にしてプロの音にする | SoundHack Lab</title>
+  <meta name="description" content="和音の並び順を変える「転回形」と、コードをつなぐときに音の移動距離を最小限にする「声部連結（ヴォイスリーディング）」の仕組みをBefore/Afterで体感します。">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">#26 / LEVEL 02 / MECHANISM FINAL</span>
+      <h1>転回形と声部連結（ヴォイスリーディング）— 「音の引っ越し」を最小にしてプロの音にする</h1>
+
+      <p>
+        コード（和音）を覚えて弾いてみたのに、「なんだかボコボコして初心者っぽい音になる…」と感じたことはありませんか？ 実はその原因の9割は、コードの「順番」ではなく<strong>「つなぎ方」</strong>にあります。Level 2 の集大成として、プロのアレンジが一瞬で滑らかになる秘密を解き明かしましょう。
+      </p>
+
+      <h2 class="section-sub">1. 並び順をくるっと回す「転回形（Inversion）」</h2>
+      <p>
+        Cメジャーは「ド・ミ・ソ」ですが、一番下の「ド」を1オクターブ上へ回して<strong>「ミ・ソ・ド（第1転回形）」</strong>にしたり、さらに回して<strong>「ソ・ド・ミ（第2転回形）」</strong>にしても、構成音は同じ Cメジャーのままです。これが<strong>転回形</strong>です。
+      </p>
+
+      <h2 class="section-sub">2. 共通音を残し、他は最短で動かす「声部連結」</h2>
+      <p>
+        たとえば「C → F → G → C」とつなぐとき、毎回「ドミソ → ファラド → ソシレ」と手の形ごと大きくジャンプさせると、音がブツ切りになります。そこで転回形を使い、<strong>「次のコードと共通している音は動かさず、残りの音だけ一番近い隣へ引っ越す」</strong>ように並べ替えるのが<strong>声部連結（ヴォイスリーディング）</strong>です。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 155" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <rect x="20" y="20" width="265" height="115" rx="4" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+          <text x="152" y="45" font-size="11.5" font-weight="700" text-anchor="middle" fill="#71717a">Before：基本形のまま大ジャンプ</text>
+          <text x="152" y="74" font-size="11" text-anchor="middle" fill="#18181b">C(ドミソ) → F(ファラド) → G(ソシレ)</text>
+          <text x="152" y="104" font-size="10.5" text-anchor="middle" fill="#71717a">指が毎回大きく移動し、</text>
+          <text x="152" y="120" font-size="10.5" text-anchor="middle" fill="#71717a">音の高さがガタガタ跳ねる</text>
+
+          <rect x="315" y="20" width="265" height="115" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+          <text x="447" y="45" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b45309">After：転回形で最短移動（滑らか）</text>
+          <text x="447" y="74" font-size="11" font-weight="700" text-anchor="middle" fill="#18181b">C(ミソド) → F(ファラド) → G(レソシ)</text>
+          <text x="447" y="104" font-size="10.5" text-anchor="middle" fill="#52525b">「ド」や「ソ」をその場に残し、</text>
+          <text x="447" y="120" font-size="10.5" text-anchor="middle" fill="#b45309" font-weight="700">隣の音へ1歩歩くだけでプロの音に！</text>
+        </svg>
+        <div class="diagram-caption">図：転回形と声部連結による「音の引っ越し」最小化</div>
+      </div>
+
+      <div class="exp-panel">
+        <span class="exp-label">転回形と声部連結の Before / After を聴き比べる</span>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button class="minimal-btn" onclick="dockPlayChord(['C4','E4','G4'], 'C 基本形（ド・ミ・ソ）')">C 基本形</button>
+          <button class="minimal-btn" onclick="dockPlayChord(['E4','G4','C5'], 'C 第1転回形（ミ・ソ・ド）：軽やかで抜ける響き')">C 第1転回形</button>
+          <button class="minimal-btn" onclick="dockPlayChord(['G4','C5','E5'], 'C 第2転回形（ソ・ド・ミ）：明るく広がる響き')">C 第2転回形</button>
+        </div>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playVoicingCompare(false)">Before：基本形のままジャンプ (C→F→G→C)</button>
+          <button class="minimal-btn accent" onclick="playVoicingCompare(true)">After：転回形で滑らか連結 (C→F→G→C)</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        PCキーボードの同時押しで <code>C 第1転回形（D・G・K＝ミ・ソ・ド）</code> を押さえ、小指の <code>K（ド）</code> を動かさずに他の2本だけ1つ右へ動かして <code>F（F・H・K＝ファ・ラ・ド）</code> にし、次に <code>G 第2転回形（S・G・J＝レ・ソ・シ）</code> → <code>C 第1転回形（D・G・K）</code> へと最小の動きで弾いてみましょう（スマホ・マウスの方は上の After ボタンで連結を聴き比べてみてください）。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / バッハから現代ポップスまで受け継がれる「横のつながり」</span>
+        バッハの合唱曲から現代のピアノ伴奏、映画のストリングス編曲まで、「なぜか心地よく聴こえるアレンジ」の正体は、コードの中でそれぞれのパートが無理な大ジャンプをせず隣へ歩く声部連結にあります。また、一番下の音だけを別に弾くことで、Level 3以降に登場する「オンコード（分数コード：C/E など）」が生まれます。
+      </div>
+
+      <div class="step-nav">
+        <a href="article-27.html">← 前のステップ：トライアド（3和音）の4つの性格</a>
+        <a href="column-2.html">ひと休みコラム：Level 3「コード・スケール」への招待状 →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/piano-dock.js"></script>
+  <script>
+    initArticleProgress('article-28');
+
+    function playVoicingCompare(smooth) {
+      const seq = smooth
+        ? [
+            { notes: ['E4','G4','C5'], label: 'After（声部連結）：C（第1転回：ミソド）' },
+            { notes: ['F4','A4','C5'], label: 'After（声部連結）：F（基本形：ファラド・ド共通！）' },
+            { notes: ['D4','G4','B4'], label: 'After（声部連結）：G（第2転回：レソシ・最短移動！）' },
+            { notes: ['E4','G4','C5'], label: 'After（声部連結）：C（第1転回：ミソド・ソ共通！）' }
+          ]
+        : [
+            { notes: ['C4','E4','G4'], label: 'Before（大ジャンプ）：C（基本形）' },
+            { notes: ['F4','A4','C5'], label: 'Before（大ジャンプ）：F（基本形・大きくジャンプ）' },
+            { notes: ['G4','B4','D5'], label: 'Before（大ジャンプ）：G（基本形・さらに上昇）' },
+            { notes: ['C4','E4','G4'], label: 'Before（大ジャンプ）：C（基本形・一気に戻る）' }
+          ];
+      window.playChordSequence(seq, 850, 0.9);
+    }
+  </script>
+</body>
+</html>

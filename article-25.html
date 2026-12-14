@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>平行調と同主調、そして転調 — 同じ材料で「景色」を切り替える魔法 | SoundHack Lab</title>
+  <meta name="description" content="CメジャーとAマイナーは同じ白鍵を使う双子の関係（平行調）。同主調やラスサビ転調の仕組みを実験で確かめながら、曲の景色を切り替える方法を知ります。">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">#23 / LEVEL 02 / MECHANISM</span>
+      <h1>平行調と同主調、そして転調 — 同じ材料で「景色」を切り替える魔法</h1>
+
+      <p>
+        1曲の中で「Aメロは切ないのに、サビになった瞬間にパッと視界が開けて明るくなる！」という瞬間がありますよね。これは偶然ではなく、<strong>平行調・同主調・転調</strong>という「キーの切り替えスイッチ」が使われているからです。
+      </p>
+
+      <h2 class="section-sub">1. 同じ白鍵なのに主役が違う「平行調（Relative Key）」</h2>
+      <p>
+        ピアノの白鍵だけで「ド」から始めると明るい <strong>Cメジャー</strong> になりますが、同じ白鍵のまま「ラ」から始めると、#22で学んだ切ない <strong>Aナチュラルマイナー</strong> になります。このように「同じ音素材（同じ調号）を共有するメジャーとマイナーのペア」を<strong>平行調</strong>と呼びます（メジャーの主音から短3度下＝半音3つ下）。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 155" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <rect x="20" y="20" width="265" height="110" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+          <text x="152" y="45" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b45309">平行調（同じ白鍵を共有）</text>
+          <text x="152" y="74" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">Cメジャー ⇔ Aマイナー</text>
+          <text x="152" y="100" font-size="10.5" text-anchor="middle" fill="#52525b">黒鍵ゼロのまま「明るさ⇔切なさ」を</text>
+          <text x="152" y="116" font-size="10.5" text-anchor="middle" fill="#52525b">最も自然に切り替えられる双子</text>
+
+          <rect x="315" y="20" width="265" height="110" rx="4" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+          <text x="447" y="45" font-size="11.5" font-weight="700" text-anchor="middle" fill="#18181b">同主調（同じ主音を共有）</text>
+          <text x="447" y="74" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">Cメジャー ⇔ Cマイナー</text>
+          <text x="447" y="100" font-size="10.5" text-anchor="middle" fill="#52525b">「ド」は動かさず、天気だけが</text>
+          <text x="447" y="116" font-size="10.5" text-anchor="middle" fill="#52525b">晴れから急に曇り空へ変わるドラマ</text>
+        </svg>
+        <div class="diagram-caption">図：景色を切り替える2つの関係「平行調」と「同主調」</div>
+      </div>
+
+      <h2 class="section-sub">2. 天気が一変する「同主調」と、高揚感を生む「転調」</h2>
+      <p>
+        一方、主音（ド）を固定したままメジャーとマイナーを入れ替えるのが<strong>同主調（Parallel Key）</strong>。そして曲の途中でキーの基準そのものを別の高さへ引っ越すのが<strong>転調（Modulation）</strong>です。特にラスサビで半音上（C → D♭）へ転調すると、一気にテンションが跳ね上がります。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">同じ音素材と転調の切り替えを聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn accent" onclick="dockPlayChord(['C4','E4','G4'], '平行調①：Cメジャー（白鍵だけ・日向の明るさ）')">平行調：Cメジャー</button>
+          <button class="minimal-btn" onclick="dockPlayChord(['A4','C5','E5'], '平行調②：Aマイナー（同じ白鍵なのに夕暮れの切なさ）')">平行調：Aマイナー</button>
+          <button class="minimal-btn" onclick="dockPlayChord(['C4','Eb4','G4'], '同主調：Cマイナー（主音ドのまま急に空が曇るドラマ）')">同主調：Cマイナー</button>
+          <button class="minimal-btn accent" onclick="dockPlayChord(['Db4','F4','Ab4'], '半音上転調：D♭メジャー（ラスサビで一気に視界が上がる高揚感）')">転調：D♭（半音上）</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        PCキーボードの同時押しで白鍵だけを使い、まず <code>C（A・D・G）</code> を鳴らしてから「ミ→レ→ド（D→S→A）」と弾いてみてください。次に <code>Am（H・K・;）</code> を鳴らしてから、もう一度まったく同じ「ミ→レ→ド（D→S→A）」を弾くと、同じ白鍵メロディの感情がガラリと変わるのを体感できます（スマホ・マウスの方は上の実験ボタンで C と Am の響きを聴き比べながらメロディを鳴らしてみてください）。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 「移調」と「転調」の違いと、J-POPの黄金パターン</span>
+        カラオケで「キーを＋1・−2する」のは曲全体の高さをずらす<strong>移調（Transposition）</strong>、曲の途中で＋1して盛り上げるのが<strong>転調（Modulation）</strong>です。J-POPで「AメロがAm（暗め）→ サビでC（明るめ）」という構成が多いのは、平行調を使えば使う音を増やさず最も自然に心を開放できるからです。
+      </div>
+
+      <div class="step-nav">
+        <a href="article-24.html">← 前のステップ：マイナースケールの3つの顔</a>
+        <a href="article-26.html">次のステップ：ペンタトニックスケール（ヨナ抜き） →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/piano-dock.js"></script>
+  <script>
+    initArticleProgress('article-25');
+  </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>倍音と音色の正体 — 1つの音の中に隠れた「見えないオーケストラ」 | SoundHack Lab</title>
+  <meta name="description" content="なぜ「ド」1音の中に「上のド」や「ソ」が隠れているのか？自然倍音列の仕組みと、楽器ごとの音色（ピアノ・フルート・ギター）が決まる理由を実験で解き明かします。">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">#17 / LEVEL 02 / MECHANISM</span>
+      <h1>倍音と音色の正体 — 1つの音の中に隠れた「見えないオーケストラ」</h1>
+
+      <p>
+        #13で「ドとソ（2：3）」が美しく響き合う秘密を見ましたが、実はピアノで「ド」を<strong>たった1音</strong>鳴らしただけでも、その音の中にはすでに「上のド」や「ソ」や「ミ」がこっそり混ざっています。これが<strong>倍音（Overtone / Harmonics）</strong>です。
+      </p>
+
+      <h2 class="section-sub">1. 「1つの音」は、整数倍の波のチームでできている</h2>
+      <p>
+        ギターやピアノの弦を弾くと、弦全体が1つの大きな波（<strong>基音：1倍</strong>）として揺れると同時に、弦の半分（<strong>2倍：1オクターブ上</strong>）、3分の1（<strong>3倍：その上のソ</strong>）、4分の1（<strong>4倍：2オクターブ上</strong>）、5分の1（<strong>5倍：その上のミ</strong>）……と、整数分の1の長さでも細かく振動しています。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 185" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <text x="20" y="24" font-size="11" font-weight="700" fill="#18181b">第1倍音（基音・1倍）：ド (C4 = 261.6Hz)</text>
+          <path d="M 20 42 Q 160 16, 300 42 T 580 42" fill="none" stroke="#18181b" stroke-width="2.2"/>
+          <line x1="20" y1="42" x2="580" y2="42" stroke="#d4d4d8" stroke-width="1" stroke-dasharray="3,3"/>
+
+          <text x="20" y="74" font-size="11" font-weight="700" fill="#52525b">第2倍音（2倍）：1オクターブ上のド (C5 = 523.3Hz)</text>
+          <path d="M 20 92 Q 90 72, 160 92 T 300 92 T 440 92 T 580 92" fill="none" stroke="#52525b" stroke-width="1.8"/>
+          <line x1="20" y1="92" x2="580" y2="92" stroke="#d4d4d8" stroke-width="1" stroke-dasharray="3,3"/>
+
+          <text x="20" y="124" font-size="11" font-weight="700" fill="#b45309">第3倍音（3倍）：さらに上のソ (G5 = 784.9Hz)</text>
+          <path d="M 20 142 Q 66 124, 113 142 T 206 142 T 300 142 T 393 142 T 486 142 T 580 142" fill="none" stroke="#b45309" stroke-width="1.8"/>
+          <line x1="20" y1="142" x2="580" y2="142" stroke="#d4d4d8" stroke-width="1" stroke-dasharray="3,3"/>
+
+          <text x="20" y="172" font-size="11" fill="#71717a">→ 第4倍音(ド)・第5倍音(ミ)…と重なり、最初から「ド・ミ・ソ」の響きを含んでいます</text>
+        </svg>
+        <div class="diagram-caption">図：1本の弦の中で同時に起きている「自然倍音列」の振動イメージ</div>
+      </div>
+
+      <h2 class="section-sub">2. 倍音の「配合比」が楽器の音色を決める</h2>
+      <p>
+        同じ高さの「ド」を吹いても、フルートとトランペット、ピアノではまったく違う音色に聴こえますよね。その正体は、<strong>「第2・第3・第4…の倍音がどれくらいの音量で混ざっているか」という配合バランスの違い</strong>です。倍音がほとんどない音は丸く素朴に、高い倍音が多く含まれるほど華やかで鋭い音になります。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">音色と倍音の仕組みを聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playPureBase()">基音のみ（倍音ゼロ・サイン波）</button>
+          <button class="minimal-btn accent" onclick="playRichHarmonics()">倍音あり（1〜5倍音をブレンド）</button>
+          <button class="minimal-btn" onclick="playOvertoneStep()">倍音列を順番に聴く（ド→上のド→ソ）</button>
+          <button class="minimal-btn" onclick="dockPlayChord(['C4','C5','G5'], '倍音の骨格：ド(C4)＋上のド(C5)＋ソ(G5) は1つの音の中に隠れた響きです')">鍵盤で倍音の骨格を鳴らす</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        画面下の鍵盤で「ド（A）」を1つだけ押して耳を澄ませたあと、そっと「1オクターブ上のド（K）」や「その上のソ（画面クリックで右端のG5）」を軽く押さえてみてください。「最初からドの中にこの音が隠れていたんだ」と実感できたら合格です。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / フルートとロックギターの違いも「倍音のレシピ」</span>
+        フルートのように澄んだ音色は低い倍音が中心で、高い倍音が控えめです。反対に、エレキギターをディストーションで歪ませると、波の形が角張って非常に高い倍音が大量に生まれ、力強くザラついた迫力が出ます。シンセサイザーの音作りも、実はこの倍音を「足す」か「削る」かを操作しているだけなのです。
+      </div>
+
+      <div class="step-nav">
+        <a href="article-8.html">← 前のステップ：スケールの組み立て方（全・全・半…）</a>
+        <a href="article-20.html">次のステップ：純正律と12平均律 →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/piano-dock.js"></script>
+  <script>
+    initArticleProgress('article-19');
+
+    function playPureBase() {
+      window.playFreqsTone(
+        [{ freq: 261.63, gain: 0.24, type: 'sine' }],
+        '基音のみ（261.63Hz サイン波）：丸く素朴な1本の音',
+        1.5
+      );
+    }
+
+    function playRichHarmonics() {
+      const base = 261.63;
+      const weights = [0.22, 0.12, 0.07, 0.04, 0.025];
+      window.playFreqsTone(
+        weights.map((w, idx) => ({ freq: base * (idx + 1), gain: w, type: 'sine' })),
+        '倍音ブレンド（1〜5倍音）：同じドでも豊かな楽器の音色に変化します',
+        1.6
+      );
+    }
+
+    function playOvertoneStep() {
+      window.playScaleSequence(['C4', 'C5', 'G5'], '自然倍音列の入り口：ド(1倍) → 上のド(2倍) → さらに上のソ(3倍)', 420, 0.7);
+    }
+  </script>
+</body>
+</html>
