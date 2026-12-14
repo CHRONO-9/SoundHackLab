@@ -94,6 +94,22 @@ def synth_intro_jingle() -> np.ndarray:
     return np.clip(buf, -0.9, 0.9)
 
 
+def synth_ending_jingle() -> np.ndarray:
+    """Synthesize a warm resolving ending cadence (G9sus4 -> Cmaj9, ~3.0s)."""
+    total_sec = 3.0
+    buf = np.zeros(int(SAMPLE_RATE * total_sec), dtype=np.float64)
+    for nname in ["G3", "C4", "D4", "F4", "A4"]:
+        tone = synth_piano_tone(NOTE_FREQS[nname], 1.1, gain=0.14)
+        buf[: len(tone)] += tone
+    start = int(0.85 * SAMPLE_RATE)
+    for idx, nname in enumerate(["C3", "E4", "G4", "B4", "D5"]):
+        tone = synth_piano_tone(NOTE_FREQS[nname], 2.1, gain=0.16)
+        s = start + int(idx * 0.05 * SAMPLE_RATE)
+        end = min(len(buf), s + len(tone))
+        buf[s:end] += tone[: end - s]
+    return np.clip(buf, -0.9, 0.9)
+
+
 def synth_ambient_bgm(total_sec: float, gain: float = 0.13) -> np.ndarray:
     """Synthesize a soft, warm electric-piano chord loop (Cmaj7 -> Am7 -> Fmaj7 -> G6)."""
     prog = [
@@ -399,6 +415,51 @@ def build_intro_html(title: str) -> str:
 </html>"""
 
 
+def build_ending_html() -> str:
+    """Build 1920x1080 closing ending card."""
+    keyboard_svg = build_piano_svg(["C4", "E4", "G4", "B4", "C5"], "TRY IT ON THE SITE")
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{
+    width: 1920px; height: 1080px;
+    font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+    background: radial-gradient(circle at 75% 80%, #1e293b 0%, #0f172a 75%);
+    color: #f8fafc;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 36px; padding: 64px; text-align: center;
+  }}
+  .cta-badge {{
+    font-size: 26px; font-weight: 700; letter-spacing: 0.14em;
+    color: #fbbf24; border: 2px solid rgba(251, 191, 36, 0.5);
+    padding: 12px 32px; border-radius: 999px; background: rgba(251, 191, 36, 0.1);
+  }}
+  .headline {{ font-size: 72px; font-weight: 800; line-height: 1.3; }}
+  .sub {{ font-size: 36px; color: #cbd5e1; font-weight: 500; }}
+  .brand {{ font-size: 42px; font-weight: 800; color: #94a3b8; margin-top: 8px; }}
+  .brand span {{ color: #f59e0b; }}
+  .piano-strip {{
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px; padding: 20px 32px;
+  }}
+  .piano-strip-label {{
+    font-size: 16px; letter-spacing: 0.16em; color: #94a3b8; font-weight: 700; margin-bottom: 12px;
+  }}
+</style>
+</head>
+<body>
+  <div class="cta-badge">PRACTICE ON SOUNDHACK LAB</div>
+  <div class="headline">記事内の実験キーボードで<br>音を確かめてみよう！</div>
+  <div class="sub">基礎と仕組みがつながると、音楽はもっと自由になる</div>
+  {keyboard_svg}
+  <div class="brand">Sound<span>Hack</span> Lab</div>
+</body>
+</html>"""
+
+
 def build_slide_html(
     scene: dict, project_root: Path, index: int, total: int, active_notes: list[str] | None = None
 ) -> str:
@@ -432,46 +493,46 @@ def build_slide_html(
     background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 100%);
     color: #18181b;
     display: flex; flex-direction: column; justify-content: space-between;
-    padding: 44px 84px 40px;
+    padding: 30px 56px 26px;
   }}
   .top-bar {{
     display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 2px solid #e2e8f0; padding-bottom: 14px;
+    border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;
   }}
-  .brand {{ font-size: 28px; font-weight: 800; letter-spacing: 0.04em; color: #0f172a; }}
+  .brand {{ font-size: 32px; font-weight: 800; letter-spacing: 0.04em; color: #0f172a; }}
   .brand span {{ color: #b45309; }}
-  .kicker {{ font-size: 20px; font-weight: 700; letter-spacing: 0.1em; color: #64748b; }}
+  .kicker {{ font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #64748b; }}
   .main {{
-    flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px;
-    padding: 12px 0;
+    flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 18px;
+    padding: 10px 0;
   }}
-  h1 {{ font-size: 50px; line-height: 1.25; font-weight: 800; color: #0f172a; }}
-  .body-text {{ font-size: 30px; line-height: 1.55; color: #334155; max-width: 1620px; }}
+  h1 {{ font-size: 68px; line-height: 1.2; font-weight: 800; color: #0f172a; }}
+  .body-text {{ font-size: 40px; line-height: 1.5; color: #1e293b; width: 100%; }}
   .body-text strong {{ color: #b45309; }}
   .visual-row {{
-    display: flex; align-items: center; justify-content: space-between; gap: 28px;
+    display: flex; align-items: stretch; justify-content: space-between; gap: 28px; width: 100%;
   }}
   .score-card {{
-    flex: 1; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 18px;
-    padding: 22px 28px; display: flex; justify-content: center; align-items: center;
+    flex: 1; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 20px;
+    padding: 24px 32px; display: flex; justify-content: center; align-items: center;
     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
   }}
-  .score-card img {{ max-width: 100%; max-height: 290px; height: auto; }}
+  .score-card img {{ width: 100%; max-height: 360px; object-fit: contain; }}
   .piano-strip {{
-    background: #ffffff; border: 2px solid #cbd5e1; border-radius: 18px;
-    padding: 16px 22px; display: flex; flex-direction: column; align-items: center;
+    background: #ffffff; border: 2px solid #cbd5e1; border-radius: 20px;
+    padding: 20px 26px; display: flex; flex-direction: column; justify-content: center; align-items: center;
     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
   }}
   .piano-strip-label {{
-    font-size: 15px; font-weight: 700; color: #64748b; letter-spacing: 0.06em; margin-bottom: 10px;
+    font-size: 18px; font-weight: 700; color: #64748b; letter-spacing: 0.06em; margin-bottom: 12px;
   }}
   .subtitle-bar {{
-    background: rgba(15, 23, 42, 0.92); color: #f8fafc;
-    border-radius: 14px; padding: 18px 30px;
+    background: rgba(15, 23, 42, 0.94); color: #f8fafc;
+    border-radius: 16px; padding: 20px 34px;
     display: flex; justify-content: space-between; align-items: center; gap: 24px;
   }}
-  .subtitle-text {{ font-size: 26px; font-weight: 600; line-height: 1.4; }}
-  .page-num {{ font-size: 20px; color: #94a3b8; font-weight: 700; white-space: nowrap; }}
+  .subtitle-text {{ font-size: 34px; font-weight: 700; line-height: 1.38; }}
+  .page-num {{ font-size: 24px; color: #94a3b8; font-weight: 700; white-space: nowrap; }}
 </style>
 </head>
 <body>
@@ -636,6 +697,19 @@ def generate_video(
 
                 audio_segments.append(demo_full_audio)
                 cursor_sec += demo_total_dur
+
+            # 4. Closing Ending Card with resolving cadence
+            ending_png = tmp_dir / "ending.png"
+            page.set_content(build_ending_html(), wait_until="load")
+            page.screenshot(path=str(ending_png))
+            ending_audio = synth_ending_jingle()
+            ending_dur = len(ending_audio) / SAMPLE_RATE
+            ending_mp4 = tmp_dir / "ending.mp4"
+            make_still_clip(ffmpeg_exe, ending_png, ending_dur, ending_mp4)
+            video_clips.append(ending_mp4)
+            audio_segments.append(ending_audio)
+            duck_ranges.append((cursor_sec, cursor_sec + ending_dur))
+            cursor_sec += ending_dur
 
             browser.close()
 
