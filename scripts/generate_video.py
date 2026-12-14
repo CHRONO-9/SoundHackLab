@@ -12,6 +12,7 @@ import asyncio
 import base64
 import json
 import math
+import os
 import subprocess
 import tempfile
 import wave
@@ -186,10 +187,47 @@ async def _edge_tts_save(text: str, mp3_path: Path, voice: str, rate: str = "-4%
 
 
 def tts_to_wav(
-    text: str, out_wav: Path, ffmpeg_exe: str, voice: str = DEFAULT_VOICE, engine: str = "edge", speaker_id: int = 0
+    text: str,
+    out_wav: Path,
+    ffmpeg_exe: str,
+    voice: str = DEFAULT_VOICE,
+    engine: str = "edge",
+    speaker_id: int = 0,
+    openai_voice: str = "coral",
 ) -> np.ndarray:
-    """Generate Japanese narration WAV via edge-tts or local VOICEVOX/AivisSpeech API."""
+    """Generate Japanese narration WAV via edge-tts, OpenAI TTS, or local VOICEVOX/AivisSpeech API."""
     text = normalize_narration_for_tts(text)
+    if engine == "openai":
+        import urllib.request
+
+        api_key = os.environ.get("OPENAI_API_KEY")
+        if not api_key:
+            raise RuntimeError("OPENAI_API_KEY が環境変数に設定されていません。")
+        payload = json.dumps({
+            "model": "gpt-4o-mini-tts",
+            "voice": openai_voice,
+            "input": text,
+            "instructions": "日本語の音楽理論チャンネルの講師として、温かく親しみやすい自然な口調で、聞き取りやすく明瞭に話してください。",
+            "response_format": "mp3",
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            "https://api.openai.com/v1/audio/speech",
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        raw_mp3 = out_wav.with_suffix(".mp3")
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            raw_mp3.write_bytes(resp.read())
+        subprocess.run(
+            [ffmpeg_exe, "-y", "-i", str(raw_mp3), "-ar", str(SAMPLE_RATE), "-ac", "1", str(out_wav)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        return read_wav_mono(out_wav)
+
     if engine in ("voicevox", "aivis"):
         import urllib.parse
         import urllib.request
@@ -426,6 +464,7 @@ def generate_video(
     voice: str = DEFAULT_VOICE,
     tts_engine: str = "edge",
     speaker_id: int = 0,
+    openai_voice: str = "coral",
     bgm_gain: float = 0.13,
 ) -> None:
     data = json.loads(script_path.read_text(encoding="utf-8"))
@@ -455,6 +494,7 @@ def generate_video(
                     voice=voice,
                     engine=tts_engine,
                     speaker_id=speaker_id,
+                    openai_voice=openai_voice,
                 )
             )
 
@@ -581,8 +621,9 @@ if __name__ == "__main__":
     parser.add_argument("script", type=Path, help="Path to scene JSON script")
     parser.add_argument("-o", "--output", type=Path, required=True, help="Output MP4 path")
     parser.add_argument("--voice", default=DEFAULT_VOICE, help="edge-tts voice (e.g. ja-JP-NanamiNeural, ja-JP-KeitaNeural)")
-    parser.add_argument("--tts-engine", default="edge", choices=["edge", "voicevox", "aivis"], help="TTS engine")
+    parser.add_argument("--tts-engine", default="edge", choices=["edge", "openai", "voicevox", "aivis"], help="TTS engine")
     parser.add_argument("--speaker-id", type=int, default=0, help="Speaker ID for voicevox/aivis")
+    parser.add_argument("--openai-voice", default="coral", help="OpenAI TTS voice (e.g. coral, sage, nova, alloy)")
     parser.add_argument("--bgm-gain", type=float, default=0.13, help="Ambient BGM volume (default: 0.13)")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
@@ -593,6 +634,7 @@ if __name__ == "__main__":
         voice=args.voice,
         tts_engine=args.tts_engine,
         speaker_id=args.speaker_id,
+        openai_voice=args.openai_voice,
         bgm_gain=args.bgm_gain,
     )
     print(f"Generated: {args.output}")
