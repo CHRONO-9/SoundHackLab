@@ -17,22 +17,22 @@
         <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
       </div>
       <nav class="nav-links">
-        <a href="index.html" style="color:var(--ink-primary); font-weight:700;">Articles</a>
-        <a href="columns.html">Columns</a>
-        <a href="lesson.html">Lesson</a>
+        <a href="index.html" style="color:var(--ink-primary); font-weight:700;">Articles（記事）</a>
+        <a href="columns.html">Columns（コラム）</a>
+        <a href="lesson.html">Lesson（レッスン）</a>
       </nav>
     </div>
   </header>
 
   <section class="hero" style="margin-bottom: 36px;">
-    <span class="hero-kicker">Practical Music Theory &amp; Creation</span>
+    <span class="hero-kicker">Practical Music Theory &amp; Creation（実践的な音楽理論と作曲）</span>
     <h1>音の仕組みを知り、<br>音楽を自在に創造する。</h1>
     <p class="hero-lead">
       基礎はシンプルに、仕組みは深く。動画と画面下の常設鍵盤で音を確かめながら、アレンジやアドリブへと一歩ずつ成長するための実践ラボです。
     </p>
 
     <div class="philosophy-quote">
-      <span class="philosophy-label">Philosophy</span>
+      <span class="philosophy-label">Philosophy（音楽への想い）</span>
       音楽は、神様が人間に与えた最大の贈り物であり、言語を超えた感情との会話です。
       私たちが音の仕組みを学ぶのは、人々の心の豊かさと平和のために、この贈り物をより自由に、深く分かち合うためです。
     </div>
@@ -47,7 +47,7 @@
 
     <div class="smart-progress-panel" id="smart-progress-panel">
       <div class="progress-header">
-        <span class="progress-label">LEARNING PROGRESS</span>
+        <span class="progress-label">LEARNING PROGRESS（学習の進捗）</span>
         <span class="progress-stats" id="progress-stats">0 / 0 習得済み (0%)</span>
       </div>
       <div class="progress-track" aria-hidden="true">
@@ -58,8 +58,8 @@
 
     <div class="latest-panel" id="latest-panel">
       <div class="latest-header">
-        <span class="latest-label">LATEST ARTICLES</span>
-        <span class="latest-sub">新着記事・コラム</span>
+        <span class="latest-label">LATEST ARTICLES（新着記事・コラム）</span>
+        <span class="latest-sub">最近の公開</span>
       </div>
       <div class="latest-list" id="latest-list"></div>
     </div>
@@ -104,7 +104,7 @@
   <!-- Persistent Experiment Keyboard Dock -->
   <div class="piano-dock collapsed" id="piano-dock">
     <div class="piano-dock-bar">
-      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-title">Experiment Keyboard（実験用鍵盤）</div>
       <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜L / W,E,T,Y,U）で和音も鳴らせます</div>
       <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
     </div>
@@ -184,7 +184,7 @@
       if (!nextArticle) {
         nextCard.innerHTML = `
           <div class="next-step-info">
-            <span class="next-step-kicker">ALL COMPLETED</span>
+            <span class="next-step-kicker">ALL COMPLETED（すべて習得済み）</span>
             <div class="next-step-title">公開中の全 ${total} ステップを習得しました！</div>
             <div class="next-step-practice">復習したい記事を下の一覧から選ぶか、新しい記事の公開をお待ちください。</div>
           </div>
@@ -193,8 +193,8 @@
       }
 
       const kickerText = doneCount === 0
-        ? `FIRST STEP · ${nextArticle.step}`
-        : `NEXT STEP · ${nextArticle.step}`;
+        ? `FIRST STEP（最初の一歩） · ${nextArticle.step}`
+        : `NEXT STEP（次のステップ） · ${nextArticle.step}`;
 
       nextCard.innerHTML = `
         <div class="next-step-info">
