@@ -67,9 +67,26 @@
 
     <div class="article-index-list" id="article-index-list"></div>
 
-    <div class="column-strip" style="margin-top: 28px;">
-      <div><strong>Column：</strong>フルートから学ぶ「息と歌心」 — 倍音の体感と単旋律の表情づけ（準備中）</div>
-      <span style="color:var(--ink-muted); font-size:0.8rem;">読み物コラム</span>
+    <div class="section-head" id="columns" style="margin-top: 40px;">
+      <h2>読み物コラム</h2>
+      <span class="section-num">BRIDGE COLUMNS</span>
+    </div>
+
+    <div class="column-list">
+      <a href="column-1.html" class="column-strip">
+        <div>
+          <span class="column-strip-meta">LEVEL 01 → 02</span>
+          <strong>「音を追う耳」から「響きを味わう耳」へ</strong> — 基礎の先に見えてくる音の響きと空間
+        </div>
+        <span class="column-strip-badge">コラムを読む →</span>
+      </a>
+      <div class="column-strip is-upcoming">
+        <div>
+          <span class="column-strip-meta">LEVEL 03 → 04（準備中）</span>
+          <strong>フルートから学ぶ「息と歌心」</strong> — 倍音の体感と単旋律の表情づけ
+        </div>
+        <span class="column-strip-badge">準備中</span>
+      </div>
     </div>
 
   </main>
@@ -193,6 +210,19 @@
         const isNext = a.id === nextId;
         const cleanMeta = a.levelLabel.replace(/^#\d+\s*\/\s*/, '');
         const rowClass = `index-row${isDone ? ' is-done' : ''}${isNext ? ' is-next' : ''}`;
+        const bridgeHtml = (a.id === 'article-14' && (filterLevel === 'all' || filterLevel === 'lv1'))
+          ? `
+            <a href="column-1.html" class="index-bridge-row">
+              <div class="index-bridge-badge">COL</div>
+              <div class="index-content">
+                <span class="index-bridge-meta">BRIDGE COLUMN 01 / LEVEL 01 → 02</span>
+                <span class="index-bridge-title">「音を追う耳」から「響きを味わう耳」へ</span>
+                <div class="index-practice">Level 2へ進む前のひと休み：1音ずつ追う体験から、重なりを味わう耳へ</div>
+              </div>
+              <span class="index-bridge-cta">コラムを読む →</span>
+            </a>
+          `
+          : '';
         return `
           <div class="${rowClass}" onclick="openArticle(event, '${a.url}')">
             <div class="index-step">${a.step}</div>
@@ -205,6 +235,7 @@
               ${isDone ? '✓ 習得済み' : '未習得'}
             </button>
           </div>
+          ${bridgeHtml}
         `;
       }).join('');
     }
