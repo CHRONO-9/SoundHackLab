@@ -318,7 +318,13 @@
     }
   });
 
-  // Shared Related Navigation Renderer (Prerequisites + Related Topics)
+  function extractYouTubeId(val) {
+    if (!val) return null;
+    const m = String(val).trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|^)([A-Za-z0-9_-]{11})(?:[?&#]|$)/);
+    return m ? m[1] : null;
+  }
+
+  // Shared Related Navigation Renderer (Prerequisites + Related Topics) + YouTube Auto-Embed
   window.initRelatedNav = function (itemId) {
     if (!itemId) return;
     const allItems = [
@@ -329,6 +335,18 @@
 
     const byId = new Map(allItems.map(item => [item.id, item]));
     const current = byId.get(itemId);
+
+    const ytId = current ? extractYouTubeId(current.youtubeId) : null;
+    const videoBox = document.querySelector('.article-body .video-frame');
+    if (ytId && videoBox) {
+      videoBox.classList.add('is-embedded');
+      videoBox.innerHTML = `
+        <div class="video-embed-wrap">
+          <iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0" title="${current.title || 'SoundHack Lab Video'}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      `;
+    }
+
     const target = document.getElementById('related-nav') || document.querySelector('.article-body .step-nav');
     if (!target) return;
 
