@@ -39,6 +39,10 @@ HTMLやCSSを編集・追加した際は、必ず以下の検品スクリプト�
 powershell -ExecutionPolicy Bypass -File .\scripts\verify-site.ps1
 ```
 
+### 変更完了時の自動コミット＆プッシュ
+- 変更内容が検品（エラー0件）を通過したら、ユーザーへの確認を待たずに **自動で `git add` → `git commit` → `git push` を実行し、GitHub リポジトリへ反映する** こと。
+- ローカルの `.git/hooks/post-commit` にも自動プッシュフックが設定されている。
+
 ---
 
 ## 4. マネタイズ・フェーズ管理
