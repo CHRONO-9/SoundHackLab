@@ -131,7 +131,7 @@ window.SOUNDHACK_ARTICLES = [
     title: "なぜ「ドとソ」は美しいのか？ピタゴラスが見つけた『2：3』の魔法",
     practice: "練習：どの音からでも1度と5度（完全5度）を押さえる",
     prereq: ["article-3", "article-9"],
-    related: ["article-19", "article-20", "article-4"]
+    related: ["article-29", "article-19", "article-20"]
   },
   {
     id: "article-4",
@@ -241,7 +241,7 @@ window.SOUNDHACK_ARTICLES = [
     title: "ペンタトニックスケール（ヨナ抜き）— なぜ「5音」にするとアドリブで外れないのか",
     practice: "練習：ファとシを封印し、ド・レ・ミ・ソ・ラだけで外れない即興メロディを30秒弾く",
     prereq: ["article-8"],
-    related: ["article-24", "column-2"]
+    related: ["article-29", "article-24", "column-2"]
   },
   {
     id: "article-27",
@@ -252,6 +252,16 @@ window.SOUNDHACK_ARTICLES = [
     practice: "練習：白鍵1つ飛ばし（A+D+G）を右へずらし、明暗とBdimの緊張感を耳で見つける",
     prereq: ["article-5", "article-21"],
     related: ["article-28", "column-2"]
+  },
+  {
+    id: "article-29",
+    url: "article-29.html",
+    level: "lv2",
+    levelLabel: "LEVEL 02 / MECHANISM",
+    title: "完全5度で音階を「生成」する — ピタゴラス音律と5音・7音・12音の誕生",
+    practice: "練習：ド→ソ→レ→ラ→ミと5度で積み上げ、並べ替えると5音階（ペンタ）になることを弾いて確かめる",
+    prereq: ["article-1", "article-8"],
+    related: ["article-20", "article-23", "article-26"]
   },
   {
     id: "article-28",

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>完全5度で音階を「生成」する — ピタゴラス音律と5音・7音・12音の誕生 | SoundHack Lab</title>
+  <meta name="description" content="完全5度（2：3）を積み上げてオクターブ内に折り返すだけで、ペンタトニック（5音）・メジャースケール（7音）・黒鍵を含む12音が順番に生まれる仕組みを実験と楽譜で解き明かします。">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">LEVEL 02 / MECHANISM</span>
+      <h1>完全5度で音階を「生成」する<br>— ピタゴラス音律と5音・7音・12音の誕生</h1>
+
+      <p>
+        メジャースケール（ドレミファソラシド）は「全・全・半・全・全・全・半」という隣り合う歩幅で覚えるのが定番ですが、実は<strong>まったく別の「縦の仕組み」</strong>から生まれています。
+        それが、<strong>「完全5度（2：3の響き）」を順番に積み上げていくだけ</strong>というシンプルなルールです。
+      </p>
+
+      <div class="video-frame">
+        <span class="video-tag">Concept Video (YouTube Embed)</span>
+        <div class="play-icon">▶</div>
+        <div style="font-size:0.95rem; font-weight:600;">【動画枠】完全5度の積み上げだけで5音・7音・12音が誕生する実験（約2分）</div>
+      </div>
+
+      <h2 class="section-sub">1. ルールはたった2つ：「×1.5（5度上）」と「÷2（オクターブ折り返し）」</h2>
+      <p>
+        基準の音から<strong>周波数を1.5倍（3/2倍）</strong>にすると、もっとも澄んで調和する<strong>「完全5度上」</strong>の音が作れます（例：ド → ソ）。
+        そのまま1.5倍をくり返すと音がどんどん高くなりすぎてしまうため、<strong>「1オクターブ（2倍）を超えたら半分（÷2）にして同じ高さの範囲に戻す」</strong>という折り返しを行います。
+      </p>
+      <p>
+        たったこれだけの計算を続けるだけで、私たちが普段使っている音階が次々と自動生成されていきます。
+      </p>
+
+      <div class="diagram-box">
+        <img src="images/scores/article-29-fifths-scale.png" alt="完全5度を積み上げて生まれるファ・ド・ソ・レ・ラ・ミ・シと黒鍵5音の五線譜" class="score-img">
+        <div class="diagram-caption">図1：ファを起点に完全5度を積み上げると白鍵7音（ドから数えた5音目がミ、ファから数えた7音目がシ）が生まれ、さらに5回続けると黒鍵5音が埋まります（※黒鍵部分は5度上昇を見やすくするため一部上のオクターブで記譜しています）</div>
+      </div>
+
+      <h2 class="section-sub">2. 4回重ねれば「5音階（ペンタ）」、6回重ねれば「白鍵7音」</h2>
+      <p>
+        まずは<strong>「ド（C）」から4回</strong>だけ完全5度を積み上げてみましょう。
+        <strong>「ド → ソ → レ → ラ → ミ」</strong>という5つの音が生まれます。これを低い順に並べ替えると<strong>「ド・レ・ミ・ソ・ラ」</strong>——つまり、日本や世界中で愛される<strong>ペンタトニックスケール（メジャースケールの4番目と7番目を抜いたヨナ抜き5音階）</strong>そのものになります。
+      </p>
+      <p>
+        さらにドの5度下（ひとつ手前）にある<strong>「ファ（F）」</strong>を出発点にして<strong>6回</strong>積み上げると、<strong>「ファ → ド → ソ → レ → ラ → ミ → シ」</strong>の7音が揃います。これをドから低い順に並べ替えると、見慣れた<strong>「ド・レ・ミ・ファ・ソ・ラ・シ」（Cメジャースケール）</strong>が完成します。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">完全5度の連鎖から音階が生まれる瞬間を聴く（常設鍵盤と連動）</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playFifthStep1()">
+            ① ドから4回（ド→ソ→レ→ラ→ミ）
+          </button>
+          <button class="minimal-btn" onclick="playFifthStep1Sorted()">
+            ② 並べ替え：5音階（ド・レ・ミ・ソ・ラ）
+          </button>
+          <button class="minimal-btn accent" onclick="playFifthStep2()">
+            ③ ファから6回（白鍵7音の連鎖）
+          </button>
+          <button class="minimal-btn" onclick="playFifthStep2Sorted()">
+            ④ 並べ替え：ドレミファソラシド
+          </button>
+        </div>
+      </div>
+
+      <h2 class="section-sub">3. さらに5回で「黒鍵」が埋まり、12回目でわずかにズレる</h2>
+      <p>
+        白鍵7音（ファ〜シ）の先へ、もう5回だけ完全5度を進めると、<strong>「ファ♯ → ド♯ → ソ♯ → レ♯ → ラ♯」</strong>という<strong>5つの黒鍵</strong>がすべて出現し、ピアノの1オクターブ（12音）が完成します。最初に現れる黒鍵が「ファ♯」であることは、♯系キー（Gメジャーなど）で最初にファ♯が増える調号のルールともそのまま繋がっています。
+      </p>
+      <p>
+        また、作曲やアレンジでは、基準の「ド」から5度を右へ積み上げるほど音の色彩が明るく華やかに広がり、7音を超えてさらに5度を重ねた音がジャズやポップスで使うおしゃれなテンション（9th＝レ、♯11th＝ファ♯など）の正体にもなります。
+      </p>
+      <p>
+        ところが、Cから数えて<strong>12回目の5度</strong>（(3/2)<sup>12</sup> ÷ 2<sup>7</sup> ＝ 7オクターブ分を ÷2 で折り返した値 ＝ 約1.0136倍）を計算すると、元のドよりも<strong>ほんのわずかに（約23.5セント＝半音の約1/4、※1半音＝100セント）高くなってしまい、ピタリとは一致しません</strong>。このわずかなズレを<strong>「ピタゴラスコンマ」</strong>と呼びます。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">12回目のズレ「ピタゴラスコンマ」を耳で確かめる</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playStep3BlackKeys()">
+            ▶ 黒鍵5音（ファ♯〜ラ♯）を聴く
+          </button>
+          <button class="minimal-btn accent" onclick="playPythagoreanComma()">
+            ▶ 12回目の音と元のドを同時再生（うなりを聴く）
+          </button>
+          <button class="minimal-btn" onclick="playPureUnisonRef()">
+            ▶ ズレのないド同士（比較用）
+          </button>
+          <button class="minimal-btn" onclick="stopAllAudio()">■ 停止</button>
+        </div>
+      </div>
+
+      <p>
+        この「12回でわずかにズレる」という自然界のクセを、12個の音すべてに少しずつ均等に割り振って丸く閉じたのが、現代のピアノの調律法である<strong>「12平均律」</strong>であり、それを地図として描いたものが<strong>「五度圏（Circle of Fifths）」</strong>なのです。
+      </p>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        画面右下の「開く」ボタンから常設鍵盤を表示し（クリックやPCキーボードで鳴らせます）、まずは<strong>「ド（A）→ ソ（G）→ レ（S）→ ラ（H）→ ミ（D）」</strong>の順に5度ずつ（オクターブ内に折り返しながら）弾いてみてください。押さえた5つの鍵盤を低い順（A・S・D・G・H）に並べ替えると、そのまま「外れない5音階」ができていることを指と耳で確かめましょう。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / ヴァイオリンの弦が「完全5度」で調弦されている理由</span>
+        ヴァイオリンやヴィオラ・チェロの4本の弦は、すべて<strong>完全5度</strong>の間隔（例：ソ・レ・ラ・ミ）で調律されています。また、ピタゴラス音律で5度を4回積んだ長3度（ド→ミ）は、和音向けの<strong>純正律（整数比で濁りなくハモらせる調律）</strong>よりわずかに高めに鳴ります。実は弦楽器や管楽器の奏者は、和音をしっとりハモらせるときは少し低めの純正な3度を、単旋律のメロディを情熱的に歌い上げるときはピタゴラス寄りの張りがある高めの音程を、耳で無意識に弾き分けているのです。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js"></script>
+  <script src="js/piano-dock.js"></script>
+  <script>
+    initArticleProgress('article-29');
+
+    function playFifthStep1() {
+      window.playScaleSequence(
+        ['C4', 'G4', 'D4', 'A4', 'E4'],
+        'ドから5度を4回：ド → ソ → レ → ラ → ミ（5音が誕生）',
+        460,
+        0.7
+      );
+    }
+
+    function playFifthStep1Sorted() {
+      window.playScaleSequence(
+        ['C4', 'D4', 'E4', 'G4', 'A4', 'C5'],
+        '低い順に並べ替え：ド・レ・ミ・ソ・ラ（ペンタトニックスケール）',
+        380,
+        0.65
+      );
+    }
+
+    function playFifthStep2() {
+      window.playScaleSequence(
+        ['F4', 'C4', 'G4', 'D4', 'A4', 'E4', 'B4'],
+        'ファから5度を6回：ファ → ド → ソ → レ → ラ → ミ → シ（白鍵7音）',
+        420,
+        0.65
+      );
+    }
+
+    function playFifthStep2Sorted() {
+      window.playScaleSequence(
+        ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5'],
+        '並べ替え：ド・レ・ミ・ファ・ソ・ラ・シ・ド（Cメジャースケール）',
+        340,
+        0.6
+      );
+    }
+
+    function playStep3BlackKeys() {
+      window.playScaleSequence(
+        ['F#4', 'C#5', 'G#4', 'D#5', 'A#4'],
+        'さらに5回進めると黒鍵5つ（ファ♯・ド♯・ソ♯・レ♯・ラ♯）が出現',
+        440,
+        0.65
+      );
+    }
+
+    function playPythagoreanComma() {
+      // C4 (261.6256 Hz) vs 12th Pythagorean fifth (261.6256 * (3/2)^12 / 2^7 = 265.1950 Hz)
+      window.playFreqsTone(
+        [
+          { freq: 261.6256, gain: 0.16, type: 'triangle' },
+          { freq: 265.1950, gain: 0.16, type: 'triangle' }
+        ],
+        'ピタゴラスコンマ：約3.57Hzの「うなり（ウォンウォンという揺れ）」が聴こえます',
+        2.2
+      );
+    }
+
+    function playPureUnisonRef() {
+      window.playFreqsTone(
+        [
+          { freq: 261.6256, gain: 0.12, type: 'triangle' },
+          { freq: 261.6256, gain: 0.12, type: 'triangle' }
+        ],
+        'ズレがゼロのド同士：うなりがなくピタリと澄んでいます',
+        2.0
+      );
+    }
+  </script>
+</body>
+</html>
