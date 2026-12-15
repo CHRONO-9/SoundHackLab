@@ -716,6 +716,10 @@ def generate_video(
         # 4. Mix foreground audio + ducked ambient BGM
         fg_audio = np.concatenate(audio_segments)
         bgm = synth_ambient_bgm(len(fg_audio) / SAMPLE_RATE, gain=bgm_gain)
+        if len(bgm) < len(fg_audio):
+            bgm = np.pad(bgm, (0, len(fg_audio) - len(bgm)))
+        elif len(bgm) > len(fg_audio):
+            bgm = bgm[: len(fg_audio)]
         for s_sec, e_sec in duck_ranges:
             s_i = max(0, int(s_sec * SAMPLE_RATE))
             e_i = min(len(bgm), int(e_sec * SAMPLE_RATE))
