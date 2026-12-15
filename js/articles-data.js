@@ -11,7 +11,7 @@ window.SOUNDHACK_ARTICLES = [
     practice: "練習：ド・レ・ミ・ファ・ソを1音ずつゆっくり弾いてみる",
     prereq: [],
     related: ["article-3", "article-7", "article-12"],
-    youtubeId: "oU0vw3y8SKk"
+    youtubeId: "VRxzWGiLZyc"
   },
   {
     id: "article-3",
@@ -131,7 +131,8 @@ window.SOUNDHACK_ARTICLES = [
     title: "なぜ「ドとソ」は美しいのか？ピタゴラスが見つけた『2：3』の魔法",
     practice: "練習：どの音からでも1度と5度（完全5度）を押さえる",
     prereq: ["article-3", "article-9"],
-    related: ["article-29", "article-19", "article-20"]
+    related: ["article-29", "article-19", "article-20"],
+    youtubeId: "EfLB4-JYw0o"
   },
   {
     id: "article-4",
@@ -261,7 +262,8 @@ window.SOUNDHACK_ARTICLES = [
     title: "完全5度で音階を「生成」する — ピタゴラス音律と5音・7音・12音の誕生",
     practice: "練習：ド→ソ→レ→ラ→ミと5度で積み上げ、並べ替えると5音階（ペンタ）になることを弾いて確かめる",
     prereq: ["article-1", "article-8"],
-    related: ["article-20", "article-23", "article-26"]
+    related: ["article-20", "article-23", "article-26"],
+    youtubeId: "W1Aw0VBRiY0"
   },
   {
     id: "article-28",
