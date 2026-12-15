@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>リズム道場（Apps） | SoundHack Lab</title>
+  <meta name="description" content="SoundHack Labの実践リズムトレーニングアプリ「リズム道場」。Lv1〜Lv20＋修了試験まで、カウントインに合わせて画面やキーボードでリズム感を鍛えられます。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles（記事）</a>
+        <a href="rhythm-dojo.html" style="color:var(--ink-primary); font-weight:700;">Apps（リズム道場）</a>
+        <a href="columns.html">Columns（コラム）</a>
+        <a href="lesson.html">Lesson（レッスン）</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">INTERACTIVE APP / RHYTHM DOJO</span>
+      <h1>リズム道場（Lv1〜20＋修了試験）</h1>
+
+      <p>
+        4拍のカウントインに続いて、右から音符と休符が流れてきます。タップボタンまたはPCのスペースキー／Enterキーでタイミングよく叩いて、リズムの粒と休符のキレを体で覚えましょう。
+      </p>
+
+      <div id="rhythm-dojo-mount"></div>
+
+      <h2 class="section-sub" style="margin-top: 32px;">レベル別の解説記事</h2>
+      <p style="font-size:0.9rem; color:var(--ink-secondary); margin-bottom:14px;">
+        仕組みや譜面の読み方を詳しく知りたい場合は、対応する解説記事もあわせてご覧ください。
+      </p>
+      <ul class="level-list" style="font-size:0.92rem; margin-bottom:24px;">
+        <li><a href="article-10.html">リズム道場①【Lv1〜5】：四分・八分音符と四分休符の土台</a></li>
+        <li><a href="article-16.html">リズム道場②【Lv6〜10】：3/4・6/8拍子と八分休符（裏拍）のノリ</a></li>
+        <li><a href="article-17.html">リズム道場③【Lv11〜15】：タイ（シンコペーション）と十六分音符</a></li>
+        <li><a href="article-18.html">リズム道場④【Lv16〜20＋修了試験】：変拍子と全要素マスター</a></li>
+      </ul>
+
+      <div class="step-nav">
+        <a href="index.html">← 記事一覧（トップページ）へ戻る</a>
+        <a href="columns.html">読み物コラム一覧 →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js"></script>
+  <script src="js/piano-dock.js"></script>
+  <script src="js/rhythm-dojo.js"></script>
+  <script>
+    renderRhythmDojo('rhythm-dojo-mount', 'lv1');
+  </script>
+</body>
+</html>
