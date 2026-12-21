@@ -3,16 +3,22 @@
  */
 window.SOUNDHACK_LEVELS = [
   {
-    id: "lv1",    title: "基礎知識",
+    id: "lv1",
+    title: "基礎知識",
     subtitle: "FOUNDATION",
     url: "level-1.html",
     description: "譜面の読み方・鍵盤の位置・リズムの基礎・大譜表と運指まで、音楽の土台を一歩ずつ身につけます。",
     bridgeColumnId: "column-1",
     categories: [
       {
+        id: "lv1-flute",
+        title: "フルート入門・音出しと構え",
+        description: "楽器の構造と構え方、腹式呼吸、最初の1音を鳴らすアンブシュアとロングトーンの基本を学びます。"
+      },
+      {
         id: "lv1-pitch",
-        title: "音の高さと鍵盤の基本",
-        description: "五線譜の読み方、鍵盤上の「ド」の位置、音名の呼び方、半音・全音の距離感を掴みます。"
+        title: "音の高さと鍵盤・譜読みの基本",
+        description: "五線譜・加線の読み方、鍵盤の位置、音名の呼び方、半音・全音、フルートの運指ルールを掴みます。"
       },
       {
         id: "lv1-rhythm",
@@ -21,13 +27,14 @@ window.SOUNDHACK_LEVELS = [
       },
       {
         id: "lv1-notation",
-        title: "大譜表・表現記号・演奏フォーム",
-        description: "両手で楽譜を見る視点、強弱や反復などの表現記号、指を滑らかに動かす基礎フォームを学びます。"
+        title: "大譜表・表現記号・アーティキュレーション",
+        description: "両手で楽譜を見る視点、強弱や反復記号、タンギング・スラーなどの表現と演奏フォームを学びます。"
       }
     ]
   },
   {
-    id: "lv2",    title: "音の仕組み",
+    id: "lv2",
+    title: "音の仕組み",
     subtitle: "MECHANISM",
     url: "level-2.html",
     description: "倍音・音律・度数・スケール・五度圏・トライアドなど、「なぜそう響くのか」の仕組みを解き明かします。",
@@ -56,29 +63,48 @@ window.SOUNDHACK_LEVELS = [
     ]
   },
   {
-    id: "lv3",    title: "コード・スケール",
+    id: "lv3",
+    title: "コード・スケール",
     subtitle: "CHORD & SCALE",
     url: "level-3.html",
-    description: "ダイアトニックコード、コード進行の機能、セブンスコードやテンションなど、楽曲の骨格を学びます。",
-    bridgeColumnId: null,
-    categories: []
-  },
-  {
-    id: "lv4",    title: "アンサンブル",
-    subtitle: "ENSEMBLE",
-    url: "level-4.html",
-    description: "ドラム・ベース・ギター・管楽器など、楽器同士の掛け合いやグルーヴの作り方を実践します。",
+    description: "ダイアトニックコード、コード進行の機能、セブンスコードや単旋律からの和音の聴き方を学びます。",
     bridgeColumnId: null,
     categories: [
       {
-        id: "lv4-rhythm-ensemble",
-        title: "リズム隊と掛け合いの基礎",
-        description: "ドラムの合いの手やリズムの隙間を活かした、アンサンブルの会話術を学びます。"
+        id: "lv3-chord",
+        title: "コードと機能和声の仕組み",
+        description: "セブンスコード、ダイアトニックコード、機能和声（緊張と解決）など楽曲の骨格を理解します。"
+      },
+      {
+        id: "lv3-melody",
+        title: "単旋律とハーモニーの接点",
+        description: "和音の中の自分の役割（1・3・5・7度）、純正律のハモり方、非和声音の歌わせ方を学びます。"
       }
     ]
   },
   {
-    id: "lv5",    title: "アレンジ",
+    id: "lv4",
+    title: "アンサンブル",
+    subtitle: "ENSEMBLE",
+    url: "level-4.html",
+    description: "チューニング、指揮と呼吸の共有、セクションブレンドなど、吹奏楽や合奏で演奏するための実践を学びます。",
+    bridgeColumnId: null,
+    categories: [
+      {
+        id: "lv4-tuning",
+        title: "ピッチ・呼吸・指揮の共有",
+        description: "耳でのチューニング、音域別の音程補正、指揮のアインザッツとブレスの合わせ方を身につけます。"
+      },
+      {
+        id: "lv4-rhythm-ensemble",
+        title: "セクション・合奏実践",
+        description: "木管・金管・打楽器との距離感や役割切り替え、基礎合奏から曲合奏へのつなぎ方を実践します。"
+      }
+    ]
+  },
+  {
+    id: "lv5",
+    title: "アレンジ",
     subtitle: "ARRANGEMENT",
     url: "level-5.html",
     description: "リハーモナイズ、ボイシング、アルペジオ展開など、曲を自分らしく彩る編曲技法を身につけます。",
@@ -86,7 +112,8 @@ window.SOUNDHACK_LEVELS = [
     categories: []
   },
   {
-    id: "goal",    title: "アドリブ・作曲",
+    id: "goal",
+    title: "アドリブ・作曲",
     subtitle: "IMPROVISATION & COMPOSITION",
     url: "level-goal.html",
     description: "学んだ理論と耳を統合し、即興演奏やオリジナル楽曲の創造へと踏み出す最終ステージです。",
@@ -374,10 +401,250 @@ window.SOUNDHACK_ARTICLES = [
     url: "article-6.html",
     level: "lv4",
     category: "lv4-rhythm-ensemble",
-    levelLabel: "アンサンブル / リズム隊と掛け合いの基礎",
+    levelLabel: "アンサンブル / セクション・合奏実践",
     title: "ドラムの「合いの手」入門 — 会話の相槌のように音楽を色付ける仕組み",
     practice: "練習：合いの手ありのビートを聴きながら2〜3音でリズムの隙間を弾く",
     related: ["article-18", "article-26"]
+  },
+  {
+    id: "article-30",
+    url: "article-30.html",
+    level: "lv1",
+    category: "lv1-flute",
+    levelLabel: "基礎知識 / フルート入門・音出しと構え",
+    title: "フルートの構造と構え方・腹式呼吸 — 無理なく息を届ける体の準備",
+    practice: "練習：肩の力を抜いてお腹を膨らませ、細く長い息を8秒間まっすぐ吐き切る",
+    related: ["article-31", "article-36"]
+  },
+  {
+    id: "article-31",
+    url: "article-31.html",
+    level: "lv1",
+    category: "lv1-flute",
+    levelLabel: "基礎知識 / フルート入門・音出しと構え",
+    title: "最初の1音を鳴らす — 頭部管と息の角度（アンブシュア）の仕組み",
+    practice: "練習：頭部管だけで澄んだ1音を鳴らし、息の角度を上下に変えて音色の変化を聴く",
+    related: ["article-30", "article-36", "article-37"]
+  },
+  {
+    id: "article-32",
+    url: "article-32.html",
+    level: "lv1",
+    category: "lv1-pitch",
+    levelLabel: "基礎知識 / 音の高さと鍵盤・譜読みの基本",
+    title: "五線の上の「加線」を一目で読む — フルート中高音域の譜読みトレーニング",
+    practice: "練習：第5線の「ファ」を基準に、上の「ラ」「ド」「ミ」を瞬時に見分ける",
+    related: ["article-2", "article-33"]
+  },
+  {
+    id: "article-33",
+    url: "article-33.html",
+    level: "lv1",
+    category: "lv1-pitch",
+    levelLabel: "基礎知識 / 音の高さと鍵盤・譜読みの基本",
+    title: "フルートの運指と指使いの基本 — 左右のルールと「替え指」の仕組み",
+    practice: "練習：左手中心の「ソ・ラ・シ・ド」から右手を使う「ファ・ミ・レ」へ滑らかに繋ぐ",
+    related: ["article-32", "article-34"]
+  },
+  {
+    id: "article-34",
+    url: "article-34.html",
+    level: "lv1",
+    category: "lv1-notation",
+    levelLabel: "基礎知識 / 大譜表・表現記号・アーティキュレーション",
+    title: "タンギング入門 — 舌のコントロールで音を「切る・つなぐ」仕組み",
+    practice: "練習：「トゥ・トゥ・トゥ」と息の流れを止めずに舌先だけで音を区切る",
+    related: ["article-35", "article-10"]
+  },
+  {
+    id: "article-35",
+    url: "article-35.html",
+    level: "lv1",
+    category: "lv1-notation",
+    levelLabel: "基礎知識 / 大譜表・表現記号・アーティキュレーション",
+    title: "アーティキュレーション入門 — スラー・スタッカート・テヌート・アクセントの吹き分け",
+    practice: "練習：同じド・レ・ミをスラーとスタッカートで吹き分けてニュアンスの違いを確かめる",
+    related: ["article-34", "article-13"]
+  },
+  {
+    id: "article-36",
+    url: "article-36.html",
+    level: "lv1",
+    category: "lv1-flute",
+    levelLabel: "基礎知識 / フルート入門・音出しと構え",
+    title: "ロングトーンと個人練習の組み立て方 — 音を安定させ、楽器をケアする",
+    practice: "練習：1音8拍のロングトーンを1日5分から始め、練習後の水分拭き取りまで習慣化する",
+    related: ["article-31", "article-47"]
+  },
+  {
+    id: "article-37",
+    url: "article-37.html",
+    level: "lv2",
+    category: "lv2-acoustics",
+    levelLabel: "音の仕組み / 音響と音律の仕組み",
+    title: "フルートの倍音とオクターブ吹き分け — 同じ指で高い音が出る音響の仕組み",
+    practice: "練習：実験ボタンで倍音の立ち上がりを聴き、息のスピードで第2倍音へ切り替える感覚を掴む",
+    related: ["article-19", "article-31"]
+  },
+  {
+    id: "article-38",
+    url: "article-38.html",
+    level: "lv2",
+    category: "lv2-scale",
+    levelLabel: "音の仕組み / スケール・調・五度圏",
+    title: "なぜ吹奏楽は「B♭（ベー）」と「E♭（エス）」が基準なのか？ — 移調楽器の仕組み",
+    practice: "練習：C管（フルート）のドとB♭管（クラリネット・トランペット）のドの響きの違いを確かめる",
+    related: ["article-7", "article-39"]
+  },
+  {
+    id: "article-39",
+    url: "article-39.html",
+    level: "lv2",
+    category: "lv2-scale",
+    levelLabel: "音の仕組み / スケール・調・五度圏",
+    title: "吹奏楽の定番キー「B♭・E♭・F・A♭」を攻略する — ♭系スケール実践",
+    practice: "練習：B♭メジャースケール（シ♭とミ♭）をゆっくり上行・下行で鳴らしてみる",
+    related: ["article-22", "article-23", "article-38"]
+  },
+  {
+    id: "article-40",
+    url: "article-40.html",
+    level: "lv2",
+    category: "lv2-interval",
+    levelLabel: "音の仕組み / 度数と響きの関係",
+    title: "アウフタクト（弱起）とフレーズの拍感 — 小節線をまたいで音楽を運ぶ仕組み",
+    practice: "練習：4拍目から1拍目へ向かって息を送り、小節の頭に着地するフレーズを歌う",
+    related: ["article-11", "article-16", "article-49"]
+  },
+  {
+    id: "article-41",
+    url: "article-41.html",
+    level: "lv3",
+    category: "lv3-chord",
+    levelLabel: "コード・スケール / コードと機能和声の仕組み",
+    title: "セブンスコード（4和音）の仕組み — 3和音に「7度」を加えて彩りを生む",
+    practice: "練習：Cメジャー（3和音）にシ（長7度）やシ♭（短7度）を足して響きの変化を聴き比べる",
+    related: ["article-27", "article-42"]
+  },
+  {
+    id: "article-42",
+    url: "article-42.html",
+    level: "lv3",
+    category: "lv3-chord",
+    levelLabel: "コード・スケール / コードと機能和声の仕組み",
+    title: "ダイアトニックコードの地図 — 7つの音階から生まれる「曲の骨格」",
+    practice: "練習：Cメジャースケール上の7つのコード（C, Dm, Em, F, G, Am, Bm7♭5）を順に鳴らす",
+    related: ["article-41", "article-43"]
+  },
+  {
+    id: "article-43",
+    url: "article-43.html",
+    level: "lv3",
+    category: "lv3-chord",
+    levelLabel: "コード・スケール / コードと機能和声の仕組み",
+    title: "機能和声（T・SD・D）— 安定・出発・緊張と解決の物語",
+    practice: "練習：C（安定）→ F（出発）→ G7（緊張）→ C（解決）の流れを耳で追う",
+    related: ["article-42", "article-44"]
+  },
+  {
+    id: "article-44",
+    url: "article-44.html",
+    level: "lv3",
+    category: "lv3-melody",
+    levelLabel: "コード・スケール / 単旋律とハーモニーの接点",
+    title: "単旋律しか吹かなくてもコードを知る理由 — 和音の中の「自分の役割（1・3・5・7度）」",
+    practice: "練習：伴奏コードに対して自分の「ミ（3度）」がどれだけ表情を決めるか聴き比べる",
+    related: ["article-43", "article-45"]
+  },
+  {
+    id: "article-45",
+    url: "article-45.html",
+    level: "lv3",
+    category: "lv3-melody",
+    levelLabel: "コード・スケール / 単旋律とハーモニーの接点",
+    title: "3度・5度・7度の純正律ハモり方 — 耳で音程を微調整する仕組み",
+    practice: "練習：長3度を少し低めに調整したとき、波の「うなり」が消えて溶け合う瞬間を聴く",
+    related: ["article-20", "article-44", "article-47"]
+  },
+  {
+    id: "article-46",
+    url: "article-46.html",
+    level: "lv3",
+    category: "lv3-melody",
+    levelLabel: "コード・スケール / 単旋律とハーモニーの接点",
+    title: "非和声音（経過音・刺繍音）の魔法 — メロディがコードの上で歌う仕組み",
+    practice: "練習：コードの構成音「ド→ミ」の間に「レ（経過音）」を挟んで滑らかな歌い方を作る",
+    related: ["article-44", "article-52"]
+  },
+  {
+    id: "article-47",
+    url: "article-47.html",
+    level: "lv4",
+    category: "lv4-tuning",
+    levelLabel: "アンサンブル / ピッチ・呼吸・指揮の共有",
+    title: "チューナー卒業：基準音（B♭）への耳のチューニングと「うなり」の聴き方",
+    practice: "練習：基準音B♭を鳴らしながら音程の「うなり」が止まるポイントを耳で探す",
+    related: ["article-20", "article-45", "article-48"]
+  },
+  {
+    id: "article-48",
+    url: "article-48.html",
+    level: "lv4",
+    category: "lv4-tuning",
+    levelLabel: "アンサンブル / ピッチ・呼吸・指揮の共有",
+    title: "フルートの音域別・音程のクセと息による補正法（低音・中音・高音）",
+    practice: "練習：高音域で上ずりやすい音・低音域で下がりやすい音を息の角度で補正するイメージを掴む",
+    related: ["article-47", "article-31"]
+  },
+  {
+    id: "article-49",
+    url: "article-49.html",
+    level: "lv4",
+    category: "lv4-tuning",
+    levelLabel: "アンサンブル / ピッチ・呼吸・指揮の共有",
+    title: "指揮の読み方と「アインザッツ（出だし）」— 呼吸でタイミングを共有する",
+    practice: "練習：予備拍（アインザッツ）の1拍前で全員と同時に息を吸い、出だしを揃える",
+    related: ["article-40", "article-53"]
+  },
+  {
+    id: "article-50",
+    url: "article-50.html",
+    level: "lv4",
+    category: "lv4-rhythm-ensemble",
+    levelLabel: "アンサンブル / セクション・合奏実践",
+    title: "木管セクションのブレンド術 — クラリネット・オーボエと溶け合う音色とバランス",
+    practice: "練習：音色の異なる複数楽器が重なったとき、音量と倍音の角を揃えて溶け合う感覚を聴く",
+    related: ["article-19", "article-51"]
+  },
+  {
+    id: "article-51",
+    url: "article-51.html",
+    level: "lv4",
+    category: "lv4-rhythm-ensemble",
+    levelLabel: "アンサンブル / セクション・合奏実践",
+    title: "金管・打楽器との距離感 — 響きの中で「通る音」と「溶ける音」を使い分ける",
+    practice: "練習：厚い響きの中でも無理に力まず、芯のある息のスピードで遠くへ音を届ける",
+    related: ["article-50", "article-52"]
+  },
+  {
+    id: "article-52",
+    url: "article-52.html",
+    level: "lv4",
+    category: "lv4-rhythm-ensemble",
+    levelLabel: "アンサンブル / セクション・合奏実践",
+    title: "メロディ・対旋律・伴奏（オブリガート）の切り替え — 合奏での役割分担",
+    practice: "練習：自分が主役の小節と、他パートを引き立てる小節を楽譜に色分けして吹き分ける",
+    related: ["article-44", "article-53"]
+  },
+  {
+    id: "article-53",
+    url: "article-53.html",
+    level: "lv4",
+    category: "lv4-rhythm-ensemble",
+    levelLabel: "アンサンブル / セクション・合奏実践",
+    title: "初めての吹奏楽合奏・実践ガイド — 基礎合奏から曲合奏への橋渡し",
+    practice: "練習：ロングトーン・B♭スケール・コラール（和音練習）の3ステップを合奏の地図として確認する",
+    related: ["article-47", "article-49", "article-52"]
   }
 ];
 

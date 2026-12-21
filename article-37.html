@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>フルートの倍音とオクターブ吹き分け — 同じ指で高い音が出る音響の仕組み | SoundHack Lab</title>
+  <meta name="description" content="なぜフルートは同じ指使いのまま、低い音と1オクターブ高い音、さらに上の音を吹き分けられるのか？開管の定常波と倍音、息のスピードの仕組みを実験で解き明かします。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">音の仕組み / 音響と音律の仕組み</span>
+      <h1>フルートの倍音とオクターブ吹き分け — 同じ指で高い音が出る音響の仕組み</h1>
+
+      <p>
+        フルートを吹き始めると、すぐに不思議な現象に出会います。それは、<strong>「低音のレ」と「中音のレ（1オクターブ上）」、あるいは「低音のド」と「中音のド」が、ほとんど同じ指使いのまま音の高さだけ変わる</strong>ということです。なぜ管の長さ（指使い）を変えていないのに、音が1オクターブ、さらに5度上へと跳ね上がるのでしょうか。その正体は、管の中で生まれる<strong>「倍音（Overtones）」と空気の波の分割</strong>にあります。
+      </p>
+
+      <h2 class="section-sub">1. 管の長さが同じでも「波の節」が増えると音が高くなる</h2>
+      <p>
+        フルートは吹き口（歌口）と管の先端の両方が開いている<strong>「開管（かいかん）」</strong>という構造をしています。息を吹き込むと管の中の空気が振動し、両端が大きく揺れる（波の腹）、真ん中に動かない点（波の節）を持つ<strong>定常波</strong>が生まれます。
+      </p>
+      <p>
+        基本となる一番ゆるやかな振動（<strong>第1倍音・基音</strong>）では、管の中に大きな波が1つだけできます。ところが、息のスピードを速くし、歌口との距離（息の角度やアパチュアの大きさ）を詰めると、空気の振動が1つの大きな波を維持できなくなり、<strong>波が2つ、3つ、4つへと整数倍に分割</strong>されます。これが「同じ指で高い音が出る」仕組みです。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 225" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <!-- 第1倍音 -->
+          <text x="20" y="24" font-size="11" font-weight="700" fill="#18181b">第1倍音（基音・1倍）：低いド (C4 = 261.6Hz)</text>
+          <rect x="20" y="34" width="560" height="32" rx="4" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1"/>
+          <path d="M 20 38 Q 300 62, 580 38" fill="none" stroke="#18181b" stroke-width="2"/>
+          <path d="M 20 62 Q 300 38, 580 62" fill="none" stroke="#18181b" stroke-width="2" stroke-dasharray="4,3"/>
+          <circle cx="300" cy="50" r="3.5" fill="#18181b"/>
+          <text x="300" y="79" font-size="9.5" text-anchor="middle" fill="#52525b">節（動かない点）が1つ</text>
+
+          <!-- 第2倍音 -->
+          <text x="20" y="102" font-size="11" font-weight="700" fill="#b45309">第2倍音（2倍）：1オクターブ上のド (C5 = 523.3Hz)</text>
+          <rect x="20" y="112" width="560" height="32" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+          <path d="M 20 116 Q 160 140, 300 116 Q 440 140, 580 116" fill="none" stroke="#b45309" stroke-width="2"/>
+          <path d="M 20 140 Q 160 116, 300 140 Q 440 116, 580 140" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="4,3"/>
+          <circle cx="160" cy="128" r="3.5" fill="#b45309"/>
+          <circle cx="440" cy="128" r="3.5" fill="#b45309"/>
+          <text x="300" y="157" font-size="9.5" text-anchor="middle" fill="#92400e">息のスピードUP → 波が2つに割れ、周波数が2倍（1オクターブ上）に</text>
+
+          <!-- 第3倍音 -->
+          <text x="20" y="180" font-size="11" font-weight="700" fill="#52525b">第3倍音（3倍）：さらに5度上のソ (G5 = 784.9Hz)</text>
+          <rect x="20" y="190" width="560" height="30" rx="4" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="1"/>
+          <path d="M 20 194 Q 113 216, 206 194 Q 300 216, 393 194 Q 486 216, 580 194" fill="none" stroke="#52525b" stroke-width="1.8"/>
+          <path d="M 20 216 Q 113 194, 206 216 Q 300 194, 393 216 Q 486 194, 580 216" fill="none" stroke="#52525b" stroke-width="1.8" stroke-dasharray="4,3"/>
+        </svg>
+        <div class="diagram-caption">図：開管（フルート）の中で息のスピードによって波が整数倍に分割されるイメージ</div>
+      </div>
+
+      <h2 class="section-sub">2. 「力」ではなく「息のスピードと距離」で倍音を切り替える</h2>
+      <p>
+        オクターブ上の音を出そうとして、思わず力いっぱい息を吹き込んでしまうのはよくある落とし穴です。息の「量」を増やすだけでは音が荒れたり裏返ったりしてしまいます。大切なのは、<strong>唇の穴（アパチュア）を少し小さくして息の「スピード」を上げ、息が歌口のエッジに届くまでの距離を短くする</strong>ことです。
+      </p>
+      <p>
+        高い倍音ほど空気の波が細かく振動しているため、速くてまとまった息の柱がエッジに当たる必要があります。まずは「ド（C4）」の指のまま、息のスピードだけで「ド（C4）→ 上のド（C5）→ 上のソ（G5）→ さらに上のド（C6）」と階段を登る練習（<strong>ハーモニクス練習</strong>）をすると、指に頼らずに音の芯を捉える感覚が身につきます。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">同じ指（C4）から立ち上がる倍音の階段を聴く</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playHarmonic(1)">第1倍音：低いド (C4)</button>
+          <button class="minimal-btn accent" onclick="playHarmonic(2)">第2倍音：1オクターブ上のド (C5)</button>
+          <button class="minimal-btn" onclick="playHarmonic(3)">第3倍音：さらに上のソ (G5)</button>
+          <button class="minimal-btn" onclick="playHarmonic(4)">第4倍音：2オクターブ上のド (C6)</button>
+          <button class="minimal-btn accent" onclick="playHarmonicLadder()">倍音の階段を連続再生（C4→C5→G5→C6）</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        上の実験ボタンで「第1倍音（C4）」と「第2倍音（C5）」を交互に鳴らし、音の高さの跳躍を耳に焼き付けましょう。フルートをお持ちの方は、低音の「ド」または「レ」の指のまま、口先を力ませずに息のスピードだけを少し速めて、1オクターブ上の音がフッと切り替わるポイントを探してみてください。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 「替え指」や「左手人差し指を離す」のはなぜ？</span>
+        第2倍音（中音のド・レなど）は基本的に低音と同じ原理で鳴りますが、中音の「レ（D5）」だけ左手の人差し指を開けるのはなぜでしょうか？ これは、1番上のトーンホール（小さな穴）をわずかに開けることで、管の真ん中あたりに「波の節」ではなく「波の腹（空気が逃げやすい場所）」を強制的に作り、第1倍音が鳴るのを邪魔して第2倍音をクリアに安定させるための音響的な工夫（レジスターホールの役割）なのです。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js"></script>
+  <script src="js/piano-dock.js"></script>
+  <script>
+    initArticleProgress('article-37');
+
+    let ladderTimers = [];
+    window.registerStopHook(function () {
+      ladderTimers.forEach(t => clearTimeout(t));
+      ladderTimers = [];
+    });
+
+    function playHarmonic(n) {
+      const base = 261.63;
+      const names = {
+        1: '第1倍音（基音）：C4 (261.6Hz) — 管全体に1つの大きな波',
+        2: '第2倍音（2倍）：C5 (523.3Hz) — 波が2つに割れて1オクターブ上へ',
+        3: '第3倍音（3倍）：G5 (784.9Hz) — 波が3つに割れてさらに5度上のソへ',
+        4: '第4倍音（4倍）：C6 (1046.5Hz) — 波が4つに割れて2オクターブ上へ'
+      };
+      // フルートに近い丸み（基音＋わずかな2倍音）で再生
+      window.playFreqsTone(
+        [
+          { freq: base * n, gain: 0.22, type: 'sine' },
+          { freq: base * n * 2, gain: 0.03, type: 'sine' }
+        ],
+        names[n],
+        1.2
+      );
+    }
+
+    function playHarmonicLadder() {
+      window.stopAllAudio();
+      const base = 261.63;
+      const steps = [
+        { n: 1, label: '第1倍音：C4 (261.6Hz)' },
+        { n: 2, label: '第2倍音：C5 (523.3Hz)' },
+        { n: 3, label: '第3倍音：G5 (784.9Hz)' },
+        { n: 4, label: '第4倍音：C6 (1046.5Hz)' }
+      ];
+      steps.forEach((step, idx) => {
+        const tid = setTimeout(() => {
+          const c = window.getSharedAudioCtx();
+          const now = c.currentTime;
+          const o = c.createOscillator();
+          const g = c.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(base * step.n, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.exponentialRampToValueAtTime(0.22, now + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+          o.connect(g);
+          g.connect(c.destination);
+          o.start(now);
+          o.stop(now + 0.7);
+          const status = document.getElementById('dock-status');
+          if (status) status.textContent = '倍音の階段：' + step.label;
+        }, idx * 580);
+        ladderTimers.push(tid);
+      });
+    }
+  </script>
+</body>
+</html>

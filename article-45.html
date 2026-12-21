@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3度・5度・7度の純正律ハモり方 — 耳で音程を微調整する仕組み | SoundHack Lab</title>
+  <meta name="description" content="チューナーの真ん中に合わせたはずなのに和音が濁る理由とは？長3度（-14セント）・完全5度（+2セント）・短7度の純正律ハモり方とうなりの仕組みを実験で体感します。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">コード・スケール / 単旋律とハーモニーの接点</span>
+      <h1>3度・5度・7度の純正律ハモり方 — 耳で音程を微調整する仕組み</h1>
+
+      <p>
+        吹奏楽や合唱で「全員がチューナーの真ん中（0セント）に合わせたのに、和音を鳴らすとワワワワと濁って聴こえる」という経験はありませんか？その原因は、チューナーが基準にしている<strong>12平均律</strong>と、倍音の比率がきれいに一致する<strong>純正律</strong>とのわずかなズレにあります。
+      </p>
+
+      <h2 class="section-sub">1. 自分の度数によって「微調整の向き」が決まっている</h2>
+      <p>
+        #20で見た通り、ピアノはすべてのキーで転調できるように12等分（平均律）されています。しかし管楽器や弦楽器、声楽は、演奏中に音程をほんの少しだけ動かすことができます。自分が和音の<strong>何度の音を吹いているか</strong>が分かれば、次のように耳で微調整するだけで「うなり」が消えて1つの響きに溶け合います。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 185" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <line x1="60" y1="92" x2="540" y2="92" stroke="#d4d4d8" stroke-width="2" stroke-dasharray="4,4"/>
+          <text x="48" y="96" font-size="10.5" font-weight="700" text-anchor="end" fill="#71717a">0 cent</text>
+
+          <g transform="translate(115, 0)">
+            <circle cx="0" cy="92" r="7" fill="#18181b"/>
+            <text x="0" y="34" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">1度（根音）</text>
+            <text x="0" y="54" font-size="11" text-anchor="middle" fill="#52525b">基準：0セント</text>
+            <text x="0" y="132" font-size="10.5" text-anchor="middle" fill="#52525b">動かさず土台を作る</text>
+          </g>
+
+          <g transform="translate(245, 0)">
+            <circle cx="0" cy="86" r="7" fill="#0284c7"/>
+            <text x="0" y="34" font-size="12" font-weight="700" text-anchor="middle" fill="#0369a1">完全5度（2:3）</text>
+            <text x="0" y="54" font-size="11" font-weight="700" text-anchor="middle" fill="#0369a1">ほんの少し高め (+2)</text>
+            <text x="0" y="132" font-size="10.5" text-anchor="middle" fill="#3f3f46">ほぼ0で透明に澄む</text>
+          </g>
+
+          <g transform="translate(380, 0)">
+            <circle cx="0" cy="118" r="8" fill="#d97706"/>
+            <line x1="0" y1="92" x2="0" y2="110" stroke="#d97706" stroke-width="2"/>
+            <text x="0" y="34" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">長3度（4:5）</text>
+            <text x="0" y="54" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">はっきり低め (-14)</text>
+            <text x="0" y="138" font-size="10.5" text-anchor="middle" fill="#b45309">ここを下げると</text>
+            <text x="0" y="154" font-size="10.5" text-anchor="middle" fill="#b45309">うなりが消える！</text>
+          </g>
+
+          <g transform="translate(500, 0)">
+            <circle cx="0" cy="130" r="8" fill="#7c3aed"/>
+            <line x1="0" y1="92" x2="0" y2="122" stroke="#7c3aed" stroke-width="2"/>
+            <text x="0" y="34" font-size="12" font-weight="700" text-anchor="middle" fill="#6b21a8">短7度（4:7）</text>
+            <text x="0" y="54" font-size="11" font-weight="700" text-anchor="middle" fill="#6b21a8">さらに低め (-31)</text>
+            <text x="0" y="150" font-size="10.5" text-anchor="middle" fill="#6b21a8">ドミナント7thの</text>
+            <text x="0" y="166" font-size="10.5" text-anchor="middle" fill="#6b21a8">自然な響き（第7倍音）</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">図：12平均律（0セント基準）に対する純正律の微調整幅</div>
+      </div>
+
+      <h2 class="section-sub">2. なぜ「低めの長3度」でうなりが消えるのか？</h2>
+      <p>
+        12平均律の長3度は、自然倍音列の第5倍音（5:4の比率）よりも <strong>約14セント（半音の約7分の1）高く</strong> なっています。そのため平均律のまま「ドとミ」を同時に伸ばすと、倍音同士がわずかにぶつかり合って「ワワワワ…」という<strong>うなり（ビート）</strong>が発生します。長3度担当の人が耳を澄ませて、この「ワワワ」という波がピタッと止まるポイントまでほんの少し息や音程を下げると、まるで1つの楽器になったように響きが澄み切ります。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">平均律の「うなり」と純正律の「溶け合い」を聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playETThird()">平均律の長3度（ド＋ミ：わずかにうなる）</button>
+          <button class="minimal-btn accent" onclick="playJustThird()">純正律の長3度（ミを-14セント：うなりが消える）</button>
+          <button class="minimal-btn" onclick="playETTrait()">平均律 Cトライアド（ド・ミ・ソ）</button>
+          <button class="minimal-btn accent" onclick="playJustTrait()">純正律 Cトライアド（4:5:6の完全協和）</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        「平均律の長3度」と「純正律の長3度」を交互にクリックして聴き比べてみてください。平均律のほうで聴こえる細かい「ワワワ…」という揺れが、純正律（-14セント）に切り替えた瞬間にスッと消えて静かな響きになるのを耳で捉えられたら合格です。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 短3度は逆に「+16セント（高め）」でハモる</span>
+        長3度（ド・ミ）は低め（-14セント）にすると澄みますが、マイナーコードの<strong>短3度（ラ・ド、またはド・ミ♭）は比率が 5:6 になるため、平均律より約16セント高め</strong>にするとうなりが消えます。つまり「明るいコードの3度は少し低く、暗いコードの3度は少し高く」と覚えると、どんなアンサンブルでも一瞬でハーモニーが澄み渡ります。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js"></script>
+  <script src="js/piano-dock.js"></script>
+  <script>
+    initArticleProgress('article-45');
+
+    const C4 = 261.6256;
+    const E4_ET = C4 * Math.pow(2, 4 / 12);
+    const E4_JUST = C4 * 1.25;
+    const G4_ET = C4 * Math.pow(2, 7 / 12);
+    const G4_JUST = C4 * 1.5;
+
+    function playETThird() {
+      window.playInterval(C4, E4_ET, '平均律の長3度（261.63Hz ＋ 329.63Hz）：倍音同士のわずかなうなりに注目');
+    }
+
+    function playJustThird() {
+      window.playInterval(C4, E4_JUST, '純正律の長3度（261.63Hz ＋ 327.03Hz / -14セント）：うなりが消えて澄み切ります');
+    }
+
+    function playETTrait() {
+      window.playFreqsTone([
+        { freq: C4, gain: 0.14, type: 'triangle' },
+        { freq: E4_ET, gain: 0.13, type: 'triangle' },
+        { freq: G4_ET, gain: 0.13, type: 'triangle' }
+      ], '平均律 Cトライアド：ピアノの標準的な響き（わずかな揺れあり）', 2.8);
+    }
+
+    function playJustTrait() {
+      window.playFreqsTone([
+        { freq: C4, gain: 0.14, type: 'triangle' },
+        { freq: E4_JUST, gain: 0.13, type: 'triangle' },
+        { freq: G4_JUST, gain: 0.13, type: 'triangle' }
+      ], '純正律 Cトライアド（4:5:6）：3度と5度を調整すると響きが1つに溶けます', 2.8);
+    }
+  </script>
+</body>
+</html>

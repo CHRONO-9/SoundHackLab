@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>なぜ吹奏楽は「B♭（ベー）」と「E♭（エス）」が基準なのか？ — 移調楽器の仕組み | SoundHack Lab</title>
+  <meta name="description" content="同じ「ド」の楽譜を読んでいるのに、フルートとクラリネット、サックスで鳴る音の高さが違うのはなぜ？移調楽器の仕組みと、C管・B♭管・E♭管の読み替えルールを解説します。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">音の仕組み / スケール・調・五度圏</span>
+      <h1>なぜ吹奏楽は「B♭（ベー）」と「E♭（エス）」が基準なのか？ — 移調楽器の仕組み</h1>
+
+      <p>
+        吹奏楽の合奏で、「みんなでB♭（ベー）の音を伸ばそう！」とチューニングするとき、フルートの楽譜には「シ♭（B♭）」が書かれているのに、クラリネットやトランペットの楽譜には「ド（C）」、アルトサックスの楽譜には「ソ（G）」が書かれています。なぜ楽器ごとに別の音名が書かれているのでしょうか？ その答えが<strong>「移調楽器（Transposing Instruments）」</strong>という合理的な仕組みにあります。
+      </p>
+
+      <h2 class="section-sub">1. 移調楽器とは「指使いのド」と「実際の音」がズレている楽器</h2>
+      <p>
+        ピアノやフルートのように、楽譜の「ド（C）」を吹けば実際に「ド（C）」が鳴る楽器を<strong>C管（実音楽器）</strong>と呼びます。一方、クラリネットやトランペットの多くは、楽器の基本のサイズが少し長く作られているため、<strong>楽譜の「ド（C）」の指で吹くと、ピアノの「シ♭（B♭）」の音</strong>が鳴ります。これが<strong>B♭管（ベーかん）</strong>です。
+      </p>
+      <p>
+        同様に、アルトサックスやバリトンサックスは<strong>「ド（C）」の指で吹くとピアノの「ミ♭（E♭）」</strong>が鳴る<strong>E♭管（エスかん）</strong>、ホルンは「F」が鳴る<strong>F管</strong>です。つまり、「何管か」という呼び名は、<strong>「その楽器が『ド』の指で吹いたときに実際に鳴る音」</strong>を表しています。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 185" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <!-- C管 -->
+          <rect x="20" y="20" width="170" height="145" rx="4" fill="#ffffff" stroke="#18181b" stroke-width="1.5"/>
+          <text x="105" y="45" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">C管（実音）</text>
+          <text x="105" y="64" font-size="10" text-anchor="middle" fill="#52525b">フルート・ピアノ・オーボエ</text>
+          <line x1="38" y1="78" x2="172" y2="78" stroke="#e4e4e7" stroke-width="1"/>
+          <text x="105" y="102" font-size="11" text-anchor="middle" fill="#18181b">楽譜の「ド (C)」</text>
+          <text x="105" y="122" font-size="13" font-weight="700" text-anchor="middle" fill="#18181b">↓ そのまま</text>
+          <text x="105" y="144" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">実音「ド (C)」が鳴る</text>
+
+          <!-- B♭管 -->
+          <rect x="215" y="20" width="170" height="145" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+          <text x="300" y="45" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">B♭管（長2度下）</text>
+          <text x="300" y="64" font-size="10" text-anchor="middle" fill="#52525b">クラリネット・Trp・Ten.Sax</text>
+          <line x1="233" y1="78" x2="367" y2="78" stroke="#fcd34d" stroke-width="1"/>
+          <text x="300" y="102" font-size="11" text-anchor="middle" fill="#18181b">楽譜の「ド (C)」</text>
+          <text x="300" y="122" font-size="13" font-weight="700" text-anchor="middle" fill="#b45309">↓ 全音1つ下</text>
+          <text x="300" y="144" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">実音「シ♭ (B♭)」が鳴る</text>
+
+          <!-- E♭管 -->
+          <rect x="410" y="20" width="170" height="145" rx="4" fill="#f4f4f5" stroke="#52525b" stroke-width="1.5"/>
+          <text x="495" y="45" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">E♭管（長6度下/短3度上）</text>
+          <text x="495" y="64" font-size="10" text-anchor="middle" fill="#52525b">Alto Sax・Bari Sax・E♭Cl</text>
+          <line x1="428" y1="78" x2="562" y2="78" stroke="#d4d4d8" stroke-width="1"/>
+          <text x="495" y="102" font-size="11" text-anchor="middle" fill="#18181b">楽譜の「ド (C)」</text>
+          <text x="495" y="122" font-size="13" font-weight="700" text-anchor="middle" fill="#52525b">↓ 鳴る音は</text>
+          <text x="495" y="144" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">実音「ミ♭ (E♭)」が鳴る</text>
+        </svg>
+        <div class="diagram-caption">図：楽譜の「ド」を吹いたときに実際に鳴る音（実音）の違い</div>
+      </div>
+
+      <h2 class="section-sub">2. なぜわざわざ移調楽器にするのか？ 演奏者のための合理的な理由</h2>
+      <p>
+        「全部C管に統一すれば楽なのに」と思うかもしれませんが、移調楽器には演奏上の大きなメリットがあります。たとえばサックスにはソプラノ（B♭管）・アルト（E♭管）・テナー（B♭管）・バリトン（E♭管）と大きさの違う兄弟がいますが、<strong>どのサイズを持ち替えても「楽譜のド＝この指」という運指ルールが共通</strong>になるように作られています。
+      </p>
+      <p>
+        さらに、金管楽器や木管楽器は管の長さによって「一番無理なくよく響く音域・自然な音階（倍音列）」が決まっています。その最も吹きやすい音階を「ドレミファソラシド」として楽譜に書けるようにした結果、吹奏楽では<strong>B♭管やE♭管が多く集まり、合奏全体としてB♭やE♭が基準（ホームキー）になりやすい</strong>のです。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">同じ楽譜の「ド・ミ・ソ」を各楽器で吹いたときの実際の響き</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playTransposed('C')">C管（フルート）：実音 C-E-G</button>
+          <button class="minimal-btn accent" onclick="playTransposed('Bb')">B♭管（クラリネット・トランペット）：実音 B♭-D-F</button>
+          <button class="minimal-btn" onclick="playTransposed('Eb')">E♭管（アルトサックス）：実音 E♭-G-B♭</button>
+          <button class="minimal-btn accent" onclick="playSamePitchConcertBb()">合奏で「実音B♭」を揃えて鳴らす</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        実験パネルの「C管（フルート）：実音 C-E-G」と「B♭管（クラリネット・トランペット）：実音 B♭-D-F」を押し比べてみましょう。同じ「ド・ミ・ソ」の指で吹いているのに、B♭管は全音1つ分低い「シ♭・レ・ファ」が鳴ることを耳で確認できれば、移調楽器の感覚が掴めます。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 「記譜音」と「実音（コンサートピッチ）」</span>
+        吹奏楽の現場では、自分のパート譜に書かれている音名を「記譜音（きふおん）」、ピアノやフルートと同じ絶対的な高さを「実音（じつおん／コンサートピッチ）」と呼びます。指揮者が「実音のB♭で合わせよう」と言ったとき、C管のフルートは「シ♭」、B♭管のクラリネットは「ド」、E♭管のアルトサックスは「ソ」、F管のホルンは「ファ」を吹くことで、全員から同じ高さのB♭が鳴り響きます。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js"></script>
+  <script src="js/piano-dock.js"></script>
+  <script>
+    initArticleProgress('article-38');
+
+    function playTransposed(type) {
+      if (type === 'C') {
+        window.playScaleSequence(['C4', 'E4', 'G4'], 'C管（フルート等）の「ド・ミ・ソ」→ 実音 C・E・G', 320, 0.7);
+      } else if (type === 'Bb') {
+        // B♭管は長2度下（B♭3=233.08Hz, D4=293.66Hz, F4=349.23Hz）を鳴らす
+        window.stopAllAudio();
+        const freqs = [233.08, 293.66, 349.23];
+        freqs.forEach((f, i) => {
+          setTimeout(() => window.playCustomTone(f, 0.75), i * 320);
+        });
+        const status = document.getElementById('dock-status');
+        if (status) status.textContent = 'B♭管（クラリネット等）の「ド・ミ・ソ」→ 実音 B♭・D・F';
+      } else if (type === 'Eb') {
+        window.playScaleSequence(['Eb4', 'G4', 'Bb4'], 'E♭管（アルトサックス等）の「ド・ミ・ソ」→ 実音 E♭・G・B♭', 320, 0.7);
+      }
+    }
+
+    function playSamePitchConcertBb() {
+      window.dockPlayChord(['Bb4'], '全員が実音 B♭ (466.16Hz) でユニゾン！ C管=シ♭ / B♭管=ド / E♭管=ソ');
+    }
+  </script>
+</body>
+</html>

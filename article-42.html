@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ダイアトニックコードの地図 — 7つの音階から生まれる「曲の骨格」 | SoundHack Lab</title>
+  <meta name="description" content="Cメジャースケールの7つの音（白鍵）だけを使って和音を組み立てると、なぜI・IIm・IIIm・IV・V・VIm・VIIm♭5という7つのコードが生まれるのかを実験で理解します。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">コード・スケール / コードと機能和声の仕組み</span>
+      <h1>ダイアトニックコードの地図 — 7つの音階から生まれる「曲の骨格」</h1>
+
+      <p>
+        世の中には無数のコードが存在するように見えますが、実は1つの曲の中で主に使われるコードは、たった<strong>7種類</strong>に絞られます。それが、その曲のスケール（音階）の音だけを材料にして作られた<strong>ダイアトニックコード（Diatonic Chords）</strong>です。
+      </p>
+
+      <h2 class="section-sub">1. 白鍵だけで「1つ飛ばし」を7回ずらすだけ</h2>
+      <p>
+        キーがCメジャーのとき、材料となる音は白鍵の「ド・レ・ミ・ファ・ソ・ラ・シ」の7音だけです。それぞれの音を出発点（ルート）にして、白鍵を1つ飛ばしで4つ積み上げると、半音の場所（ミ-ファ、シ-ド）の位置関係によって、自然に<strong>明るいコード・暗いコード・不安定なコード</strong>の7つが自動生成されます。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 190" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <text x="300" y="22" font-size="11.5" font-weight="700" text-anchor="middle" fill="#18181b">Key = C のダイアトニックコード（4和音 / 3和音）</text>
+
+          <g transform="translate(15, 38)">
+            <rect x="0" y="0" width="76" height="118" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+            <text x="38" y="22" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">I</text>
+            <text x="38" y="42" font-size="13" font-weight="700" text-anchor="middle" fill="#18181b">CMaj7</text>
+            <text x="38" y="58" font-size="10" text-anchor="middle" fill="#52525b">(C)</text>
+            <text x="38" y="80" font-size="10" text-anchor="middle" fill="#3f3f46">ドミソシ</text>
+            <text x="38" y="104" font-size="9.5" text-anchor="middle" fill="#1e40af">安定・明るい</text>
+          </g>
+
+          <g transform="translate(97, 38)">
+            <rect x="0" y="0" width="76" height="118" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+            <text x="38" y="22" font-size="11" font-weight="700" text-anchor="middle" fill="#5b21b6">IIm</text>
+            <text x="38" y="42" font-size="13" font-weight="700" text-anchor="middle" fill="#18181b">Dm7</text>
+            <text x="38" y="58" font-size="10" text-anchor="middle" fill="#52525b">(Dm)</text>
+            <text x="38" y="80" font-size="10" text-anchor="middle" fill="#3f3f46">レファラド</text>
+            <text x="38" y="104" font-size="9.5" text-anchor="middle" fill="#5b21b6">切ない・展開</text>
+          </g>
+
+          <g transform="translate(179, 38)">
+            <rect x="0" y="0" width="76" height="118" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+            <text x="38" y="22" font-size="11" font-weight="700" text-anchor="middle" fill="#5b21b6">IIIm</text>
+            <text x="38" y="42" font-size="13" font-weight="700" text-anchor="middle" fill="#18181b">Em7</text>
+            <text x="38" y="58" font-size="10" text-anchor="middle" fill="#52525b">(Em)</text>
+            <text x="38" y="80" font-size="10" text-anchor="middle" fill="#3f3f46">ミソシレ</text>
+            <text x="38" y="104" font-size="9.5" text-anchor="middle" fill="#5b21b6">哀愁・橋渡し</text>
+          </g>
+
+          <g transform="translate(261, 38)">
+            <rect x="0" y="0" width="76" height="118" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+            <text x="38" y="22" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">IV</text>
+            <text x="38" y="42" font-size="13" font-weight="700" text-anchor="middle" fill="#18181b">FMaj7</text>
+            <text x="38" y="58" font-size="10" text-anchor="middle" fill="#52525b">(F)</text>
+            <text x="38" y="80" font-size="10" text-anchor="middle" fill="#3f3f46">ファラドミ</text>
+            <text x="38" y="104" font-size="9.5" text-anchor="middle" fill="#1e40af">開放感・出発</text>
+          </g>
+
+          <g transform="translate(343, 38)">
+            <rect x="0" y="0" width="76" height="118" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+            <text x="38" y="22" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">V</text>
+            <text x="38" y="42" font-size="13" font-weight="700" text-anchor="middle" fill="#18181b">G7</text>
+            <text x="38" y="58" font-size="10" text-anchor="middle" fill="#52525b">(G)</text>
+            <text x="38" y="80" font-size="10" text-anchor="middle" fill="#3f3f46">ソシレファ</text>
+            <text x="38" y="104" font-size="9.5" text-anchor="middle" fill="#b45309">強い緊張感</text>
+          </g>
+
+          <g transform="translate(425, 38)">
+            <rect x="0" y="0" width="76" height="118" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+            <text x="38" y="22" font-size="11" font-weight="700" text-anchor="middle" fill="#5b21b6">VIm</text>
+            <text x="38" y="42" font-size="13" font-weight="700" text-anchor="middle" fill="#18181b">Am7</text>
+            <text x="38" y="58" font-size="10" text-anchor="middle" fill="#52525b">(Am)</text>
+            <text x="38" y="80" font-size="10" text-anchor="middle" fill="#3f3f46">ラドミソ</text>
+            <text x="38" y="104" font-size="9.5" text-anchor="middle" fill="#5b21b6">穏やかな暗さ</text>
+          </g>
+
+          <g transform="translate(507, 38)">
+            <rect x="0" y="0" width="78" height="118" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+            <text x="39" y="22" font-size="11" font-weight="700" text-anchor="middle" fill="#b91c1c">VIIm♭5</text>
+            <text x="39" y="42" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">Bm7♭5</text>
+            <text x="39" y="58" font-size="10" text-anchor="middle" fill="#52525b">(Bm♭5)</text>
+            <text x="39" y="80" font-size="10" text-anchor="middle" fill="#3f3f46">シレファラ</text>
+            <text x="39" y="104" font-size="9.5" text-anchor="middle" fill="#b91c1c">特殊な緊張</text>
+          </g>
+
+          <text x="300" y="176" font-size="10.5" text-anchor="middle" fill="#71717a">→ どのメジャーキーでも「I・IVがMaj7」「II・III・VIがm7」「Vが7」「VIIがm7♭5」になる法則は不変です</text>
+        </svg>
+        <div class="diagram-caption">図：メジャースケールから生まれる7つのダイアトニックコードの地図</div>
+      </div>
+
+      <h2 class="section-sub">2. ローマ数字（ディグリーネーム）で覚えると「全キー共通」になる</h2>
+      <p>
+        キーがGやFやB♭に変わっても、音階の上で1つ飛ばしに和音を作るルールは同じなので、<strong>「1番目(I)と4番目(IV)はMaj7」「2・3・6番目(IIm・IIIm・VIm)はm7」「5番目(V)だけが7」「7番目(VIIm♭5)はm7♭5」</strong>という並び順は絶対に変わりません。これが、音楽家がコード進行を「C → F → G」ではなく「I → IV → V」というローマ数字で把握する理由です。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">Cメジャースケールの7つのダイアトニックコードを鳴らす</span>
+        <div class="btn-row">
+          <button class="minimal-btn accent" onclick="playDiatonicAll()">7つのコードを順番に聴く（CMaj7 〜 Bm7♭5）</button>
+          <button class="minimal-btn" onclick="dockPlayChord(['D4','F4','A4','C5'], 'IIm7：Dm7（レ・ファ・ラ・ド）— 次の記事で学ぶ「サブドミナント（展開の和音）」の仲間としてよく使われます')">Dm7</button>
+          <button class="minimal-btn" onclick="dockPlayChord(['F4','A4','C5','E5'], 'IVMaj7：FMaj7（ファ・ラ・ド・ミ）— 広がりのある明るい響き')">FMaj7</button>
+          <button class="minimal-btn" onclick="dockPlayChord(['G4','B4','D5','F5'], 'V7：G7（ソ・シ・レ・ファ）— 7つの中で唯一のドミナント7th')">G7</button>
+          <button class="minimal-btn" onclick="dockPlayChord(['D4','F4','A4','B4'], 'VIIm7♭5：Bm7♭5（シ・レ・ファ・ラ）— 5度のファが♭5になった緊張の響き')">Bm7♭5</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        上の「7つのコードを順番に聴く」ボタンを押したあと、画面下の鍵盤を使って白鍵だけで1つ飛ばし（C→Dm→Em→F→G→Am→Bm♭5）をゆっくり階段のように登ってみてください。同じ白鍵しか使っていないのに、場所によって「明るい」「切ない」「不安定」と表情が切り替わるのを耳で確かめられたら合格です。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / なぜ5番目（V）だけが「ただの7th（G7）」になるのか？</span>
+        他の明るいコードである I（CMaj7）や IV（FMaj7）は長7度になるのに、なぜ V（G7）だけは短7度になるのでしょうか？それは「ソ」から数えた7番目の音「ファ」が、オクターブ上の「ソ」から全音（2半音）下にあるためです。この「たった1箇所だけ明るい3和音＋短7度になる構造」のおかげで、曲の中に「ここが折り返し地点（クライマックス）だ！」という強烈な目印が生まれるのです。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js"></script>
+  <script src="js/piano-dock.js"></script>
+  <script>
+    initArticleProgress('article-42');
+
+    function playDiatonicAll() {
+      window.playChordSequence([
+        { notes: ['C4', 'E4', 'G4', 'B4'], label: 'I : CMaj7（ド・ミ・ソ・シ）' },
+        { notes: ['D4', 'F4', 'A4', 'C5'], label: 'IIm7 : Dm7（レ・ファ・ラ・ド）' },
+        { notes: ['E4', 'G4', 'B4', 'D5'], label: 'IIIm7 : Em7（ミ・ソ・シ・レ）' },
+        { notes: ['F4', 'A4', 'C5', 'E5'], label: 'IVMaj7 : FMaj7（ファ・ラ・ド・ミ）' },
+        { notes: ['G4', 'B4', 'D5', 'F5'], label: 'V7 : G7（ソ・シ・レ・ファ）' },
+        { notes: ['A4', 'C5', 'E5', 'G5'], label: 'VIm7 : Am7（ラ・ド・ミ・ソ）' },
+        { notes: ['D4', 'F4', 'A4', 'B4'], label: 'VIIm7♭5 : Bm7♭5（シ・レ・ファ・ラ ※転回配置）' },
+        { notes: ['C4', 'E4', 'G4', 'C5'], label: 'I : C（1オクターブ上のCに着地）' }
+      ], 920, 0.9);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>非和声音（経過音・刺繍音）の魔法 — メロディがコードの上で歌う仕組み | SoundHack Lab</title>
+  <meta name="description" content="メロディはコードの構成音だけでできているわけではありません。経過音・刺繍音・倚音などの「非和声音」がなぜメロディに歌心や切なさを生むのかを実験で解き明かします。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">コード・スケール / 単旋律とハーモニーの接点</span>
+      <h1>非和声音（経過音・刺繍音）の魔法 — メロディがコードの上で歌う仕組み</h1>
+
+      <p>
+        コードの構成音（コードトーン）だけを並べてメロディを作ると、破綻はしないけれどどこか機械的で素っ気ない響きになります。私たちが名曲のメロディに心を動かされるのは、あえてコードから外れた音——<strong>非和声音（ノン・コード・トーン）</strong>——を橋渡しや装飾として織り込んでいるからです。
+      </p>
+
+      <h2 class="section-sub">1. メロディを歌わせる3つの非和声音</h2>
+      <p>
+        Cコード（ド・ミ・ソ）が鳴っている場面を例にすると、代表的な非和声音は次の3つの動きで理解できます。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 180" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <g transform="translate(20, 20)">
+            <rect x="0" y="0" width="175" height="138" rx="10" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.2"/>
+            <text x="87" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">① 経過音（Passing）</text>
+            <circle cx="35" cy="98" r="7" fill="#18181b"/>
+            <text x="35" y="118" font-size="10.5" text-anchor="middle" fill="#3f3f46">ド</text>
+            <line x1="42" y1="92" x2="80" y2="76" stroke="#d97706" stroke-width="2"/>
+            <circle cx="87" cy="73" r="8" fill="#d97706"/>
+            <text x="87" y="57" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">レ(経過)</text>
+            <line x1="95" y1="67" x2="133" y2="51" stroke="#d97706" stroke-width="2"/>
+            <circle cx="140" cy="48" r="7" fill="#18181b"/>
+            <text x="140" y="34" font-size="10.5" text-anchor="middle" fill="#3f3f46">ミ</text>
+            <text x="87" y="130" font-size="9.5" text-anchor="middle" fill="#71717a">構成音の間を滑らかに繋ぐ</text>
+          </g>
+
+          <g transform="translate(212, 20)">
+            <rect x="0" y="0" width="175" height="138" rx="10" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.2"/>
+            <text x="87" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">② 刺繍音（Neighbor）</text>
+            <circle cx="35" cy="86" r="7" fill="#18181b"/>
+            <text x="35" y="106" font-size="10.5" text-anchor="middle" fill="#3f3f46">ミ</text>
+            <line x1="42" y1="80" x2="80" y2="62" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="87" cy="58" r="8" fill="#0284c7"/>
+            <text x="87" y="43" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0369a1">ファ(刺繍)</text>
+            <line x1="95" y1="62" x2="133" y2="80" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="140" cy="86" r="7" fill="#18181b"/>
+            <text x="140" y="106" font-size="10.5" text-anchor="middle" fill="#3f3f46">ミ</text>
+            <text x="87" y="130" font-size="9.5" text-anchor="middle" fill="#71717a">一度外れて元の音に戻る</text>
+          </g>
+
+          <g transform="translate(404, 20)">
+            <rect x="0" y="0" width="175" height="138" rx="10" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.2"/>
+            <text x="87" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#18181b">③ 倚音（Appoggiatura）</text>
+            <circle cx="52" cy="58" r="8" fill="#7c3aed"/>
+            <text x="52" y="43" font-size="10.5" font-weight="700" text-anchor="middle" fill="#6b21a8">ファ(強拍)</text>
+            <line x1="60" y1="62" x2="115" y2="82" stroke="#7c3aed" stroke-width="2.2"/>
+            <circle cx="122" cy="86" r="7" fill="#18181b"/>
+            <text x="122" y="106" font-size="10.5" text-anchor="middle" fill="#3f3f46">ミ(解決)</text>
+            <text x="87" y="130" font-size="9.5" text-anchor="middle" fill="#71717a">あえてぶつけて切なく解決</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">図：コードC（ド・ミ・ソ）の上でメロディを歌わせる非和声音の3パターン</div>
+      </div>
+
+      <h2 class="section-sub">2. 「外れた音」があるからこそ、着地が輝く</h2>
+      <p>
+        非和声音は「間違った音」ではなく、<strong>次のコードトーンへたどり着くための助走やためらい</strong>です。特に強拍（1拍目や3拍目）であえて非和声音を鳴らしてから半音・全音でコードトーンに降りる<strong>倚音（いおん）</strong>は、クラシックの抒情的なフレーズやJ-POPのサビで「切なさ」を演出する最強のスパイスになります。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">Cコードの上で「骨格だけ」と「非和声音あり」を聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playChordTonesOnly()">骨格のみ（ド→ミ→ソ→ミ→ド）</button>
+          <button class="minimal-btn accent" onclick="playPassingMelody()">経過音あり（ド→レ→ミ→ファ→ソ）</button>
+          <button class="minimal-btn" onclick="playNeighborMelody()">刺繍音あり（ミ→ファ→ミ→レ→ド）</button>
+          <button class="minimal-btn" onclick="playAppoggiatura()">倚音の切なさ（ファでぶつかってミへ解決）</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        画面下の鍵盤（右側の白鍵を使用）で「骨格のみ（高いド C5［K］→ ミ E5［;］→ ソ G5［右端］）」と「経過音あり（高いド C5［K］→ レ D5［L］→ ミ E5［;］→ ファ F5［右から2番目］→ ソ G5［右端］）」を自分で弾き比べてみてください。さらに、経過音の「レ」や「ファ」を少しだけ優しく・流れるように鳴らすと、一気に「歌っている」表現になるのを確かめられたら合格です。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 「ドレミの歌」も非和声音の教科書</span>
+        『ドレミの歌』の最初のフレーズ「ド・レ・ミ・ド・ミ・ド・ミ（Do, a deer, a female deer）」は、伴奏のCコードの上で「レ」という<strong>経過音</strong>を通って「ド→ミ」をつなぎ、その後「ドとミ」のコードトーンに着地しています。非和声音がごく自然に階段をつないでくれるからこそ、誰でも一瞬で口ずさめるメロディになるのです。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js"></script>
+  <script src="js/piano-dock.js"></script>
+  <script>
+    initArticleProgress('article-46');
+
+    let droneOscs = [];
+    if (window.registerStopHook) {
+      window.registerStopHook(() => {
+        droneOscs.forEach(o => { try { o.stop(); } catch (e) {} });
+        droneOscs = [];
+      });
+    }
+
+    function playWithCDrone(melodyNotes, stepMs, msg) {
+      window.playScaleSequence(melodyNotes, msg, stepMs, 0.55);
+      // C4とG4の伴奏ドローンを裏で鳴らす
+      const c = window.getSharedAudioCtx();
+      const now = c.currentTime;
+      const totalDur = (melodyNotes.length * stepMs) / 1000 + 0.5;
+      [261.63, 392.00].forEach(freq => {
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(0.08, now + 0.05);
+        g.gain.setValueAtTime(0.08, Math.max(now + 0.06, now + totalDur - 0.25));
+        g.gain.exponentialRampToValueAtTime(0.0001, now + totalDur);
+        o.connect(g);
+        g.connect(c.destination);
+        o.start(now);
+        o.stop(now + totalDur + 0.05);
+        droneOscs.push(o);
+      });
+    }
+
+    function playChordTonesOnly() {
+      playWithCDrone(['C5', 'E5', 'G5', 'E5', 'C5'], 380, '骨格のみ：コードトーン（ド・ミ・ソ）だけの素朴な動き');
+    }
+
+    function playPassingMelody() {
+      playWithCDrone(['C5', 'D5', 'E5', 'F5', 'G5'], 340, '経過音あり：レとファがド→ミ→ソを滑らかにつなぎます');
+    }
+
+    function playNeighborMelody() {
+      playWithCDrone(['E5', 'F5', 'E5', 'D5', 'C5'], 340, '刺繍音あり：ミ→ファ→ミと一度寄り道して歌心が生まれます');
+    }
+
+    function playAppoggiatura() {
+      window.playChordSequence([
+        { notes: ['C4', 'G4', 'F5'], label: '強拍で「ファ」がぶつかる（倚音）：切ない緊張感' },
+        { notes: ['C4', 'G4', 'E5'], label: '「ミ」へ降りて解決：ホッと胸を撫で下ろすような美しさ' }
+      ], 900, 1.0);
+    }
+  </script>
+</body>
+</html>
