@@ -6,7 +6,7 @@
   <title>SoundHack Lab — 音の「仕組み」を解き明かす実践音楽理論</title>
   <meta name="description" content="基礎はシンプルに、仕組みは深く。動画と常設鍵盤で音を確かめながら、コード進行・スケール・アルペジオ・アドリブへと一歩ずつ成長できる実践音楽理論サイト。">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=20261221c">
+  <link rel="stylesheet" href="css/style.css?v=20261221d">
 </head>
 <body>
   <div class="bg-landscape" aria-hidden="true"></div>
@@ -54,14 +54,6 @@
       <span class="section-num">CATEGORIES</span>
     </div>
 
-    <div class="latest-panel" id="latest-panel">
-      <div class="latest-header">
-        <span class="latest-label">LATEST ARTICLES（新着記事・コラム）</span>
-        <span class="latest-sub">最近の公開</span>
-      </div>
-      <div class="latest-list" id="latest-list"></div>
-    </div>
-
     <div class="level-tile-grid" id="level-tile-grid"></div>
 
     <div class="section-head" id="columns" style="margin-top: 40px;">
@@ -106,8 +98,8 @@
     </div>
   </div>
 
-  <script src="js/articles-data.js?v=20261221c"></script>
-  <script src="js/piano-dock.js?v=20261221c"></script>
+  <script src="js/articles-data.js?v=20261221d"></script>
+  <script src="js/piano-dock.js?v=20261221d"></script>
   <script>
     function renderLevelTiles() {
       const container = document.getElementById('level-tile-grid');
@@ -175,43 +167,6 @@
       }).join('');
     }
 
-    function renderLatestArticles() {
-      const container = document.getElementById('latest-list');
-      if (!container) return;
-
-      const articles = [...(window.SOUNDHACK_ARTICLES || [])].sort((a, b) => {
-        const numA = parseInt((a.id.match(/\d+/) || [0])[0], 10);
-        const numB = parseInt((b.id.match(/\d+/) || [0])[0], 10);
-        return numB - numA;
-      });
-
-      const publishedCols = (window.SOUNDHACK_COLUMNS || []).filter(c => c.status === 'published' && c.url);
-      const latestCol = publishedCols[publishedCols.length - 1];
-
-      const latestItems = [
-        ...(latestCol ? [{
-          url: latestCol.url,
-          badge: `NEW · ${latestCol.badge}`,
-          title: `${latestCol.title}（読み物コラム）`
-        }] : []),
-        ...articles.slice(0, 2).map(a => ({
-          url: a.url,
-          badge: 'NEW',
-          title: a.title
-        }))
-      ];
-
-      container.innerHTML = latestItems.map(item => `
-        <a href="${item.url}" class="latest-item">
-          <div class="latest-item-main">
-            <span class="latest-badge">${item.badge}</span>
-            <span class="latest-item-title">${item.title}</span>
-          </div>
-          <span class="latest-item-arrow">読む →</span>
-        </a>
-      `).join('');
-    }
-
     function renderCourseTiles() {
       const container = document.getElementById('course-tile-grid');
       if (!container) return;
@@ -241,7 +196,6 @@
     }
 
     renderCourseTiles();
-    renderLatestArticles();
     renderBottomColumns();
     renderLevelTiles();
   </script>

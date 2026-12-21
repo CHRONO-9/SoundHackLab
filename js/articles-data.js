@@ -155,7 +155,7 @@ window.SOUNDHACK_ARTICLES = [
     url: "article-2.html",
     level: "lv1",
     category: "lv1-pitch",
-    levelLabel: "基礎知識 / 音の高さと鍵盤の基本",
+    levelLabel: "基礎知識 / 音の高さと鍵盤・譜読みの基本",
     title: "初心者のための譜面の読み方 — まずは覚える最小限の基礎",
     practice: "練習：ド・レ・ミ・ファ・ソを1音ずつゆっくり弾いてみる",
     related: ["article-3", "article-7", "article-12"]
@@ -165,7 +165,7 @@ window.SOUNDHACK_ARTICLES = [
     url: "article-3.html",
     level: "lv1",
     category: "lv1-pitch",
-    levelLabel: "基礎知識 / 音の高さと鍵盤の基本",
+    levelLabel: "基礎知識 / 音の高さと鍵盤・譜読みの基本",
     title: "鍵盤の並びとリズムの基本 — 「ド」の位置と一定の拍子をつかむ",
     practice: "練習：4拍子メトロノームに合わせて1拍に1音ずつ弾く",
     related: ["article-7", "article-9", "article-10"]
@@ -175,7 +175,7 @@ window.SOUNDHACK_ARTICLES = [
     url: "article-7.html",
     level: "lv1",
     category: "lv1-pitch",
-    levelLabel: "基礎知識 / 音の高さと鍵盤の基本",
+    levelLabel: "基礎知識 / 音の高さと鍵盤・譜読みの基本",
     title: "音の呼び方の地図 — ドレミ・CDEFG・ツェーデー・ハニホを整理する",
     practice: "練習：まずは「ド＝C」「ソ＝G」「ラ＝A」を英語で言えるようにする",
     related: ["article-9", "article-4"]
@@ -185,7 +185,7 @@ window.SOUNDHACK_ARTICLES = [
     url: "article-9.html",
     level: "lv1",
     category: "lv1-pitch",
-    levelLabel: "基礎知識 / 音の高さと鍵盤の基本",
+    levelLabel: "基礎知識 / 音の高さと鍵盤・譜読みの基本",
     title: "音と音の最小距離「半音・全音」と臨時記号（♯・♭・♮）",
     practice: "練習：ファ♯とシ♭を見つけ、黒鍵なしの半音（ミ-ファ）を確かめる",
     related: ["article-8", "article-21", "article-22"]
@@ -245,7 +245,7 @@ window.SOUNDHACK_ARTICLES = [
     url: "article-12.html",
     level: "lv1",
     category: "lv1-notation",
-    levelLabel: "基礎知識 / 大譜表・表現記号・演奏フォーム",
+    levelLabel: "基礎知識 / 大譜表・表現記号・アーティキュレーション",
     title: "低音を支える「ヘ音記号」と「大譜表」— 両手で音楽を見る視点",
     practice: "練習：中央のド（C4）を基準に音域の上下をイメージする",
     related: ["article-14", "article-28"]
@@ -255,7 +255,7 @@ window.SOUNDHACK_ARTICLES = [
     url: "article-13.html",
     level: "lv1",
     category: "lv1-notation",
-    levelLabel: "基礎知識 / 大譜表・表現記号・演奏フォーム",
+    levelLabel: "基礎知識 / 大譜表・表現記号・アーティキュレーション",
     title: "楽譜を「感情の地図」として読む（強弱・テンポ・反復記号）",
     practice: "練習：p（弱く）と f（強く）のニュアンスを意識して弾き分ける",
     related: ["article-14", "column-1"]
@@ -265,7 +265,7 @@ window.SOUNDHACK_ARTICLES = [
     url: "article-14.html",
     level: "lv1",
     category: "lv1-notation",
-    levelLabel: "基礎知識 / 大譜表・表現記号・演奏フォーム",
+    levelLabel: "基礎知識 / 大譜表・表現記号・アーティキュレーション",
     title: "指を自在に動かす基礎フォームと運指（指番号1〜5・親指くぐり）",
     practice: "練習：1・2・3 → 1・2・3・4・5 の親指くぐりを滑らかに動かす",
     related: ["article-8", "column-1"]
