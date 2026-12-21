@@ -4,11 +4,13 @@
 (function () {
   function renderArticleTile(article, stepNum) {
     const stepLabel = `STEP ${String(stepNum).padStart(2, '0')}`;
+    const dateLabel = article.date ? `<span class="article-tile-date">${article.date.replace(/-/g, '.')}</span>` : '';
     return `
       <div class="article-tile" onclick="openTileArticle(event, '${article.url}')">
         <div>
           <div class="article-tile-meta-row">
             <span class="article-tile-step">${stepLabel}</span>
+            ${dateLabel}
           </div>
           <a href="${article.url}" class="article-tile-title">${article.title}</a>
           <div class="article-tile-practice">${article.practice}</div>

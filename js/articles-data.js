@@ -163,6 +163,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-2",
     url: "article-2.html",
+    date: "2026-01-07",
     level: "lv1",
     category: "lv1-pitch",
     levelLabel: "基礎知識 / 音の高さと鍵盤・譜読みの基本",
@@ -173,6 +174,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-3",
     url: "article-3.html",
+    date: "2026-01-11",
     level: "lv1",
     category: "lv1-pitch",
     levelLabel: "基礎知識 / 音の高さと鍵盤・譜読みの基本",
@@ -183,6 +185,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-7",
     url: "article-7.html",
+    date: "2026-01-27",
     level: "lv1",
     category: "lv1-pitch",
     levelLabel: "基礎知識 / 音の高さと鍵盤・譜読みの基本",
@@ -193,6 +196,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-9",
     url: "article-9.html",
+    date: "2026-02-06",
     level: "lv1",
     category: "lv1-pitch",
     levelLabel: "基礎知識 / 音の高さと鍵盤・譜読みの基本",
@@ -203,6 +207,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-10",
     url: "article-10.html",
+    date: "2026-02-10",
     level: "lv1",
     category: "lv1-rhythm",
     levelLabel: "基礎知識 / リズムの基礎と実践道場",
@@ -213,6 +218,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-11",
     url: "article-11.html",
+    date: "2026-02-14",
     level: "lv1",
     category: "lv1-rhythm",
     levelLabel: "基礎知識 / リズムの基礎と実践道場",
@@ -223,6 +229,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-16",
     url: "article-16.html",
+    date: "2026-03-03",
     level: "lv1",
     category: "lv1-rhythm",
     levelLabel: "基礎知識 / リズムの基礎と実践道場",
@@ -233,6 +240,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-17",
     url: "article-17.html",
+    date: "2026-03-07",
     level: "lv1",
     category: "lv1-rhythm",
     levelLabel: "基礎知識 / リズムの基礎と実践道場",
@@ -243,6 +251,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-18",
     url: "article-18.html",
+    date: "2026-03-11",
     level: "lv1",
     category: "lv1-rhythm",
     levelLabel: "基礎知識 / リズムの基礎と実践道場",
@@ -253,6 +262,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-12",
     url: "article-12.html",
+    date: "2026-02-18",
     level: "lv1",
     category: "lv1-notation",
     levelLabel: "基礎知識 / 大譜表・表現記号・アーティキュレーション",
@@ -263,6 +273,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-13",
     url: "article-13.html",
+    date: "2026-02-22",
     level: "lv1",
     category: "lv1-notation",
     levelLabel: "基礎知識 / 大譜表・表現記号・アーティキュレーション",
@@ -273,6 +284,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-14",
     url: "article-14.html",
+    date: "2026-02-26",
     level: "lv1",
     category: "lv1-notation",
     levelLabel: "基礎知識 / 大譜表・表現記号・アーティキュレーション",
@@ -283,6 +295,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-1",
     url: "article-1.html",
+    date: "2026-01-03",
     level: "lv2",
     category: "lv2-acoustics",
     levelLabel: "音の仕組み / 音響と音律の仕組み",
@@ -293,6 +306,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-4",
     url: "article-4.html",
+    date: "2026-01-15",
     level: "lv2",
     category: "lv2-interval",
     levelLabel: "音の仕組み / 度数と響きの関係",
@@ -303,6 +317,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-5",
     url: "article-5.html",
+    date: "2026-01-19",
     level: "lv2",
     category: "lv2-interval",
     levelLabel: "音の仕組み / 度数と響きの関係",
@@ -313,6 +328,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-8",
     url: "article-8.html",
+    date: "2026-02-02",
     level: "lv2",
     category: "lv2-scale",
     levelLabel: "音の仕組み / スケール・調・五度圏",
@@ -323,6 +339,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-19",
     url: "article-19.html",
+    date: "2026-03-15",
     level: "lv2",
     category: "lv2-acoustics",
     levelLabel: "音の仕組み / 音響と音律の仕組み",
@@ -333,6 +350,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-20",
     url: "article-20.html",
+    date: "2026-03-19",
     level: "lv2",
     category: "lv2-acoustics",
     levelLabel: "音の仕組み / 音響と音律の仕組み",
@@ -343,6 +361,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-21",
     url: "article-21.html",
+    date: "2026-03-23",
     level: "lv2",
     category: "lv2-interval",
     levelLabel: "音の仕組み / 度数と響きの関係",
@@ -353,6 +372,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-22",
     url: "article-22.html",
+    date: "2026-03-27",
     level: "lv2",
     category: "lv2-scale",
     levelLabel: "音の仕組み / スケール・調・五度圏",
@@ -363,6 +383,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-23",
     url: "article-23.html",
+    date: "2026-04-02",
     level: "lv2",
     category: "lv2-scale",
     levelLabel: "音の仕組み / スケール・調・五度圏",
@@ -373,6 +394,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-24",
     url: "article-24.html",
+    date: "2026-04-06",
     level: "lv2",
     category: "lv2-scale",
     levelLabel: "音の仕組み / スケール・調・五度圏",
@@ -383,6 +405,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-25",
     url: "article-25.html",
+    date: "2026-04-10",
     level: "lv2",
     category: "lv2-scale",
     levelLabel: "音の仕組み / スケール・調・五度圏",
@@ -393,6 +416,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-26",
     url: "article-26.html",
+    date: "2026-04-14",
     level: "lv2",
     category: "lv2-scale",
     levelLabel: "音の仕組み / スケール・調・五度圏",
@@ -403,6 +427,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-27",
     url: "article-27.html",
+    date: "2026-04-18",
     level: "lv2",
     category: "lv2-chord",
     levelLabel: "音の仕組み / 和音（トライアド）の基礎",
@@ -413,6 +438,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-29",
     url: "article-29.html",
+    date: "2026-04-26",
     level: "lv2",
     category: "lv2-acoustics",
     levelLabel: "音の仕組み / 音響と音律の仕組み",
@@ -423,6 +449,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-28",
     url: "article-28.html",
+    date: "2026-04-22",
     level: "lv2",
     category: "lv2-chord",
     levelLabel: "音の仕組み / 和音（トライアド）の基礎",
@@ -433,6 +460,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-6",
     url: "article-6.html",
+    date: "2026-01-23",
     level: "lv4",
     category: "lv4-rhythm-ensemble",
     levelLabel: "アンサンブル / セクション・合奏実践",
@@ -443,6 +471,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-30",
     url: "article-30.html",
+    date: "2026-05-03",
     level: "lv1",
     category: "lv1-flute",
     levelLabel: "基礎知識 / フルート入門・音出しと構え",
@@ -453,6 +482,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-31",
     url: "article-31.html",
+    date: "2026-05-07",
     level: "lv1",
     category: "lv1-flute",
     levelLabel: "基礎知識 / フルート入門・音出しと構え",
@@ -463,6 +493,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-32",
     url: "article-32.html",
+    date: "2026-05-11",
     level: "lv1",
     category: "lv1-pitch",
     levelLabel: "基礎知識 / 音の高さと鍵盤・譜読みの基本",
@@ -473,6 +504,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-33",
     url: "article-33.html",
+    date: "2026-05-15",
     level: "lv1",
     category: "lv1-pitch",
     levelLabel: "基礎知識 / 音の高さと鍵盤・譜読みの基本",
@@ -483,6 +515,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-34",
     url: "article-34.html",
+    date: "2026-05-19",
     level: "lv1",
     category: "lv1-notation",
     levelLabel: "基礎知識 / 大譜表・表現記号・アーティキュレーション",
@@ -493,6 +526,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-35",
     url: "article-35.html",
+    date: "2026-05-23",
     level: "lv1",
     category: "lv1-notation",
     levelLabel: "基礎知識 / 大譜表・表現記号・アーティキュレーション",
@@ -503,6 +537,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-36",
     url: "article-36.html",
+    date: "2026-05-27",
     level: "lv1",
     category: "lv1-flute",
     levelLabel: "基礎知識 / フルート入門・音出しと構え",
@@ -513,6 +548,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-37",
     url: "article-37.html",
+    date: "2026-06-02",
     level: "lv2",
     category: "lv2-acoustics",
     levelLabel: "音の仕組み / 音響と音律の仕組み",
@@ -523,6 +559,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-38",
     url: "article-38.html",
+    date: "2026-06-06",
     level: "lv2",
     category: "lv2-scale",
     levelLabel: "音の仕組み / スケール・調・五度圏",
@@ -533,6 +570,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-39",
     url: "article-39.html",
+    date: "2026-06-10",
     level: "lv2",
     category: "lv2-scale",
     levelLabel: "音の仕組み / スケール・調・五度圏",
@@ -543,6 +581,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-40",
     url: "article-40.html",
+    date: "2026-06-14",
     level: "lv2",
     category: "lv2-interval",
     levelLabel: "音の仕組み / 度数と響きの関係",
@@ -553,6 +592,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-41",
     url: "article-41.html",
+    date: "2026-06-18",
     level: "lv3",
     category: "lv3-chord",
     levelLabel: "コード・スケール / コードと機能和声の仕組み",
@@ -563,6 +603,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-42",
     url: "article-42.html",
+    date: "2026-06-22",
     level: "lv3",
     category: "lv3-chord",
     levelLabel: "コード・スケール / コードと機能和声の仕組み",
@@ -573,6 +614,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-43",
     url: "article-43.html",
+    date: "2026-06-26",
     level: "lv3",
     category: "lv3-chord",
     levelLabel: "コード・スケール / コードと機能和声の仕組み",
@@ -583,6 +625,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-44",
     url: "article-44.html",
+    date: "2026-07-03",
     level: "lv3",
     category: "lv3-melody",
     levelLabel: "コード・スケール / 単旋律とハーモニーの接点",
@@ -593,6 +636,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-45",
     url: "article-45.html",
+    date: "2026-07-07",
     level: "lv3",
     category: "lv3-melody",
     levelLabel: "コード・スケール / 単旋律とハーモニーの接点",
@@ -603,6 +647,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-46",
     url: "article-46.html",
+    date: "2026-07-11",
     level: "lv3",
     category: "lv3-melody",
     levelLabel: "コード・スケール / 単旋律とハーモニーの接点",
@@ -613,6 +658,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-47",
     url: "article-47.html",
+    date: "2026-07-15",
     level: "lv4",
     category: "lv4-tuning",
     levelLabel: "アンサンブル / ピッチ・呼吸・指揮の共有",
@@ -623,6 +669,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-48",
     url: "article-48.html",
+    date: "2026-07-19",
     level: "lv4",
     category: "lv4-tuning",
     levelLabel: "アンサンブル / ピッチ・呼吸・指揮の共有",
@@ -633,6 +680,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-49",
     url: "article-49.html",
+    date: "2026-07-23",
     level: "lv4",
     category: "lv4-tuning",
     levelLabel: "アンサンブル / ピッチ・呼吸・指揮の共有",
@@ -643,6 +691,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-50",
     url: "article-50.html",
+    date: "2026-07-27",
     level: "lv4",
     category: "lv4-rhythm-ensemble",
     levelLabel: "アンサンブル / セクション・合奏実践",
@@ -653,6 +702,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-51",
     url: "article-51.html",
+    date: "2026-08-04",
     level: "lv4",
     category: "lv4-rhythm-ensemble",
     levelLabel: "アンサンブル / セクション・合奏実践",
@@ -663,6 +713,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-52",
     url: "article-52.html",
+    date: "2026-08-09",
     level: "lv4",
     category: "lv4-rhythm-ensemble",
     levelLabel: "アンサンブル / セクション・合奏実践",
@@ -673,6 +724,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-53",
     url: "article-53.html",
+    date: "2026-08-14",
     level: "lv4",
     category: "lv4-rhythm-ensemble",
     levelLabel: "アンサンブル / セクション・合奏実践",
@@ -683,6 +735,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-54",
     url: "article-54.html",
+    date: "2026-08-19",
     level: "goal",
     category: "goal-compose-start",
     levelLabel: "アドリブ・作曲 / ゼロからの作曲入門",
@@ -693,6 +746,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-55",
     url: "article-55.html",
+    date: "2026-08-24",
     level: "goal",
     category: "goal-compose-start",
     levelLabel: "アドリブ・作曲 / ゼロからの作曲入門",
@@ -703,6 +757,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-56",
     url: "article-56.html",
+    date: "2026-08-29",
     level: "lv3",
     category: "lv3-chord",
     levelLabel: "コード・スケール / コードと機能和声の仕組み",
@@ -713,6 +768,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-57",
     url: "article-57.html",
+    date: "2026-09-03",
     level: "goal",
     category: "goal-melody",
     levelLabel: "アドリブ・作曲 / コード進行とメロディ構築",
@@ -723,6 +779,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-58",
     url: "article-58.html",
+    date: "2026-09-08",
     level: "goal",
     category: "goal-melody",
     levelLabel: "アドリブ・作曲 / コード進行とメロディ構築",
@@ -733,6 +790,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-59",
     url: "article-59.html",
+    date: "2026-09-13",
     level: "goal",
     category: "goal-melody",
     levelLabel: "アドリブ・作曲 / コード進行とメロディ構築",
@@ -743,6 +801,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-60",
     url: "article-60.html",
+    date: "2026-09-18",
     level: "lv5",
     category: "lv5-rhythm-bass",
     levelLabel: "アレンジ / ドラム・ベースのリズムアレンジ",
@@ -753,6 +812,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-61",
     url: "article-61.html",
+    date: "2026-09-23",
     level: "lv5",
     category: "lv5-rhythm-bass",
     levelLabel: "アレンジ / ドラム・ベースのリズムアレンジ",
@@ -763,6 +823,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-62",
     url: "article-62.html",
+    date: "2026-09-28",
     level: "lv5",
     category: "lv5-backing",
     levelLabel: "アレンジ / コード伴奏とアレンジパターン",
@@ -773,6 +834,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-63",
     url: "article-63.html",
+    date: "2026-10-04",
     level: "goal",
     category: "goal-song-finish",
     levelLabel: "アドリブ・作曲 / 1曲の構成と仕上げ",
@@ -783,6 +845,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-64",
     url: "article-64.html",
+    date: "2026-10-09",
     level: "goal",
     category: "goal-song-finish",
     levelLabel: "アドリブ・作曲 / 1曲の構成と仕上げ",
@@ -793,6 +856,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-65",
     url: "article-65.html",
+    date: "2026-10-14",
     level: "goal",
     category: "goal-song-finish",
     levelLabel: "アドリブ・作曲 / 1曲の構成と仕上げ",
@@ -803,6 +867,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-66",
     url: "article-66.html",
+    date: "2026-10-19",
     level: "lv1",
     category: "lv1-rhythm",
     levelLabel: "基礎知識 / リズムの基礎と実践道場",
@@ -813,6 +878,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-67",
     url: "article-67.html",
+    date: "2026-10-24",
     level: "lv4",
     category: "lv4-rhythm-ensemble",
     levelLabel: "アンサンブル / セクション・合奏実践",
@@ -823,6 +889,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-68",
     url: "article-68.html",
+    date: "2026-10-29",
     level: "goal",
     category: "goal-adlib",
     levelLabel: "アドリブ・作曲 / アドリブ・即興実践",
@@ -833,6 +900,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-69",
     url: "article-69.html",
+    date: "2026-11-03",
     level: "goal",
     category: "goal-adlib",
     levelLabel: "アドリブ・作曲 / アドリブ・即興実践",
@@ -843,6 +911,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-70",
     url: "article-70.html",
+    date: "2026-11-08",
     level: "goal",
     category: "goal-adlib",
     levelLabel: "アドリブ・作曲 / アドリブ・即興実践",
@@ -853,6 +922,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-71",
     url: "article-71.html",
+    date: "2026-11-13",
     level: "lv5",
     category: "lv5-earcopy",
     levelLabel: "アレンジ / 耳コピとコード付け",
@@ -863,6 +933,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-72",
     url: "article-72.html",
+    date: "2026-11-18",
     level: "lv5",
     category: "lv5-earcopy",
     levelLabel: "アレンジ / 耳コピとコード付け",
@@ -873,6 +944,7 @@ window.SOUNDHACK_ARTICLES = [
   {
     id: "article-73",
     url: "article-73.html",
+    date: "2026-11-23",
     level: "lv5",
     category: "lv5-backing",
     levelLabel: "アレンジ / コード伴奏とアレンジパターン",
@@ -890,6 +962,7 @@ window.SOUNDHACK_COLUMNS = [
     id: "column-1",
     badge: "COL 01",
     url: "column-1.html",
+    date: "2026-11-28",
     levelLabel: "BRIDGE COLUMN 01 / 基礎知識 → 音の仕組み",
     title: "「音を追う耳」から「響きを味わう耳」へ",
     summary: "音の仕組みへ進む前のひと休み：1音ずつ追う体験から、重なりを味わう耳へ",
@@ -900,6 +973,7 @@ window.SOUNDHACK_COLUMNS = [
     id: "column-2",
     badge: "COL 02",
     url: "column-2.html",
+    date: "2026-12-02",
     levelLabel: "BRIDGE COLUMN 02 / 音の仕組み → コード・スケール",
     title: "「音の設計図」から「物語を語るコード・スケール」へ",
     summary: "コード・スケールへ進む前のひと休み：1つの響きから、時間軸で動く感情の物語へ",
@@ -910,6 +984,7 @@ window.SOUNDHACK_COLUMNS = [
     id: "column-3",
     badge: "COL 03",
     url: "column-3.html",
+    date: "2026-12-05",
     levelLabel: "BRIDGE COLUMN 03 / コード・スケール → アンサンブル",
     title: "フルートから学ぶ「息と歌心」— 倍音の体感と単旋律の表情づけ",
     summary: "呼吸と間（ま）が1つの旋律に命を吹き込む仕組みを、実験とともに味わうコラム",
@@ -920,6 +995,7 @@ window.SOUNDHACK_COLUMNS = [
     id: "column-4",
     badge: "COL 04",
     url: "column-4.html",
+    date: "2026-12-09",
     levelLabel: "CROSS-TOPIC COLUMN 01 / 演奏 × 作曲",
     title: "「吹く人」と「作る人」は同じ地図を見ている — 単旋律と全体像をつなぐ耳の視点",
     summary: "演奏者と作曲家が共通して見ている「和音の役割と着地点」の視点を横断するコラム",
@@ -930,6 +1006,7 @@ window.SOUNDHACK_COLUMNS = [
     id: "column-5",
     badge: "COL 05",
     url: "column-5.html",
+    date: "2026-12-13",
     levelLabel: "CROSS-TOPIC COLUMN 02 / アンサンブル × アレンジ",
     title: "「引き算と余白」の美学 — 演奏でも作曲でも、音楽を輝かせるのは「鳴らさない時間」",
     summary: "呼吸・休符・アレンジの引き算が主役を輝かせる共通の美学を体験するコラム",
@@ -940,6 +1017,7 @@ window.SOUNDHACK_COLUMNS = [
     id: "column-6",
     badge: "COL 06",
     url: "column-6.html",
+    date: "2026-12-17",
     levelLabel: "CROSS-TOPIC COLUMN 03 / すべての学習者へ",
     title: "「5分だけ音と遊ぶ」処方箋 — 大人の音楽が長く続く、がんばらない付き合い方",
     summary: "忙しい毎日でも音楽と心地よく付き合い続けるための、心のハードルを下げるエッセイ",
@@ -950,6 +1028,7 @@ window.SOUNDHACK_COLUMNS = [
     id: "column-7",
     badge: "COL 07",
     url: "column-7.html",
+    date: "2026-12-20",
     levelLabel: "CROSS-TOPIC COLUMN 04 / 音響 × 音楽の哲学",
     title: "なぜ時代もジャンルも超えて「同じ仕組み」で心が動くのか — 音の物理と感情の会話",
     summary: "自然倍音や2:3の法則から現代音楽まで貫かれる「感情の会話」の本質を辿るコラム",

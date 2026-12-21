@@ -331,6 +331,21 @@
     const byId = new Map(allItems.map(item => [item.id, item]));
     const current = byId.get(itemId);
 
+    if (current && current.date) {
+      const kickerEl = document.querySelector('.article-body .article-kicker');
+      if (kickerEl && !document.querySelector('.article-body .article-date')) {
+        const bar = document.createElement('div');
+        bar.className = 'article-meta-bar';
+        kickerEl.parentNode.insertBefore(bar, kickerEl);
+        bar.appendChild(kickerEl);
+        const timeEl = document.createElement('time');
+        timeEl.className = 'article-date';
+        timeEl.setAttribute('datetime', current.date);
+        timeEl.textContent = '公開日：' + current.date.replace(/-/g, '.');
+        bar.appendChild(timeEl);
+      }
+    }
+
     const target = document.getElementById('related-nav') || document.querySelector('.article-body .step-nav');
     if (!target) return;
 

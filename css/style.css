@@ -1789,3 +1789,23 @@ a.column-strip .column-strip-badge {
   border: 1px solid var(--line);
   padding: 6px 12px;
 }
+
+.article-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.article-date {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.article-tile-date {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
