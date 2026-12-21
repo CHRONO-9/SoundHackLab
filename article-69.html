@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>コードの変わり目を捉える — 3度と7度（ガイドトーン）で「着地」を決める | SoundHack Lab</title>
+  <meta name="description" content="コードが変わった瞬間にメロディがプロっぽく聴こえる秘密は「3度と7度（ガイドトーン）」。G7からCへ変わるときの「シ→ド」「ファ→ミ」の半音着地をWeb Audio実験で聴き比べます。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221f">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">アドリブ・作曲 / アドリブ・即興実践</span>
+      <h1>コードの変わり目を捉える — 3度と7度（ガイドトーン）で「着地」を決める</h1>
+
+      <p>
+        1コードでの即興に慣れたら、いよいよ次のステップ「コードの変わり目」へ進みましょう。コードが変わった瞬間に「あ、いまコードが変わったな！」と聴き手に感じさせる一番の近道は、ルート（1度）ではなく<strong>コードの「3度」と「7度」（＝ガイドトーン）</strong>を繋ぐことです。
+      </p>
+
+      <h2 class="section-sub">1. なぜ「3度と7度」だけでコード進行が聴こえるのか？</h2>
+      <p>
+        コードの性格（メジャーかマイナーか、不安定なセブンスか）を決めているのは、1度でも5度でもなく、<strong>3度と7度</strong>です。特に <code>G7 → C</code> のような「緊張から解決へ」向かう動きでは、G7の3度と7度が、Cコードの大切な音へ<strong>わずか半音（隣り合う音）</strong>で滑り込みます。
+      </p>
+      <ul>
+        <li><strong>G7の3度「シ」 → Cの1度「ド」</strong>（半音上へ着地！）</li>
+        <li><strong>G7の7度「ファ」 → Cの3度「ミ」</strong>（半音下へ着地！）</li>
+      </ul>
+      <p>
+        この2つのルート（道筋）は、わずか半音動くだけでドラマチックに解決するため、プロがアドリブやメロディを作るときの「着地点」として常に使われています。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 185" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <rect x="16" y="16" width="568" height="153" rx="12" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.2"/>
+          <text x="34" y="38" font-size="11.5" font-weight="700" fill="#18181b">G7 → C の半音着地（ガイドトーン・ライン）</text>
+
+          <!-- G7 box -->
+          <rect x="44" y="54" width="190" height="96" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="139" y="76" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">G7（緊張：ソ・シ・レ・ファ）</text>
+          <rect x="64" y="88" width="150" height="22" rx="4" fill="#fef3c7"/>
+          <text x="139" y="103" font-size="10.5" font-weight="700" text-anchor="middle" fill="#92400e">3度：シ (B)</text>
+          <rect x="64" y="116" width="150" height="22" rx="4" fill="#fef3c7"/>
+          <text x="139" y="131" font-size="10.5" font-weight="700" text-anchor="middle" fill="#92400e">7度：ファ (F)</text>
+
+          <!-- Arrows -->
+          <line x1="242" y1="99" x2="358" y2="99" stroke="#059669" stroke-width="2.2"/>
+          <polygon points="356,94 366,99 356,104" fill="#059669"/>
+          <text x="302" y="92" font-size="9.5" font-weight="700" text-anchor="middle" fill="#047857">半音上へ</text>
+
+          <line x1="242" y1="127" x2="358" y2="127" stroke="#2563eb" stroke-width="2.2"/>
+          <polygon points="356,122 366,127 356,132" fill="#2563eb"/>
+          <text x="302" y="120" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af">半音下へ</text>
+
+          <!-- C box -->
+          <rect x="368" y="54" width="190" height="96" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+          <text x="463" y="76" font-size="12" font-weight="700" text-anchor="middle" fill="#047857">C（解決：ド・ミ・ソ）</text>
+          <rect x="388" y="88" width="150" height="22" rx="4" fill="#d1fae5"/>
+          <text x="463" y="103" font-size="10.5" font-weight="700" text-anchor="middle" fill="#065f46">1度：ド (C) に着地</text>
+          <rect x="388" y="116" width="150" height="22" rx="4" fill="#dbeafe"/>
+          <text x="463" y="131" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e40af">3度：ミ (E) に着地</text>
+        </svg>
+        <div class="diagram-caption">図：G7の「シ」と「ファ」が、Cの「ド」と「ミ」へそれぞれ半音1つで吸い込まれる</div>
+      </div>
+
+      <h2 class="section-sub">2. 「ガイドトーン着地」の有無を耳で聴き比べよう</h2>
+      <p>
+        同じG7→Cの伴奏の上で、「着地を意識せず動く例」と、「シ→ド」「ファ→ミ」の半音着地を決めた例を聴き比べてみてください。最後の1音がハマった瞬間の「腑に落ちる感覚」がはっきり分かるはずです。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">G7 → C のガイドトーン半音着地を聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playGuideToneDemo('drift')">比較：着地が曖昧な例（レ→レのまま）</button>
+          <button class="minimal-btn accent" onclick="playGuideToneDemo('b_to_c')">① 「シ → ド」で着地（3度→1度）</button>
+          <button class="minimal-btn accent" onclick="playGuideToneDemo('f_to_e')">② 「ファ → ミ」で着地（7度→3度）</button>
+          <button class="minimal-btn" onclick="playGuideToneDemo('both')">③ 2音同時に聴く（シ&amp;ファ → ド&amp;ミ）</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        まず「① シ → ド」と「② ファ → ミ」を聴き比べ、G7の緊張がCへ溶ける瞬間を耳で覚えてください。次に画面下の「開く」ボタンを押して鍵盤を開き、<code>J（シ）→ K（ド）</code>、または <code>F（ファ）→ D（ミ）</code> を自分でゆっくり弾いてみましょう。この「半音の着地」を1つ知っているだけで、コード進行に乗ったアドリブが一気に現実的になります。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 「3度と7度」だけでジャズの伴奏は成り立つ</span>
+        ジャズのピアニストやギタリストが使う「シェル・ボイシング（Shell Voicing）」という伴奏法は、ルート（1度）すら弾かずに「3度と7度」の2音だけを弾きます。ベースが1度を弾いてくれるアンサンブルでは、3度と7度だけを半音ずつ滑らかに動かすのが最も美しく邪魔にならないからです。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221f"></script>
+  <script src="js/piano-dock.js?v=20261221f"></script>
+  <script>
+    initArticleProgress('article-69');
+
+    let gtNodes = [];
+    if (window.registerStopHook) {
+      window.registerStopHook(() => {
+        gtNodes.forEach(n => { try { n.stop(); } catch (e) {} });
+        gtNodes = [];
+      });
+    }
+
+    function playGTNote(ctx, freq, t, dur, type, vol) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type || 'triangle';
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+      g.gain.setValueAtTime(vol, Math.max(t + 0.03, t + dur - 0.12));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t);
+      o.stop(t + dur + 0.03);
+      gtNodes.push(o);
+    }
+
+    function playGuideToneDemo(mode) {
+      window.stopAllAudio();
+      const ctx = window.getSharedAudioCtx();
+      const now = ctx.currentTime + 0.05;
+      const bar = 1.4;
+
+      // Bar 1: G7 backing (G2 + D3 + F3 + B3)
+      [98.00, 146.83, 174.61, 246.94].forEach(f => {
+        playGTNote(ctx, f, now, bar - 0.05, 'sine', 0.065);
+      });
+
+      // Bar 2: C backing (C3 + G3 + E4)
+      [130.81, 196.00, 329.63].forEach(f => {
+        playGTNote(ctx, f, now + bar, bar * 1.2, 'sine', 0.065);
+      });
+
+      const status = document.getElementById('dock-status');
+
+      if (mode === 'drift') {
+        // G4 -> A4 -> D4 (on G7) -> D4 (stays on 9th, ambiguous)
+        playGTNote(ctx, 392.00, now, 0.45, 'triangle', 0.17);
+        playGTNote(ctx, 440.00, now + 0.48, 0.42, 'triangle', 0.17);
+        playGTNote(ctx, 293.66, now + 0.92, 0.45, 'triangle', 0.17);
+        playGTNote(ctx, 293.66, now + bar, bar * 1.1, 'triangle', 0.17);
+        if (status) status.textContent = '比較例：着地せずレのまま留まった例（少し浮いたまま終わる）';
+      } else if (mode === 'b_to_c') {
+        // G4 -> A4 -> B4 (G7 3rd) -> C5 (C root)
+        playGTNote(ctx, 392.00, now, 0.45, 'triangle', 0.17);
+        playGTNote(ctx, 440.00, now + 0.48, 0.42, 'triangle', 0.17);
+        playGTNote(ctx, 493.88, now + 0.92, 0.45, 'triangle', 0.18);
+        playGTNote(ctx, 523.25, now + bar, bar * 1.1, 'triangle', 0.20);
+        if (status) status.textContent = '① G7の3度「シ」→ Cの1度「ド」へ半音上でスッキリ着地！';
+      } else if (mode === 'f_to_e') {
+        // A4 -> G4 -> F4 (G7 7th) -> E4 (C 3rd)
+        playGTNote(ctx, 440.00, now, 0.45, 'triangle', 0.17);
+        playGTNote(ctx, 392.00, now + 0.48, 0.42, 'triangle', 0.17);
+        playGTNote(ctx, 349.23, now + 0.92, 0.45, 'triangle', 0.18);
+        playGTNote(ctx, 329.63, now + bar, bar * 1.1, 'triangle', 0.20);
+        if (status) status.textContent = '② G7の7度「ファ」→ Cの3度「ミ」へ半音下で優しく着地！';
+      } else if (mode === 'both') {
+        // B4 & F4 -> C5 & E4 simultaneously
+        playGTNote(ctx, 493.88, now + 0.2, bar - 0.25, 'triangle', 0.14);
+        playGTNote(ctx, 349.23, now + 0.2, bar - 0.25, 'triangle', 0.14);
+        playGTNote(ctx, 523.25, now + bar, bar * 1.1, 'triangle', 0.16);
+        playGTNote(ctx, 329.63, now + bar, bar * 1.1, 'triangle', 0.16);
+        if (status) status.textContent = '③ 「シ＋ファ」のトライトーンが「ド＋ミ」へ同時に解決する響き！';
+      }
+    }
+  </script>
+</body>
+</html>

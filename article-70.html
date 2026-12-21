@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>コール＆レスポンス — 2小節の「会話」でつなぐセッション即興術 | SoundHack Lab</title>
+  <meta name="description" content="アドリブは1人で延々と吹き続けるものではありません。2小節の「問いかけ（コール）」と2小節の「返答（レスポンス）」で音楽の会話を楽しむ実践即興術をWeb Audio実験で体験します。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221f">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">アドリブ・作曲 / アドリブ・即興実践</span>
+      <h1>コール＆レスポンス — 2小節の「会話」でつなぐセッション即興術</h1>
+
+      <p>
+        アドリブや即興演奏に挑戦するとき、「最初から最後まで、止まらずにカッコいいフレーズを弾き続けなければ」と力んでいませんか？ 実は、即興演奏の本質は「1人の演説」ではなく、仲間と音でやり取りする<strong>「会話（キャッチボール）」</strong>です。
+      </p>
+
+      <h2 class="section-sub">1. 2小節の「問いかけ」と2小節の「返答」で考える</h2>
+      <p>
+        会話では、相手が話している間は耳を傾け、相手が話し終えてできた「間（余白）」に自分の返事を返します。音楽でもまったく同じで、まずは<strong>2小節単位のコール＆レスポンス</strong>を意識すると、驚くほど自然に即興がつながります。
+      </p>
+      <ul>
+        <li><strong>1〜2小節目（Call：問いかけ）</strong>：相手（または自分）が短いフレーズを投げる。「今日はいい天気だね？」と問いかけるイメージです。</li>
+        <li><strong>3〜4小節目（Response：返答）</strong>：残りの2小節の余白で、それに応えるフレーズを返す。相手の最後の音をマネしたり、少し音程を変えて「そうだね！」と相槌を打つだけで会話が成立します。</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 185" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <rect x="14" y="14" width="572" height="157" rx="12" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.2"/>
+          <text x="32" y="37" font-size="11.5" font-weight="700" fill="#18181b">2小節ずつの「音のかけ合い（コール＆レスポンス）」</text>
+
+          <!-- Call: Bar 1-2 -->
+          <rect x="30" y="52" width="256" height="98" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="158" y="72" font-size="11" font-weight="700" text-anchor="middle" fill="#1e40af">1〜2小節目：Call（問いかけ）</text>
+          <rect x="48" y="102" width="28" height="10" rx="3" fill="#2563eb"/>
+          <rect x="84" y="92" width="28" height="10" rx="3" fill="#2563eb"/>
+          <rect x="120" y="82" width="56" height="10" rx="3" fill="#2563eb"/>
+          <text x="158" y="132" font-size="9.5" text-anchor="middle" fill="#3f3f46">ミ → ソ → ラ〜（「どう思う？」）</text>
+
+          <!-- Arrow -->
+          <line x1="290" y1="101" x2="310" y2="101" stroke="#71717a" stroke-width="2"/>
+          <polygon points="308,96 316,101 308,106" fill="#71717a"/>
+
+          <!-- Response: Bar 3-4 -->
+          <rect x="318" y="52" width="252" height="98" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+          <text x="444" y="72" font-size="11" font-weight="700" text-anchor="middle" fill="#047857">3〜4小節目：Response（あなたの返答）</text>
+          <rect x="342" y="94" width="32" height="10" rx="3" fill="#059669" opacity="0.35" stroke="#059669" stroke-dasharray="3 2"/>
+          <rect x="384" y="106" width="32" height="10" rx="3" fill="#059669" opacity="0.35" stroke="#059669" stroke-dasharray="3 2"/>
+          <rect x="426" y="116" width="64" height="10" rx="3" fill="#059669" opacity="0.35" stroke="#059669" stroke-dasharray="3 2"/>
+          <text x="444" y="132" font-size="9.5" text-anchor="middle" fill="#3f3f46">空いた余白で自由にお返事！（例：ソ→ミ→ド〜）</text>
+        </svg>
+        <div class="diagram-caption">図：1〜2小節の問いかけを受け取り、3〜4小節の余白で返事をする会話構造</div>
+      </div>
+
+      <h2 class="section-sub">2. 「問いかけ」を聴いて、2小節の余白で返事をしてみよう</h2>
+      <p>
+        下の実験パネルでは、まず「① お手本」で問いかけと返答のキャッチボールを聴いてみてください。そのあと「② セッション実践」を押すと、1〜2小節目に問いかけが鳴ったあと、<strong>3〜4小節目に返答用の伴奏とクリックだけ</strong>が流れます。画面下の鍵盤（またはPCキーボード）を使って、自分なりの返事を返してみましょう！
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">2小節コール＆レスポンス実験（Cメジャー・ペンタトニック：ド・レ・ミ・ソ・ラ）</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playCallResponseDemo()">① お手本：問いかけ（2小節）＋ 返答例（2小節）を聴く</button>
+          <button class="minimal-btn accent" onclick="playCallWithSpace()">② セッション実践：問いかけ → あなたの返答用余白（2小節）</button>
+          <button class="minimal-btn" onclick="stopCallResponse()">音を止める</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        まず「① お手本」で会話のテンポ感を掴んでください。次に画面下の「開く」を押して鍵盤を出し、「② セッション実践」を再生します。1〜2小節目の「問いかけ」を聴いたら、3〜4小節目のクリックに合わせて「ド・レ・ミ・ソ・ラ（A・S・D・G・H）」の中から好きな2〜3音だけで返事を弾いてみましょう。「ミ・ド〜」のように2音だけでも立派な会話になります。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / ジャズの定番「4バース（トレード）」も会話から生まれた</span>
+        ジャズやファンクのライブでは、奏者同士が4小節や2小節ずつ順番にソロを回し合う「トレーディング（4バース／2バース）」という定番の盛り上げ方があります。これはアフリカ音楽の伝統である「歌い手の呼びかけに全員が応える（コール＆レスポンス）」がルーツになっており、今も世界中のセッションで言葉を超えたコミュニケーションとして愛されています。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221f"></script>
+  <script src="js/piano-dock.js?v=20261221f"></script>
+  <script>
+    initArticleProgress('article-70');
+
+    let crNodes = [];
+    let crTimers = [];
+
+    function clearCR() {
+      crNodes.forEach(n => { try { n.stop(); } catch (e) {} });
+      crNodes = [];
+      crTimers.forEach(t => clearTimeout(t));
+      crTimers = [];
+    }
+
+    if (window.registerStopHook) {
+      window.registerStopHook(clearCR);
+    }
+
+    function stopCallResponse() {
+      window.stopAllAudio();
+      const status = document.getElementById('dock-status');
+      if (status) status.textContent = '停止しました（下の鍵盤はいつでも自由に弾けます）';
+    }
+
+    function playCRNote(ctx, freq, t, dur, type, vol) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type || 'triangle';
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.16, t + 0.015);
+      g.gain.setValueAtTime(vol || 0.16, Math.max(t + 0.025, t + dur - 0.05));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t);
+      o.stop(t + dur + 0.02);
+      crNodes.push(o);
+    }
+
+    function playClick(ctx, t, accent) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(accent ? 1100 : 750, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(accent ? 0.12 : 0.06, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 0.06);
+      crNodes.push(o);
+    }
+
+    function runCallResponse(includeResponseDemo) {
+      window.stopAllAudio();
+      const ctx = window.getSharedAudioCtx();
+      const now = ctx.currentTime + 0.06;
+      const beat = 0.52; // ~115 BPM
+      const status = document.getElementById('dock-status');
+
+      // 4 bars = 16 beats
+      for (let b = 0; b < 16; b++) {
+        playClick(ctx, now + b * beat, b % 4 === 0);
+      }
+
+      // Backing chords: Bar 1-2 (C), Bar 3 (F -> G), Bar 4 (C)
+      const backing = [
+        { b: 0, dur: 4, freqs: [130.81, 261.63, 329.63, 392.00] }, // C
+        { b: 4, dur: 4, freqs: [130.81, 261.63, 329.63, 392.00] }, // C
+        { b: 8, dur: 2, freqs: [174.61, 261.63, 349.23, 440.00] }, // F (2 beats)
+        { b: 10, dur: 2, freqs: [196.00, 293.66, 392.00, 493.88] },// G (2 beats)
+        { b: 12, dur: 4, freqs: [130.81, 261.63, 329.63, 392.00] } // C (landing)
+      ];
+      backing.forEach(ch => {
+        ch.freqs.forEach(f => playCRNote(ctx, f, now + ch.b * beat, ch.dur * beat * 0.92, 'sine', 0.06));
+      });
+
+      // Call phrase (Bars 1-2: beats 0..7)
+      const callNotes = [
+        { b: 0, d: 0.7, f: 329.63 },   // E4
+        { b: 0.75, d: 0.7, f: 392.00 },// G4
+        { b: 1.5, d: 1.2, f: 440.00 }, // A4
+        { b: 3.0, d: 0.8, f: 392.00 }, // G4
+        { b: 4.0, d: 0.8, f: 329.63 }, // E4
+        { b: 5.0, d: 1.8, f: 392.00 }  // G4 (hanging question!)
+      ];
+      callNotes.forEach(n => playCRNote(ctx, n.f, now + n.b * beat, n.d * beat, 'triangle', 0.2));
+
+      if (status) {
+        status.textContent = '【1〜2小節目】Call：まずは問いかけを聴いています…';
+      }
+
+      const t1 = setTimeout(() => {
+        if (status) {
+          status.textContent = includeResponseDemo
+            ? '【3〜4小節目】Response（お手本）：問いかけに応えて着地！'
+            : '【3〜4小節目】あなたのターン！下の鍵盤（A・S・D・G・H）で返事を弾こう！';
+        }
+      }, 8 * beat * 1000);
+      crTimers.push(t1);
+
+      if (includeResponseDemo) {
+        const respNotes = [
+          { b: 8.5, d: 0.7, f: 440.00 }, // A4
+          { b: 9.25, d: 0.7, f: 392.00 },// G4
+          { b: 10.0, d: 1.2, f: 329.63 },// E4
+          { b: 12.0, d: 0.8, f: 293.66 },// D4
+          { b: 13.0, d: 2.4, f: 261.63 } // C4 (landing)
+        ];
+        respNotes.forEach(n => playCRNote(ctx, n.f, now + n.b * beat, n.d * beat, 'triangle', 0.2));
+      }
+
+      const t2 = setTimeout(() => {
+        if (status) {
+          status.textContent = includeResponseDemo
+            ? 'お手本再生終了：次は「② セッション実践」で自分で返事を弾いてみましょう'
+            : '1セッション終了！もう一度押して別の返事パターンも試してみましょう';
+        }
+      }, 16.2 * beat * 1000);
+      crTimers.push(t2);
+    }
+
+    function playCallResponseDemo() {
+      runCallResponse(true);
+    }
+
+    function playCallWithSpace() {
+      runCallResponse(false);
+    }
+  </script>
+</body>
+</html>

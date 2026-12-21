@@ -144,6 +144,11 @@ window.SOUNDHACK_LEVELS = [
         id: "goal-song-finish",
         title: "1曲の構成と仕上げ",
         description: "イントロ・Aメロ・Bメロ・サビの全体設計と、ミックス基礎・書き出しまでを完成させます。"
+      },
+      {
+        id: "goal-adlib",
+        title: "アドリブ・即興実践",
+        description: "1コードでの即興遊びからガイドトーンでの着地、コール＆レスポンスまでを実践します。"
       }
     ]
   }
@@ -789,6 +794,86 @@ window.SOUNDHACK_ARTICLES = [
     title: "初めてのオリジナル曲・完成ガイド — 音量バランス調整（ミックス基礎）と書き出し",
     practice: "練習：バランス調整前／調整後のミックスを聴き比べ、自分の曲を書き出すまでの手順を確認する",
     related: ["article-63", "article-64"]
+  },
+  {
+    id: "article-66",
+    url: "article-66.html",
+    level: "lv1",
+    category: "lv1-rhythm",
+    levelLabel: "基礎知識 / リズムの基礎と実践道場",
+    title: "シャッフル（スウィング）と3連符のノリ — 跳ねるリズムが生まれる仕組み",
+    practice: "練習：均等な8分音符（イーブン）と跳ねるシャッフル（2:1）を聴き分け、口で「タ・タ・タ」と歌ってみる",
+    related: ["article-16", "article-60", "article-67"]
+  },
+  {
+    id: "article-67",
+    url: "article-67.html",
+    level: "lv4",
+    category: "lv4-rhythm-ensemble",
+    levelLabel: "アンサンブル / セクション・合奏実践",
+    title: "メトロノームと「仲良くなる」練習法 — 裏拍で感じて縦のラインを揃える",
+    practice: "練習：メトロノームを「2・4拍目（裏）」に見立てて手拍子や音を合わせる実験を試す",
+    related: ["article-16", "article-40", "article-66"]
+  },
+  {
+    id: "article-68",
+    url: "article-68.html",
+    level: "goal",
+    category: "goal-adlib",
+    levelLabel: "アドリブ・作曲 / アドリブ・即興実践",
+    title: "1コードで始める即興遊び — ペンタトニックと「リズムの歌」だけで外れない",
+    practice: "練習：C伴奏では「ド・レ・ミ・ソ・ラ」、Cm7伴奏では「ド・ミ♭・ファ・ソ・シ♭」の2〜3音だけで即興する",
+    related: ["article-26", "article-58", "article-69"]
+  },
+  {
+    id: "article-69",
+    url: "article-69.html",
+    level: "goal",
+    category: "goal-adlib",
+    levelLabel: "アドリブ・作曲 / アドリブ・即興実践",
+    title: "コードの変わり目を捉える — 3度と7度（ガイドトーン）で「着地」を決める",
+    practice: "練習：G7からCへ変わるとき、シ→ド／ファ→ミの半音着地を実験ボタンで聴き分ける",
+    related: ["article-43", "article-44", "article-68", "article-70"]
+  },
+  {
+    id: "article-70",
+    url: "article-70.html",
+    level: "goal",
+    category: "goal-adlib",
+    levelLabel: "アドリブ・作曲 / アドリブ・即興実践",
+    title: "コール＆レスポンス — 2小節の「会話」でつなぐセッション即興術",
+    practice: "練習：実験ボタンの「問いかけ（2小節）」を聴いたあと、鍵盤で自分なりの「返事（2小節）」を鳴らす",
+    related: ["article-68", "article-69", "article-6"]
+  },
+  {
+    id: "article-71",
+    url: "article-71.html",
+    level: "lv5",
+    category: "lv5-backing",
+    levelLabel: "アレンジ / コード伴奏とアレンジパターン",
+    title: "耳コピの第一歩 — 曲のキー（主音）とベース音を耳で探す手順",
+    practice: "練習：実験のメロディにぴったり着地する「主音（ド）」とベース音を下の鍵盤で探し当てる",
+    related: ["article-23", "article-61", "article-72"]
+  },
+  {
+    id: "article-72",
+    url: "article-72.html",
+    level: "lv5",
+    category: "lv5-backing",
+    levelLabel: "アレンジ / コード伴奏とアレンジパターン",
+    title: "メロディにコードを当てはめる — 3つの主要コード（I・IV・V）でハモらせる",
+    practice: "練習：同じメロディに「合うコード（C）」と「ぶつかるコード（G）」を当てた違いを聴き比べる",
+    related: ["article-42", "article-43", "article-71", "article-73"]
+  },
+  {
+    id: "article-73",
+    url: "article-73.html",
+    level: "lv5",
+    category: "lv5-backing",
+    levelLabel: "アレンジ / コード伴奏とアレンジパターン",
+    title: "弾き語り・伴奏アレンジの実践 — 歌を引き立てるコードとリズムの引き算",
+    practice: "練習：歌が動くときは白玉で支え、歌が休む隙間にだけ伴奏を動かす実験を聴き比べる",
+    related: ["article-28", "article-62", "article-72"]
   }
 ];
 
@@ -970,6 +1055,126 @@ window.SOUNDHACK_COURSES = [
           "article-60", "article-6", "article-61", "article-62",
           "article-40", "article-63", "article-64", "article-65"
         ]
+      }
+    ]
+  },
+  {
+    id: "rhythm-groove",
+    badge: "COURSE 03",
+    title: "リズム感・グルーヴ徹底克服コース",
+    url: "course-rhythm.html",
+    startUrl: "article-10.html",
+    startLabel: "第1回（リズム道場①）から始める",
+    description: "「裏拍・シンコペーションが苦手」「演奏や打ち込みがノらない」を短期集中で解消。リズム道場からシャッフル、裏拍メトロノーム、ビート実践までを一気に身につけます。",
+    phases: [
+      {
+        id: "rhythm-phase-1",
+        title: "Phase 1：拍子と基本リズムの土台",
+        description: "四分・八分・十六分音符や休符、3/4・6/8・変拍子まで、リズム道場①〜④で体に刻みます。",
+        articleIds: ["article-10", "article-11", "article-16", "article-17", "article-18"]
+      },
+      {
+        id: "rhythm-phase-2",
+        title: "Phase 2：跳ね感・推進力・裏拍の体感",
+        description: "シャッフル（スウィング）の跳ね方、小節線をまたぐアウフタクト、裏拍で感じるメトロノーム練習を学びます。",
+        articleIds: ["article-66", "article-40", "article-67"]
+      },
+      {
+        id: "rhythm-phase-3",
+        title: "Phase 3：ビートとアンサンブルのグルーヴ",
+        description: "ドラムの合いの手や8/16ビート、ベースライン・伴奏刻みと噛み合う実践的なノリを掴みます。",
+        articleIds: ["article-6", "article-60", "article-61", "article-62"]
+      }
+    ]
+  },
+  {
+    id: "adult-restart",
+    badge: "COURSE 04",
+    title: "「丸暗記から卒業」大人の音楽やり直しコース",
+    url: "course-restart.html",
+    startUrl: "article-2.html",
+    startLabel: "第1回（最小限の譜面基礎）から始める",
+    description: "昔習っていたけれど丸暗記で挫折した大人の方へ。音律（2:3）・倍音・度数・五度圏・転回形・機能和声を「なぜそうなるのか」の仕組みでつなぎ直します。",
+    phases: [
+      {
+        id: "restart-phase-1",
+        title: "Phase 1：基礎を「納得できる地図」として見直す",
+        description: "五線譜・ヘ音記号・音名の呼び方・半音と全音・表現記号を最小限のルールで整理します。",
+        articleIds: ["article-2", "article-7", "article-9", "article-12", "article-13"]
+      },
+      {
+        id: "restart-phase-2",
+        title: "Phase 2：丸暗記ゼロの音律・度数・スケール",
+        description: "なぜドとソは澄むのか、長調と短調の仕組み、調号や五度圏の法則を物理と耳で腑に落とします。",
+        articleIds: [
+          "article-1", "article-19", "article-20",
+          "article-4", "article-5", "article-21",
+          "article-8", "article-22", "article-23"
+        ]
+      },
+      {
+        id: "restart-phase-3",
+        title: "Phase 3：和音のつながりとコード進行",
+        description: "3和音・セブンス・転回形（声部連結）からダイアトニックコードと機能和声までを一本の線でつなぎます。",
+        articleIds: ["article-27", "article-28", "article-41", "article-42", "article-43"]
+      }
+    ]
+  },
+  {
+    id: "adlib-improv",
+    badge: "COURSE 05",
+    title: "アドリブ・即興演奏デビューコース",
+    url: "course-adlib.html",
+    startUrl: "article-26.html",
+    startLabel: "第1回（外れない5音・ペンタトニック）から始める",
+    description: "楽譜なしでも自由にフレーズを紡ぎたい人向け。外れない5音（ペンタ）からスタートし、コードトーン・ガイドトーン・コール＆レスポンスまで会話のように即興します。",
+    phases: [
+      {
+        id: "adlib-phase-1",
+        title: "Phase 1：外れない音の地図とリズムの推進力",
+        description: "まずは5音だけで外れない安心感を手に入れ、度数・明暗・アウフタクトの歌い方を掴みます。",
+        articleIds: ["article-26", "article-4", "article-5", "article-40"]
+      },
+      {
+        id: "adlib-phase-2",
+        title: "Phase 2：コードの上で「歌うフレーズ」を作る",
+        description: "コード構成音（1・3・5・7度）と非和声音の使い分け、モチーフの反復で即興にまとまりを出します。",
+        articleIds: ["article-44", "article-46", "article-58", "article-59"]
+      },
+      {
+        id: "adlib-phase-3",
+        title: "Phase 3：実践・会話するアドリブへ",
+        description: "1コードでの即興遊びからコードチェンジの着地（ガイドトーン）、2小節のコール＆レスポンスを実践します。",
+        articleIds: ["article-68", "article-69", "article-70", "article-6"]
+      }
+    ]
+  },
+  {
+    id: "earcopy-chords",
+    badge: "COURSE 06",
+    title: "耳コピ＆コード伴奏（弾き語り・アレンジ）コース",
+    url: "course-earcopy.html",
+    startUrl: "article-3.html",
+    startLabel: "第1回（鍵盤と音名）から始める",
+    description: "好きな曲を耳コピして自分でコードを当て、弾き語りやピアノ・ギター風伴奏を作れるようになるコースです。",
+    phases: [
+      {
+        id: "earcopy-phase-1",
+        title: "Phase 1：耳コピの土台（キーとベース音）",
+        description: "鍵盤と音名、スケールと五度圏を武器に、曲のキー（主音）と一番低いベース音を耳で拾います。",
+        articleIds: ["article-3", "article-7", "article-8", "article-23", "article-71"]
+      },
+      {
+        id: "earcopy-phase-2",
+        title: "Phase 2：コードの性格と王道進行を知る",
+        description: "トライアド・セブンス・ダイアトニック・機能和声・王道進行を知ることで「次に来るコード」が予測できるようになります。",
+        articleIds: ["article-27", "article-41", "article-42", "article-43", "article-56"]
+      },
+      {
+        id: "earcopy-phase-3",
+        title: "Phase 3：コード付けと引き算の伴奏アレンジ",
+        description: "メロディにI・IV・Vを当てはめ、転回形とアルペジオ・刻み・引き算のテクニックで歌を引き立てます。",
+        articleIds: ["article-72", "article-28", "article-62", "article-73"]
       }
     ]
   }
