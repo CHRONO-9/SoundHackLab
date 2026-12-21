@@ -7,7 +7,7 @@ window.SOUNDHACK_LEVELS = [
     title: "基礎知識",
     subtitle: "FOUNDATION",
     url: "level-1.html",
-    description: "譜面の読み方・鍵盤の位置・リズムの基礎・大譜表と運指まで、音楽の土台を一歩ずつ身につけます。",
+    description: "フルート入門（構え・音出し）から譜面の読み方・鍵盤の位置・リズム道場・表現記号まで、音楽の土台を身につけます。",
     bridgeColumnId: "column-1",
     categories: [
       {
@@ -107,7 +107,7 @@ window.SOUNDHACK_LEVELS = [
     title: "アレンジ",
     subtitle: "ARRANGEMENT",
     url: "level-5.html",
-    description: "ドラムビート、ベースライン、白玉から刻み・アルペジオへの伴奏展開など、曲を彩る編曲技法を身につけます。",
+    description: "ドラムビート、ベースライン、耳コピとコード付け、白玉から刻み・アルペジオへの伴奏展開など、曲を彩る編曲技法を身につけます。",
     bridgeColumnId: null,
     categories: [
       {
@@ -116,9 +116,14 @@ window.SOUNDHACK_LEVELS = [
         description: "8ビート・16ビート・4つ打ちのビート設計と、曲を支えるベースラインの作り方を学びます。"
       },
       {
+        id: "lv5-earcopy",
+        title: "耳コピとコード付け",
+        description: "曲のキー（主音）とベース音を耳で探し、メロディに主要コードを当てはめる手順を学びます。"
+      },
+      {
         id: "lv5-backing",
         title: "コード伴奏とアレンジパターン",
-        description: "白玉コードから刻み・アルペジオへ広げる伴奏アレンジの引き出しを身につけます。"
+        description: "白玉コードから刻み・アルペジオ、歌を引き立てる引き算の伴奏アレンジを身につけます。"
       }
     ]
   },
@@ -127,7 +132,7 @@ window.SOUNDHACK_LEVELS = [
     title: "アドリブ・作曲",
     subtitle: "IMPROVISATION & COMPOSITION",
     url: "level-goal.html",
-    description: "知識ゼロ・楽器ゼロからの作曲入門、メロディ構築、1曲の構成と仕上げまでを実践します。",
+    description: "知識ゼロ・楽器ゼロからの作曲入門、メロディ構築、1曲の仕上げ、さらにアドリブ・即興実践までを学びます。",
     bridgeColumnId: null,
     categories: [
       {
@@ -849,8 +854,8 @@ window.SOUNDHACK_ARTICLES = [
     id: "article-71",
     url: "article-71.html",
     level: "lv5",
-    category: "lv5-backing",
-    levelLabel: "アレンジ / コード伴奏とアレンジパターン",
+    category: "lv5-earcopy",
+    levelLabel: "アレンジ / 耳コピとコード付け",
     title: "耳コピの第一歩 — 曲のキー（主音）とベース音を耳で探す手順",
     practice: "練習：実験のメロディにぴったり着地する「主音（ド）」とベース音を下の鍵盤で探し当てる",
     related: ["article-23", "article-61", "article-72"]
@@ -859,8 +864,8 @@ window.SOUNDHACK_ARTICLES = [
     id: "article-72",
     url: "article-72.html",
     level: "lv5",
-    category: "lv5-backing",
-    levelLabel: "アレンジ / コード伴奏とアレンジパターン",
+    category: "lv5-earcopy",
+    levelLabel: "アレンジ / 耳コピとコード付け",
     title: "メロディにコードを当てはめる — 3つの主要コード（I・IV・V）でハモらせる",
     practice: "練習：同じメロディに「合うコード（C）」と「ぶつかるコード（G）」を当てた違いを聴き比べる",
     related: ["article-42", "article-43", "article-71", "article-73"]
