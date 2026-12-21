@@ -68,7 +68,7 @@ window.SOUNDHACK_LEVELS = [
     subtitle: "CHORD & SCALE",
     url: "level-3.html",
     description: "ダイアトニックコード、コード進行の機能、セブンスコードや単旋律からの和音の聴き方を学びます。",
-    bridgeColumnId: null,
+    bridgeColumnId: "column-3",
     categories: [
       {
         id: "lv3-chord",
@@ -817,14 +817,54 @@ window.SOUNDHACK_COLUMNS = [
     related: ["article-25", "article-26", "article-6"]
   },
   {
-    id: "column-flute",
-    badge: "COL",
-    url: null,
-    levelLabel: "BRIDGE COLUMN / コード・スケール → アンサンブル（準備中）",
+    id: "column-3",
+    badge: "COL 03",
+    url: "column-3.html",
+    levelLabel: "BRIDGE COLUMN 03 / コード・スケール → アンサンブル",
     title: "フルートから学ぶ「息と歌心」— 倍音の体感と単旋律の表情づけ",
-    summary: "呼吸と間（ま）が音楽に命を吹き込む仕組みを読み解くコラム（順次公開予定）",
-    status: "upcoming",
-    related: []
+    summary: "呼吸と間（ま）が1つの旋律に命を吹き込む仕組みを、実験とともに味わうコラム",
+    status: "published",
+    related: ["article-31", "article-37", "article-44", "article-50"]
+  },
+  {
+    id: "column-4",
+    badge: "COL 04",
+    url: "column-4.html",
+    levelLabel: "CROSS-TOPIC COLUMN 01 / 演奏 × 作曲",
+    title: "「吹く人」と「作る人」は同じ地図を見ている — 単旋律と全体像をつなぐ耳の視点",
+    summary: "演奏者と作曲家が共通して見ている「和音の役割と着地点」の視点を横断するコラム",
+    status: "published",
+    related: ["article-44", "article-54", "article-57", "article-52"]
+  },
+  {
+    id: "column-5",
+    badge: "COL 05",
+    url: "column-5.html",
+    levelLabel: "CROSS-TOPIC COLUMN 02 / アンサンブル × アレンジ",
+    title: "「引き算と余白」の美学 — 演奏でも作曲でも、音楽を輝かせるのは「鳴らさない時間」",
+    summary: "呼吸・休符・アレンジの引き算が主役を輝かせる共通の美学を体験するコラム",
+    status: "published",
+    related: ["article-59", "article-63", "article-65", "article-35"]
+  },
+  {
+    id: "column-6",
+    badge: "COL 06",
+    url: "column-6.html",
+    levelLabel: "CROSS-TOPIC COLUMN 03 / すべての学習者へ",
+    title: "「5分だけ音と遊ぶ」処方箋 — 大人の音楽が長く続く、がんばらない付き合い方",
+    summary: "忙しい毎日でも音楽と心地よく付き合い続けるための、心のハードルを下げるエッセイ",
+    status: "published",
+    related: ["article-30", "article-36", "article-54", "article-55"]
+  },
+  {
+    id: "column-7",
+    badge: "COL 07",
+    url: "column-7.html",
+    levelLabel: "CROSS-TOPIC COLUMN 04 / 音響 × 音楽の哲学",
+    title: "なぜ時代もジャンルも超えて「同じ仕組み」で心が動くのか — 音の物理と感情の会話",
+    summary: "自然倍音や2:3の法則から現代音楽まで貫かれる「感情の会話」の本質を辿るコラム",
+    status: "published",
+    related: ["article-1", "article-19", "article-20", "article-43"]
   }
 ];
 

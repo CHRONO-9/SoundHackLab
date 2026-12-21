@@ -150,7 +150,8 @@
       const tid = setTimeout(() => {
         clearLit();
         (step.notes || []).forEach((n, i) => {
-          litNote(n);
+          const k = getKeyEl(n);
+          if (k) k.classList.add('lit');
           const nTid = setTimeout(() => playTone(FREQS[n], dur), i * 35);
           sequenceTimers.push(nTid);
         });
