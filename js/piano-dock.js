@@ -324,13 +324,13 @@
     return m ? m[1] : null;
   }
 
-  // Shared Related Navigation Renderer (Prerequisites + Related Topics) + YouTube Auto-Embed
+  // Shared Related Navigation Renderer (Prev/Next + Related Topics) + YouTube Auto-Embed
   window.initRelatedNav = function (itemId) {
     if (!itemId) return;
-    const allItems = [
-      ...(window.SOUNDHACK_ARTICLES || []),
-      ...(window.SOUNDHACK_COLUMNS || [])
-    ];
+    const articles = window.SOUNDHACK_ARTICLES || [];
+    const columns = window.SOUNDHACK_COLUMNS || [];
+    const levels = window.SOUNDHACK_LEVELS || [];
+    const allItems = [...articles, ...columns];
     if (allItems.length === 0) return;
 
     const byId = new Map(allItems.map(item => [item.id, item]));
@@ -381,17 +381,86 @@
       `;
     }
 
-    const prereqHtml = current ? renderGroup('前提となる記事（PREREQUISITES）', current.prereq) : '';
+    function renderSeqNav() {
+      const articleIdx = articles.findIndex(a => a.id === itemId);
+      if (articleIdx >= 0) {
+        const prev = articleIdx > 0 ? articles[articleIdx - 1] : null;
+        const next = articleIdx < articles.length - 1 ? articles[articleIdx + 1] : null;
+        const cards = [];
+        if (prev && prev.url) {
+          cards.push(`
+            <a href="${prev.url}" class="related-card">
+              <span class="related-card-meta">← 前の記事 · ${prev.levelLabel}</span>
+              <span class="related-card-title">${prev.title}</span>
+            </a>
+          `);
+        }
+        if (next && next.url) {
+          cards.push(`
+            <a href="${next.url}" class="related-card">
+              <span class="related-card-meta">次の記事 → · ${next.levelLabel}</span>
+              <span class="related-card-title">${next.title}</span>
+            </a>
+          `);
+        }
+        if (cards.length === 0) return '';
+        return `
+          <div class="related-group">
+            <div class="related-group-label">前後のステップ（PREVIOUS / NEXT）</div>
+            <div class="related-grid">${cards.join('')}</div>
+          </div>
+        `;
+      }
+
+      const publishedCols = columns.filter(c => c.status === 'published' && c.url);
+      const colIdx = publishedCols.findIndex(c => c.id === itemId);
+      if (colIdx >= 0) {
+        const prevCol = colIdx > 0 ? publishedCols[colIdx - 1] : null;
+        const nextCol = colIdx < publishedCols.length - 1 ? publishedCols[colIdx + 1] : null;
+        const cards = [];
+        if (prevCol) {
+          cards.push(`
+            <a href="${prevCol.url}" class="related-card">
+              <span class="related-card-meta">← 前のコラム · ${prevCol.levelLabel}</span>
+              <span class="related-card-title">${prevCol.title}</span>
+            </a>
+          `);
+        }
+        if (nextCol) {
+          cards.push(`
+            <a href="${nextCol.url}" class="related-card">
+              <span class="related-card-meta">次のコラム → · ${nextCol.levelLabel}</span>
+              <span class="related-card-title">${nextCol.title}</span>
+            </a>
+          `);
+        }
+        if (cards.length === 0) return '';
+        return `
+          <div class="related-group">
+            <div class="related-group-label">前後のコラム（PREVIOUS / NEXT）</div>
+            <div class="related-grid">${cards.join('')}</div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    const seqHtml = renderSeqNav();
     const relatedHtml = current ? renderGroup('関連・次に広げる記事（RELATED TOPICS）', current.related) : '';
+    const currentLevel = current && current.level ? levels.find(l => l.id === current.level) : null;
+    const levelBackLink = currentLevel
+      ? `<a href="${currentLevel.url}">← ${currentLevel.step}：${currentLevel.title}一覧へ</a>`
+      : `<a href="index.html">← 記事一覧（TOP）へ戻る</a>`;
 
     const container = document.createElement('div');
     container.className = 'related-nav';
     container.id = 'related-nav';
     container.innerHTML = `
-      ${prereqHtml}
+      ${seqHtml}
       ${relatedHtml}
       <div class="related-footer-links">
-        <a href="index.html">← 記事一覧（TOP）へ戻る</a>
+        ${levelBackLink}
+        <a href="index.html">トップ（レベル一覧）</a>
         <a href="columns.html">読み物コラム一覧 →</a>
       </div>
     `;

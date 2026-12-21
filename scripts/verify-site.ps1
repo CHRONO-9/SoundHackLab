@@ -64,7 +64,7 @@ if (Get-Command node -ErrorAction SilentlyContinue) {
       const ids = new Set(all.map(x => x.id));
       const bad = [];
       for (const item of all) {
-        for (const key of ['prereq', 'related']) {
+        for (const key of ['related']) {
           for (const ref of (item[key] || [])) {
             if (!ids.has(ref)) bad.push(item.id + '.' + key + ' -> ' + ref);
             if (ref === item.id) bad.push(item.id + '.' + key + ' -> self');
