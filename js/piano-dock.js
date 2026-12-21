@@ -467,42 +467,10 @@
     target.replaceWith(container);
   };
 
-  // Shared Learning Progress Helper for Article Pages
+  // Shared Article Navigation Entry Point (called from article pages)
   window.initArticleProgress = function (articleId) {
     if (typeof window.initRelatedNav === 'function') {
       window.initRelatedNav(articleId);
     }
-
-    const STORAGE_KEY = 'soundhack_done_articles';
-    const missionBox = document.querySelector('.mission-strip');
-    if (!missionBox || !articleId) return;
-
-    function getSet() {
-      try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')); }
-      catch (e) { return new Set(); }
-    }
-
-    const wrap = document.createElement('div');
-    wrap.className = 'article-done-wrap';
-    const btn = document.createElement('button');
-    btn.className = 'check-btn';
-
-    function render() {
-      const done = getSet().has(articleId);
-      btn.className = done ? 'check-btn done' : 'check-btn';
-      btn.textContent = done ? '✓ この記事を習得済み' : 'この記事を習得済みにする';
-    }
-
-    btn.onclick = function () {
-      const s = getSet();
-      if (s.has(articleId)) s.delete(articleId);
-      else s.add(articleId);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...s]));
-      render();
-    };
-
-    render();
-    wrap.appendChild(btn);
-    missionBox.appendChild(wrap);
   };
 })();
