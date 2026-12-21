@@ -43,8 +43,8 @@
   <main class="container">
 
     <div class="section-head" id="finder" style="margin-top: 24px;">
-      <h2>記事一覧</h2>
-      <span class="section-num">ARTICLES</span>
+      <h2>レベル別ガイド（学習ステップ）</h2>
+      <span class="section-num">LEVELS</span>
     </div>
 
     <div class="smart-progress-panel" id="smart-progress-panel">
@@ -66,18 +66,7 @@
       <div class="latest-list" id="latest-list"></div>
     </div>
 
-    <div class="finder-tabs" id="finder-tabs">
-      <button class="finder-tab active" data-level="all" onclick="filterArticles('all', this)">すべて表示</button>
-      <button class="finder-tab" data-level="lv1" onclick="filterArticles('lv1', this)">Level 1：基礎知識</button>
-      <button class="finder-tab" data-level="lv2" onclick="filterArticles('lv2', this)">Level 2：音の仕組み</button>
-      <button class="finder-tab" data-level="lv3" onclick="filterArticles('lv3', this)">Level 3：コード・スケール</button>
-      <button class="finder-tab" data-level="lv4" onclick="filterArticles('lv4', this)">Level 4：アンサンブル</button>
-      <button class="finder-tab" data-level="lv5" onclick="filterArticles('lv5', this)">Level 5：アレンジ</button>
-      <button class="finder-tab" data-level="goal" onclick="filterArticles('goal', this)">Goal：アドリブ・作曲</button>
-      <button class="finder-tab" data-level="column" onclick="filterArticles('column', this)">読み物コラム</button>
-    </div>
-
-    <div class="article-index-list" id="article-index-list"></div>
+    <div class="level-tile-grid" id="level-tile-grid"></div>
 
     <div class="section-head" id="columns" style="margin-top: 40px;">
       <h2>読み物コラム</h2>
@@ -125,35 +114,11 @@
   <script src="js/piano-dock.js"></script>
   <script>
     const STORAGE_KEY = 'soundhack_done_articles';
-    let currentFilter = 'all';
 
     function getDoneSet() {
       try {
         return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
       } catch (e) { return new Set(); }
-    }
-
-    function updateTabCounts() {
-      const articles = window.SOUNDHACK_ARTICLES || [];
-      const columns = (window.SOUNDHACK_COLUMNS || []).filter(c => c.status === 'published');
-      document.querySelectorAll('#finder-tabs .finder-tab').forEach(btn => {
-        const level = btn.dataset.level;
-        if (!level) return;
-        const count = level === 'all'
-          ? articles.length
-          : level === 'column'
-            ? columns.length
-            : articles.filter(a => a.level === level).length;
-
-        let badge = btn.querySelector('.tab-count');
-        if (!badge) {
-          badge = document.createElement('span');
-          badge.className = 'tab-count';
-          btn.appendChild(badge);
-        }
-        badge.textContent = count;
-        btn.classList.toggle('is-empty', count === 0);
-      });
     }
 
     function renderProgressAndNext(doneSet) {
@@ -194,125 +159,66 @@
       return nextArticle.id;
     }
 
-    function renderArticles(filterLevel) {
-      const container = document.getElementById('article-index-list');
-      const doneSet = getDoneSet();
-      const nextId = renderProgressAndNext(doneSet);
+    function renderLevelTiles() {
+      const container = document.getElementById('level-tile-grid');
+      if (!container) return;
 
-      if (filterLevel === 'column') {
-        const cols = window.SOUNDHACK_COLUMNS || [];
-        const rows = cols.map(c => {
-          if (c.status === 'published' && c.url) {
-            return `
-              <a href="${c.url}" class="index-bridge-row" style="text-decoration:none;">
-                <div class="index-bridge-badge">${c.badge}</div>
-                <div class="index-content">
-                  <span class="index-bridge-meta">${c.levelLabel}</span>
-                  <span class="index-bridge-title">${c.title}</span>
-                  <div class="index-practice">${c.summary}</div>
-                </div>
-                <span class="index-bridge-cta">コラムを読む →</span>
-              </a>
-            `;
-          }
-          return `
-            <div class="index-row" style="cursor:default; opacity:0.65;">
-              <div class="index-step">${c.badge}</div>
-              <div class="index-content">
-                <span class="index-meta">${c.levelLabel}</span>
-                <div class="index-title">${c.title}</div>
-                <div class="index-practice">${c.summary}</div>
-              </div>
-              <span style="font-size:0.76rem; color:var(--ink-muted); white-space:nowrap;">準備中</span>
+      const levels = window.SOUNDHACK_LEVELS || [];
+      const articles = window.SOUNDHACK_ARTICLES || [];
+      const doneSet = getDoneSet();
+      renderProgressAndNext(doneSet);
+
+      container.innerHTML = levels.map(lv => {
+        const lvArticles = articles.filter(a => a.level === lv.id);
+        const total = lvArticles.length;
+        const doneCount = lvArticles.filter(a => doneSet.has(a.id)).length;
+        const percent = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+        const isEmpty = total === 0;
+
+        const catTags = (lv.categories || []).length > 0
+          ? `<div class="level-tile-cats">${lv.categories.map(c => `<span class="level-tile-cat-tag">${c.title}</span>`).join('')}</div>`
+          : '';
+
+        const countBadge = isEmpty
+          ? `<span class="level-tile-count is-upcoming">準備中</span>`
+          : `<span class="level-tile-count">${total}記事</span>`;
+
+        const progressBlock = isEmpty
+          ? `
+            <div class="level-tile-progress-row">
+              <span>順次公開予定</span>
+              <span>—</span>
+            </div>
+          `
+          : `
+            <div class="level-tile-progress-row">
+              <span>進捗：${doneCount} / ${total} 習得済み</span>
+              <span>${percent}%</span>
+            </div>
+            <div class="level-tile-bar" aria-hidden="true">
+              <div class="level-tile-bar-fill" style="width:${percent}%;"></div>
             </div>
           `;
-        }).join('');
-        container.innerHTML = rows + `
-          <a href="columns.html" class="index-row" style="text-decoration:none; justify-content:space-between; display:flex;">
-            <div class="index-title" style="font-size:0.88rem; color:var(--ink-secondary);">読み物コラム専用ページで一覧を見る</div>
-            <span class="index-bridge-cta">columns.html へ →</span>
-          </a>
-        `;
-        return;
-      }
 
-      const items = (window.SOUNDHACK_ARTICLES || []).filter(a => filterLevel === 'all' || a.level === filterLevel);
-
-      if (items.length === 0) {
-        container.innerHTML = '<div class="index-row" style="cursor:default;"><div class="index-step">—</div><div class="index-content"><div class="index-title" style="color:var(--ink-muted);">このレベルの記事は順次公開予定です。</div></div></div>';
-        return;
-      }
-
-      container.innerHTML = items.map(a => {
-        const isDone = doneSet.has(a.id);
-        const isNext = a.id === nextId;
-        const cleanMeta = a.levelLabel;
-        const rowClass = `index-row${isDone ? ' is-done' : ''}${isNext ? ' is-next' : ''}`;
-        const bridgeHtml = (a.id === 'article-14' && (filterLevel === 'all' || filterLevel === 'lv1'))
-          ? `
-            <a href="column-1.html" class="index-bridge-row">
-              <div class="index-bridge-badge">COL 01</div>
-              <div class="index-content">
-                <span class="index-bridge-meta">BRIDGE COLUMN 01 / LEVEL 01 → 02</span>
-                <span class="index-bridge-title">「音を追う耳」から「響きを味わう耳」へ</span>
-                <div class="index-practice">Level 2へ進む前のひと休み：1音ずつ追う体験から、重なりを味わう耳へ</div>
-              </div>
-              <span class="index-bridge-cta">コラムを読む →</span>
-            </a>
-          `
-          : (a.id === 'article-28' && (filterLevel === 'all' || filterLevel === 'lv2'))
-            ? `
-              <a href="column-2.html" class="index-bridge-row">
-                <div class="index-bridge-badge">COL 02</div>
-                <div class="index-content">
-                  <span class="index-bridge-meta">BRIDGE COLUMN 02 / LEVEL 02 → 03</span>
-                  <span class="index-bridge-title">「音の設計図」から「物語を語るコード・スケール」へ</span>
-                  <div class="index-practice">Level 3へ進む前のひと休み：1つの響きから、時間軸で動く感情の物語へ</div>
-                </div>
-                <span class="index-bridge-cta">コラムを読む →</span>
-              </a>
-            `
-            : '';
         return `
-          <div class="${rowClass}" onclick="openArticle(event, '${a.url}')">
-            <div class="index-step">${a.level.toUpperCase().replace('LV', 'LV ')}</div>
-            <div class="index-content">
-              <span class="index-meta">${cleanMeta}</span>
-              <a href="${a.url}" class="index-title">${a.title}</a>
-              <div class="index-practice">${a.practice}</div>
+          <a href="${lv.url}" class="level-tile${isEmpty ? ' is-empty' : ''}">
+            <div>
+              <div class="level-tile-top">
+                <span class="level-tile-step">${lv.step}</span>
+                ${countBadge}
+              </div>
+              <h3 class="level-tile-title">${lv.title}<span class="level-tile-sub">${lv.subtitle}</span></h3>
+              <p class="level-tile-desc">${lv.description}</p>
+              ${catTags}
             </div>
-            <button class="check-btn ${isDone ? 'done' : ''}" onclick="toggleDone(event, '${a.id}')">
-              ${isDone ? '✓ 習得済み' : '未習得'}
-            </button>
-          </div>
-          ${bridgeHtml}
+            <div class="level-tile-footer">
+              ${progressBlock}
+              <div class="level-tile-cta">${isEmpty ? 'レベル概要を見る →' : 'カテゴリ別に記事を見る →'}</div>
+            </div>
+          </a>
         `;
       }).join('');
     }
-
-    window.openArticle = function (event, url) {
-      if (event.target.closest('a, button')) return;
-      window.location.href = url;
-    };
-
-    window.filterArticles = function (level, btn) {
-      currentFilter = level;
-      document.querySelectorAll('.finder-tab').forEach(t => t.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderArticles(level);
-    };
-
-    window.toggleDone = function (event, id) {
-      event.stopPropagation();
-      const doneSet = getDoneSet();
-      if (doneSet.has(id)) {
-        doneSet.delete(id);
-      } else {
-        doneSet.add(id);
-      }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
-      renderArticles(currentFilter);
-    };
 
     function renderBottomColumns() {
       const container = document.getElementById('top-column-list');
@@ -379,10 +285,9 @@
       `).join('');
     }
 
-    updateTabCounts();
     renderLatestArticles();
     renderBottomColumns();
-    renderArticles(currentFilter);
+    renderLevelTiles();
   </script>
 </body>
 </html>

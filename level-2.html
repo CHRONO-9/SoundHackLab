@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 2：音の仕組み | SoundHack Lab</title>
+  <meta name="description" content="SoundHack Lab Level 2（音の仕組み）の記事一覧。音響と音律、度数と響き、スケール・調・五度圏、和音（トライアド）の4カテゴリで整理。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" style="color:var(--ink-primary); font-weight:700;">Articles（記事）</a>
+        <a href="columns.html">Columns（コラム）</a>
+        <a href="lesson.html">Lesson（レッスン）</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="margin-bottom: 28px;">
+    <nav class="level-breadcrumb" aria-label="パンくずリスト">
+      <a href="index.html">トップ（レベル一覧）</a>
+      <span>›</span>
+      <span>LEVEL 02：音の仕組み</span>
+    </nav>
+    <span class="hero-kicker">LEVEL 02 / MECHANISM</span>
+    <h1>音の仕組み — 「なぜそう響くのか」を<br>構造で解き明かす。</h1>
+    <p class="hero-lead">
+      倍音・音律の法則から、度数・スケール・五度圏・トライアドと声部連結まで、音楽の仕組みを4つの役割カテゴリに分けて整理しました。
+    </p>
+  </section>
+
+  <main class="container">
+    <div class="smart-progress-panel" id="level-progress-panel"></div>
+
+    <div id="level-categories-root"></div>
+
+    <div id="level-bridge-root"></div>
+
+    <div class="step-nav" id="level-step-nav" style="margin-top: 36px;"></div>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard（実験用鍵盤）</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜L / W,E,T,Y,U）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js"></script>
+  <script src="js/level-page.js"></script>
+  <script src="js/piano-dock.js"></script>
+  <script>
+    renderLevelPage('lv2');
+  </script>
+</body>
+</html>
