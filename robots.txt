@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chrono-9.github.io/SoundHackLab/sitemap.xml

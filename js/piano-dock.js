@@ -265,6 +265,49 @@
     if (status) {
       status.textContent = 'クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます';
     }
+
+    // Inject shared site footer for compliance & navigation across all pages
+    if (!document.querySelector('.site-footer')) {
+      const footer = document.createElement('footer');
+      footer.className = 'site-footer';
+      footer.innerHTML = `
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4>SoundHack Lab</h4>
+            <p style="margin:0; font-size:0.8rem; line-height:1.7;">
+              図解と音の実験、常設鍵盤で音の「仕組み」を解き明かす実践音楽理論メディア。
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>学習ガイド</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">トップ（目的別コース・カテゴリ）</a></li>
+              <li><a href="rhythm-dojo.html">リズム道場</a></li>
+              <li><a href="columns.html">読み物コラム一覧</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>運営・コンプライアンス</h4>
+            <ul class="footer-links">
+              <li><a href="about.html">当サイトについて（運営者情報）</a></li>
+              <li><a href="privacy.html">プライバシーポリシー</a></li>
+              <li><a href="privacy.html#disclaimer">免責事項・著作権</a></li>
+              <li><a href="privacy.html#pr-policy">広告掲載基準</a></li>
+              <li><a href="contact.html">お問い合わせ窓口</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 SoundHack Lab 編集部. All rights reserved.</span>
+          <span>Practical Music Theory &amp; Sound Experiments</span>
+        </div>
+      `;
+      if (dock && dock.parentNode) {
+        dock.parentNode.insertBefore(footer, dock);
+      } else {
+        document.body.appendChild(footer);
+      }
+    }
   });
 
   // PC Keyboard Polyphonic Support

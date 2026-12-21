@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>お問い合わせ窓口 | SoundHack Lab</title>
+  <meta name="description" content="SoundHack Labへのお問い合わせ窓口。記事内容へのご質問、誤字・リンク切れのご報告、著作権等のご連絡はこちらから。">
+  <link rel="canonical" href="https://chrono-9.github.io/SoundHackLab/contact.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221h">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="rhythm-dojo.html">リズム道場</a>
+        <a href="columns.html">Columns</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" style="color:var(--ink-primary); font-weight:700;">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">CONTACT</span>
+      <h1>お問い合わせ窓口</h1>
+
+      <p>
+        SoundHack Lab をご覧いただき誠にありがとうございます。記事内容に関するご質問、実験ツールの不具合・誤字・リンク切れのご報告、著作権等の権利に関するご連絡は以下のフォームよりお寄せください。
+      </p>
+
+      <div class="contact-card">
+        <div id="contact-form-wrapper">
+          <form id="contact-form">
+            <div class="contact-field">
+              <label for="contact-name" class="contact-label">お名前<span class="contact-req">必須</span></label>
+              <input type="text" id="contact-name" name="お名前" class="contact-input" placeholder="例：山田 太郎" required autocomplete="name">
+            </div>
+
+            <div class="contact-field">
+              <label for="contact-email" class="contact-label">メールアドレス<span class="contact-req">必須</span></label>
+              <input type="email" id="contact-email" name="メールアドレス" class="contact-input" placeholder="例：name@example.com" required autocomplete="email">
+            </div>
+
+            <div class="contact-field">
+              <label for="contact-type" class="contact-label">お問い合わせ種別</label>
+              <select id="contact-type" name="お問い合わせ種別" class="contact-select">
+                <option value="記事内容へのご質問・ご意見">記事内容へのご質問・ご意見</option>
+                <option value="実験ツール・誤字・リンク切れのご報告">実験ツール・誤字・リンク切れのご報告</option>
+                <option value="著作権・権利に関するご連絡">著作権・権利に関するご連絡</option>
+                <option value="その他のお問い合わせ">その他のお問い合わせ</option>
+              </select>
+            </div>
+
+            <div class="contact-field">
+              <label for="contact-message" class="contact-label">お問い合わせ内容<span class="contact-req">必須</span></label>
+              <textarea id="contact-message" name="お問い合わせ内容" rows="5" class="contact-textarea" placeholder="記事名や具体的な内容をご記入ください。" required></textarea>
+            </div>
+
+            <div class="contact-field" style="font-size:0.84rem; color:var(--ink-secondary);">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="contact-consent" required>
+                <span><a href="privacy.html" style="color:var(--accent);">プライバシーポリシー</a>に同意して送信する</span>
+              </label>
+            </div>
+
+            <button type="submit" id="contact-submit-btn" class="minimal-btn accent" style="width:100%; padding:12px;">
+              メッセージを送信する →
+            </button>
+          </form>
+        </div>
+
+        <div id="contact-thanks-card" class="contact-thanks">
+          <h3 style="margin:0 0 8px; color:#15803d;">お問い合わせを受け付けました</h3>
+          <p style="font-size:0.88rem; margin:0 0 14px;">
+            メッセージは運営事務局へ送信されました。内容を確認のうえ、ご入力いただいたメールアドレス宛にご返信いたします。
+          </p>
+          <button type="button" id="contact-btn-reset" class="minimal-btn">別のお問い合わせを送信する</button>
+        </div>
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">運営窓口情報</span>
+        運営：SoundHack Lab 編集部（個人運営）／ 原則24時間以内に初動確認を行っております。
+      </div>
+
+      <div class="step-nav">
+        <a href="index.html">← トップページへ戻る</a>
+        <a href="about.html">当サイトについて →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜L / W,E,T,Y,U）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221h"></script>
+  <script src="js/piano-dock.js?v=20261221h"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var GAS_ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycby_Q7d1rgTFBXfxPgYHrvjVa9BbXyQeP7a9GNdbtp1nP8lYC7GD9hzZMFYBr0EDaXxy/exec';
+      var formWrapper = document.getElementById('contact-form-wrapper');
+      var thanksCard = document.getElementById('contact-thanks-card');
+      var form = document.getElementById('contact-form');
+      var submitBtn = document.getElementById('contact-submit-btn');
+      var resetBtn = document.getElementById('contact-btn-reset');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = '送信中...';
+        var formData = new FormData(form);
+        formData.append('サイト名', 'SoundHack Lab');
+        fetch(GAS_ENDPOINT_URL, { method: 'POST', mode: 'no-cors', body: formData })
+          .then(function () {
+            formWrapper.style.display = 'none';
+            thanksCard.style.display = 'block';
+            form.reset();
+          })
+          .catch(function () {
+            alert('送信時に通信エラーが発生しました。時間をおいて再度お試しください。');
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'メッセージを送信する →';
+          });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          thanksCard.style.display = 'none';
+          formWrapper.style.display = 'block';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
