@@ -369,7 +369,6 @@
       if (resolved.length === 0) return '';
       const cards = resolved.map(item => `
         <a href="${item.url}" class="related-card">
-          <span class="related-card-meta">${item.levelLabel}</span>
           <span class="related-card-title">${item.title}</span>
         </a>
       `).join('');
@@ -390,7 +389,7 @@
         if (prev && prev.url) {
           cards.push(`
             <a href="${prev.url}" class="related-card">
-              <span class="related-card-meta">← 前の記事 · ${prev.levelLabel}</span>
+              <span class="related-card-meta">← 前の記事</span>
               <span class="related-card-title">${prev.title}</span>
             </a>
           `);
@@ -398,7 +397,7 @@
         if (next && next.url) {
           cards.push(`
             <a href="${next.url}" class="related-card">
-              <span class="related-card-meta">次の記事 → · ${next.levelLabel}</span>
+              <span class="related-card-meta">次の記事 →</span>
               <span class="related-card-title">${next.title}</span>
             </a>
           `);
@@ -449,7 +448,7 @@
     const relatedHtml = current ? renderGroup('関連・次に広げる記事（RELATED TOPICS）', current.related) : '';
     const currentLevel = current && current.level ? levels.find(l => l.id === current.level) : null;
     const levelBackLink = currentLevel
-      ? `<a href="${currentLevel.url}">← ${currentLevel.step}：${currentLevel.title}一覧へ</a>`
+      ? `<a href="${currentLevel.url}">← ${currentLevel.title}一覧へ</a>`
       : `<a href="index.html">← 記事一覧（TOP）へ戻る</a>`;
 
     const container = document.createElement('div');
@@ -460,7 +459,7 @@
       ${relatedHtml}
       <div class="related-footer-links">
         ${levelBackLink}
-        <a href="index.html">トップ（レベル一覧）</a>
+        <a href="index.html">トップページ</a>
         <a href="columns.html">読み物コラム一覧 →</a>
       </div>
     `;

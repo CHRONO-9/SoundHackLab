@@ -8,7 +8,6 @@
       <div class="article-tile" onclick="openTileArticle(event, '${article.url}')">
         <div>
           <div class="article-tile-meta-row">
-            <span class="article-tile-kicker">${article.levelLabel}</span>
             <span class="article-tile-step">${stepLabel}</span>
           </div>
           <a href="${article.url}" class="article-tile-title">${article.title}</a>
@@ -42,8 +41,8 @@
       if (lvArticles.length === 0) {
         categoriesRoot.innerHTML = `
           <div class="level-empty-box">
-            <strong>${level.step}：${level.title}</strong> の記事は順次公開予定です。<br>
-            基礎知識（Level 1）や音の仕組み（Level 2）の記事を学びながらお待ちください。
+            <strong>${level.title}</strong> の記事は順次公開予定です。<br>
+            基礎知識や音の仕組みの記事を学びながらお待ちください。
           </div>
         `;
       } else {
@@ -119,11 +118,11 @@
       const prevLevel = levelIndex > 0 ? levels[levelIndex - 1] : null;
       const nextLevel = levelIndex >= 0 && levelIndex < levels.length - 1 ? levels[levelIndex + 1] : null;
       const prevLink = prevLevel
-        ? `<a href="${prevLevel.url}">← ${prevLevel.step}：${prevLevel.title}</a>`
-        : `<a href="index.html">← トップページ（レベル一覧）へ戻る</a>`;
+        ? `<a href="${prevLevel.url}">← ${prevLevel.title}</a>`
+        : `<a href="index.html">← トップページへ戻る</a>`;
       const nextLink = nextLevel
-        ? `<a href="${nextLevel.url}">${nextLevel.step}：${nextLevel.title} →</a>`
-        : `<a href="index.html">トップページ（レベル一覧）へ戻る →</a>`;
+        ? `<a href="${nextLevel.url}">${nextLevel.title} →</a>`
+        : `<a href="index.html">トップページへ戻る →</a>`;
       navRoot.innerHTML = `${prevLink}${nextLink}`;
     }
   };

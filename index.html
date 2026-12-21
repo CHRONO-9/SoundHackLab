@@ -43,8 +43,8 @@
   <main class="container">
 
     <div class="section-head" id="finder" style="margin-top: 24px;">
-      <h2>レベル別ガイド（学習ステップ）</h2>
-      <span class="section-num">LEVELS</span>
+      <h2>カテゴリ別ガイド</h2>
+      <span class="section-num">CATEGORIES</span>
     </div>
 
     <div class="latest-panel" id="latest-panel">
@@ -126,15 +126,14 @@
           <a href="${lv.url}" class="level-tile${isEmpty ? ' is-empty' : ''}">
             <div>
               <div class="level-tile-top">
-                <span class="level-tile-step">${lv.step}</span>
+                <h3 class="level-tile-title" style="margin:0;">${lv.title}</h3>
                 ${countBadge}
               </div>
-              <h3 class="level-tile-title">${lv.title}<span class="level-tile-sub">${lv.subtitle}</span></h3>
-              <p class="level-tile-desc">${lv.description}</p>
+              <p class="level-tile-desc" style="margin-top:8px;">${lv.description}</p>
               ${catTags}
             </div>
             <div class="level-tile-footer">
-              <div class="level-tile-cta">${isEmpty ? 'レベル概要を見る →' : 'カテゴリ別に記事を見る →'}</div>
+              <div class="level-tile-cta">${isEmpty ? '概要を見る →' : 'カテゴリ別に記事を見る →'}</div>
             </div>
           </a>
         `;
@@ -190,7 +189,7 @@
         }] : []),
         ...articles.slice(0, 2).map(a => ({
           url: a.url,
-          badge: `NEW · ${a.level.toUpperCase()}`,
+          badge: 'NEW',
           title: a.title
         }))
       ];
