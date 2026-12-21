@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>初めてのオリジナル曲・完成ガイド — 音量バランス調整（ミックス基礎）と書き出し | SoundHack Lab</title>
+  <meta name="description" content="打ち込んだ曲をプロっぽく仕上げる最終ステップ。音量バランス（フェーダー）と左右の広がり（パンニング）、音割れを防いでWAV/MP3に書き出す方法を実験付きで解説します。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">アドリブ・作曲 / 1曲の構成と仕上げ</span>
+      <h1>初めてのオリジナル曲・完成ガイド — 音量バランス調整（ミックス基礎）と書き出し</h1>
+
+      <p>
+        イントロからアウトロまで一通り音を並べられたら、いよいよ最後の仕上げです！すべての楽器を打ち込んだだけの状態は、まだ音が団子になって聴こえづらいことがあります。ここで<strong>「ミックス（音量と左右の整理）」</strong>を行うと、同じメロディでも見違えるほどクリアでプロらしい1曲に変わります。
+      </p>
+
+      <h2 class="section-sub">1. 初心者でも失敗しない「ミックス基礎」3つのルール</h2>
+      <ul>
+        <li><strong>① 音量バランス（引き算の法則）：</strong>すべての楽器を最大音量にしてはいけません。<strong>主役（メロディ）と土台（キック・ベース）を基準</strong>にして、コード伴奏やハイハットを少しだけ小さく下げると、主役がくっきり浮かび上がります。</li>
+        <li><strong>② 左右の配置（パンニング）：</strong>すべての音をど真ん中に集めると音がぶつかります。<strong>キック・ベース・主役メロディは真ん中（Center）</strong>に置き、<strong>ピアノ伴奏やギター・ハイハットは少し左（L）や右（R）</strong>に振ると、立体的な空間が生まれます。</li>
+        <li><strong>③ 音割れ防止と書き出し（エクスポート）：</strong>再生メーターが赤色（0dBオーバー：音割れ＝クリッピングの限界ライン）にならないように全体の音量を少し余裕を持たせて調整し、最後に <strong>WAV</strong>（高音質）または <strong>MP3</strong>（共有用）ファイルとして1本のオーディオに書き出せば完成です！</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 185" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <text x="16" y="22" font-size="11" font-weight="700" fill="#18181b">ステレオ空間の配置マップ（L：左 / Center：中央 / R：右）</text>
+          <rect x="20" y="34" width="560" height="136" rx="8" fill="#fafafa" stroke="#e4e4e7"/>
+          <line x1="300" y1="34" x2="300" y2="170" stroke="#d4d4d8" stroke-dasharray="3,3"/>
+          <text x="44" y="54" font-size="10" font-weight="700" fill="#71717a">L（左）</text>
+          <text x="300" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#18181b">Center（中央）</text>
+          <text x="556" y="54" text-anchor="end" font-size="10" font-weight="700" fill="#71717a">R（右）</text>
+
+          <!-- Center items -->
+          <rect x="235" y="64" width="130" height="26" rx="4" fill="#b45309"/>
+          <text x="300" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">主役メロディ（大）</text>
+          <rect x="245" y="98" width="110" height="24" rx="4" fill="#18181b"/>
+          <text x="300" y="114" text-anchor="middle" font-size="10" fill="#fff">ベース（中〜大）</text>
+          <rect x="245" y="130" width="110" height="24" rx="4" fill="#18181b"/>
+          <text x="300" y="146" text-anchor="middle" font-size="10" fill="#fff">キック（中〜大）</text>
+
+          <!-- Left & Right items -->
+          <rect x="52" y="86" width="136" height="26" rx="4" fill="#52525b"/>
+          <text x="120" y="103" text-anchor="middle" font-size="10" fill="#fff">ピアノ伴奏（少し左・小）</text>
+          <rect x="412" y="86" width="136" height="26" rx="4" fill="#52525b"/>
+          <text x="480" y="103" text-anchor="middle" font-size="10" fill="#fff">ハイハット／刻み（少し右・小）</text>
+        </svg>
+        <div class="diagram-caption">図：中央に「主役と低音」、左右に「伴奏」を分けて立体感を出す基本配置</div>
+      </div>
+
+      <div class="exp-panel">
+        <span class="exp-label">ミックス前（団子状態）とミックス後（整理後）を聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playMixDemo(false)">調整前（全部最大・全部真ん中）</button>
+          <button class="minimal-btn accent" onclick="playMixDemo(true)">調整後（音量バランス＋左右パン整理）</button>
+          <button class="minimal-btn" onclick="window.stopAllAudio()">■ 停止</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ（コース修了ミッション）：</strong><br>
+        「調整前」と「調整後」を聴き比べ、伴奏を少し下げて左右に振るだけでメロディがどれだけ聴きやすくなるか体験してください。ここまで学んだ知識を使えば、あなたも今日からオリジナル曲を1曲書き出して世界に届けることができます。おめでとうございます！
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 「小さな音」で聴き直すとバランスが見える</span>
+        ミックスの最後にスピーカーやイヤホンの音量をぐっと小さくして聴いてみてください。小さな音にしたときに「メロディとリズムがちゃんと聴こえて、伴奏が邪魔していない」状態になっていれば、どんなスマホやイヤホンで聴いてもバランスの良い仕上がりになっています。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221"></script>
+  <script src="js/piano-dock.js?v=20261221"></script>
+  <script>
+    initArticleProgress('article-65');
+
+    let mixTimer = null;
+    window.registerStopHook(() => {
+      if (mixTimer) {
+        clearInterval(mixTimer);
+        mixTimer = null;
+      }
+    });
+
+    function connectPanned(ctx, node, panVal) {
+      if (typeof ctx.createStereoPanner === 'function') {
+        const p = ctx.createStereoPanner();
+        p.pan.setValueAtTime(panVal, ctx.currentTime);
+        node.connect(p);
+        p.connect(ctx.destination);
+      } else {
+        node.connect(ctx.destination);
+      }
+    }
+
+    function trigMixNote(ctx, freq, t, dur, gainVal, type, panVal) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(gainVal, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g);
+      connectPanned(ctx, g, panVal);
+      o.start(t);
+      o.stop(t + dur + 0.02);
+    }
+
+    function playMixDemo(isMixed) {
+      window.stopAllAudio();
+      const ctx = window.getSharedAudioCtx();
+      const status = document.getElementById('dock-status');
+      if (status) {
+        status.textContent = isMixed
+          ? '調整後再生中：伴奏を左右(L/R)に少し逃がし、中央のメロディとベースを際立たせています'
+          : '調整前再生中：すべて同じ音量・すべて中央で音がぶつかっています';
+      }
+
+      const chords = [
+        [261.63, 329.63, 392.00], // C
+        [196.00, 246.94, 293.66]  // G
+      ];
+      const bass = [65.41, 49.00];
+      const melody = [523.25, null, 659.26, 783.99, 659.26, null, 587.33, 523.25, 587.33, null, 659.26, 587.33, 523.25, null, null, null];
+
+      let step = 0;
+      const stepMs = 230;
+
+      function tick() {
+        if (step >= 16) {
+          clearInterval(mixTimer);
+          mixTimer = null;
+          if (status) status.textContent = '再生終了（調整前と調整後を聴き比べてみましょう）';
+          return;
+        }
+        const t = ctx.currentTime + 0.02;
+        const barIdx = Math.floor(step / 8);
+        const sub = step % 8;
+
+        // Backing chord (pan left & right slightly if mixed, loud center if unmixed)
+        if (sub % 2 === 0) {
+          const backGain = isMixed ? 0.05 : 0.14;
+          const backPan = isMixed ? -0.55 : 0;
+          chords[barIdx].forEach(f => trigMixNote(ctx, f, t, 0.35, backGain, 'sawtooth', backPan));
+        }
+
+        // Bass (center)
+        if (sub % 2 === 0) {
+          trigMixNote(ctx, bass[barIdx], t, 0.35, isMixed ? 0.22 : 0.18, 'sine', 0);
+        }
+
+        // Melody (center, clear)
+        const m = melody[step];
+        if (m) {
+          trigMixNote(ctx, m, t, 0.38, isMixed ? 0.22 : 0.13, 'triangle', 0);
+        }
+
+        // High sparkle / rhythm accent (pan right if mixed)
+        if (sub % 2 === 1) {
+          trigMixNote(ctx, 1046.50, t, 0.12, isMixed ? 0.04 : 0.12, 'sine', isMixed ? 0.6 : 0);
+        }
+
+        step++;
+      }
+
+      tick();
+      mixTimer = setInterval(tick, stepMs);
+    }
+  </script>
+</body>
+</html>

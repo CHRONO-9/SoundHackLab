@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>伴奏パターンの引き出し — 白玉コードから「刻み」と「アルペジオ」へ | SoundHack Lab</title>
+  <meta name="description" content="同じコード進行でも伴奏の弾き方を変えるだけでAメロとサビの差が作れます。白玉コード・刻み・アルペジオの3つの引き出しをWeb Audio実験で体感しましょう。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">アレンジ / コード伴奏とアレンジパターン</span>
+      <h1>伴奏パターンの引き出し — 白玉コードから「刻み」と「アルペジオ」へ</h1>
+
+      <p>
+        曲のメロディとベースが決まったら、その間を埋めるピアノやギターなどの<strong>コード伴奏</strong>を作ります。でも、最初から最後までずっと同じ「ジャーン」という伸ばし方だと、少し単調に聴こえてしまいますよね。コードを変えなくても、<strong>「弾き方（伴奏パターン）」を3つ持つだけ</strong>で曲に豊かな表情が生まれます。
+      </p>
+
+      <h2 class="section-sub">1. 伴奏の3大パターン</h2>
+      <ul>
+        <li><strong>① 白玉（しらたま）コード：</strong>和音を「ジャーン」と1小節そのまま伸ばす弾き方（楽譜で丸く白い音符＝全音符・二分音符を使うことからこう呼ばれます）。静かなAメロやバラードに最適です。</li>
+        <li><strong>② 刻み（リズミック・バッキング）：</strong>同じ和音を「ジャン・ジャン・ジャン・ジャン」と等間隔で刻む弾き方。サビの盛り上がりや元気な曲にぴったりです。</li>
+        <li><strong>③ アルペジオ（分散和音）：</strong>和音の3音（ド・ミ・ソ）を同時に押さず、「ド → ミ → ソ → ミ」のように1音ずつ順番に鳴らす弾き方。切なさや広がり、おしゃれな雰囲気が出ます。</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 185" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <!-- Shiratama -->
+          <text x="16" y="22" font-size="11" font-weight="700" fill="#18181b">① 白玉コード（1小節ジャーンと伸ばす：静か・広い）</text>
+          <g transform="translate(16,30)">
+            <rect x="0" y="0" width="568" height="32" fill="#fafafa" stroke="#e4e4e7"/>
+            <rect x="8" y="5" width="552" height="6" rx="2" fill="#52525b"/>
+            <rect x="8" y="13" width="552" height="6" rx="2" fill="#52525b"/>
+            <rect x="8" y="21" width="552" height="6" rx="2" fill="#52525b"/>
+          </g>
+
+          <!-- Kizami -->
+          <text x="16" y="82" font-size="11" font-weight="700" fill="#18181b">② 刻みバッキング（等間隔で刻む：力強い・サビ向き）</text>
+          <g transform="translate(16,90)">
+            <rect x="0" y="0" width="568" height="32" fill="#fafafa" stroke="#e4e4e7"/>
+            <g fill="#18181b">
+              <rect x="8" y="5" width="56" height="6" rx="2"/><rect x="8" y="13" width="56" height="6" rx="2"/><rect x="8" y="21" width="56" height="6" rx="2"/>
+              <rect x="78" y="5" width="56" height="6" rx="2"/><rect x="78" y="13" width="56" height="6" rx="2"/><rect x="78" y="21" width="56" height="6" rx="2"/>
+              <rect x="148" y="5" width="56" height="6" rx="2"/><rect x="148" y="13" width="56" height="6" rx="2"/><rect x="148" y="21" width="56" height="6" rx="2"/>
+              <rect x="218" y="5" width="56" height="6" rx="2"/><rect x="218" y="13" width="56" height="6" rx="2"/><rect x="218" y="21" width="56" height="6" rx="2"/>
+              <rect x="288" y="5" width="56" height="6" rx="2"/><rect x="288" y="13" width="56" height="6" rx="2"/><rect x="288" y="21" width="56" height="6" rx="2"/>
+              <rect x="358" y="5" width="56" height="6" rx="2"/><rect x="358" y="13" width="56" height="6" rx="2"/><rect x="358" y="21" width="56" height="6" rx="2"/>
+              <rect x="428" y="5" width="56" height="6" rx="2"/><rect x="428" y="13" width="56" height="6" rx="2"/><rect x="428" y="21" width="56" height="6" rx="2"/>
+              <rect x="498" y="5" width="56" height="6" rx="2"/><rect x="498" y="13" width="56" height="6" rx="2"/><rect x="498" y="21" width="56" height="6" rx="2"/>
+            </g>
+          </g>
+
+          <!-- Arpeggio -->
+          <text x="16" y="142" font-size="11" font-weight="700" fill="#b45309">③ アルペジオ（1音ずつバラして並べる：繊細・流れが生まれる）</text>
+          <g transform="translate(16,150)">
+            <rect x="0" y="0" width="568" height="32" fill="#fafafa" stroke="#e4e4e7"/>
+            <rect x="8" y="21" width="56" height="6" rx="2" fill="#b45309"/>
+            <rect x="78" y="13" width="56" height="6" rx="2" fill="#b45309"/>
+            <rect x="148" y="5" width="56" height="6" rx="2" fill="#b45309"/>
+            <rect x="218" y="13" width="56" height="6" rx="2" fill="#b45309"/>
+            <rect x="288" y="21" width="56" height="6" rx="2" fill="#b45309"/>
+            <rect x="358" y="13" width="56" height="6" rx="2" fill="#b45309"/>
+            <rect x="428" y="5" width="56" height="6" rx="2" fill="#b45309"/>
+            <rect x="498" y="13" width="56" height="6" rx="2" fill="#b45309"/>
+          </g>
+        </svg>
+        <div class="diagram-caption">図：同じCコード（ド・ミ・ソ）の「白玉・刻み・アルペジオ」ピアノロール比較</div>
+      </div>
+
+      <div class="exp-panel">
+        <span class="exp-label">同じコード進行（C→G→Am→F）で伴奏パターンを聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playBacking('pad')">① 白玉コード（静かなAメロ向き）</button>
+          <button class="minimal-btn" onclick="playBacking('kizami')">② 8分刻み（盛り上がるサビ向き）</button>
+          <button class="minimal-btn accent" onclick="playBacking('arp')">③ アルペジオ（切なさ・流れ）</button>
+          <button class="minimal-btn" onclick="window.stopAllAudio()">■ 停止</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        画面下の「開く」ボタンを押して鍵盤を開き、<code>A + D + G</code>（ド・ミ・ソ）を同時に押す「白玉」と、<code>A → D → G → D</code> と順番に押す「アルペジオ」の両方を弾き比べてみましょう。同じ3つの音なのに雰囲気がガラッと変わるのを体感できたら合格です。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 「Aメロはアルペジオ、サビは刻み」の黄金ルール</span>
+        プロのJ-POPやアニソンでも、Aメロではピアノのアルペジオや白玉で空間を広く保ち、サビに入った瞬間に「ジャン・ジャン・ジャン・ジャン」と刻み伴奏に切り替える手法が定番です。伴奏の「密度」を変えるだけで、同じコード進行でも劇的な盛り上がりを作れます。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221"></script>
+  <script src="js/piano-dock.js?v=20261221"></script>
+  <script>
+    initArticleProgress('article-62');
+
+    let backTimer = null;
+    window.registerStopHook(() => {
+      if (backTimer) {
+        clearInterval(backTimer);
+        backTimer = null;
+      }
+    });
+
+    function playBackingNote(ctx, freq, t, dur, gainVal) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(gainVal, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t);
+      o.stop(t + dur + 0.02);
+    }
+
+    function playBacking(mode) {
+      window.stopAllAudio();
+      const ctx = window.getSharedAudioCtx();
+      const status = document.getElementById('dock-status');
+      const labels = {
+        pad: '白玉コード再生中（C→G→Am→F）：ゆったりとした空間',
+        kizami: '8分刻み再生中（C→G→Am→F）：前へ進むエネルギー',
+        arp: 'アルペジオ再生中（C→G→Am→F）：1音ずつ広がる美しい流れ'
+      };
+      if (status) status.textContent = labels[mode];
+
+      const chords = [
+        [261.63, 329.63, 392.00], // C
+        [246.94, 293.66, 392.00], // G (smooth voicing)
+        [220.00, 261.63, 329.63], // Am
+        [220.00, 261.63, 349.23]  // F
+      ];
+      const arpOrder = [0, 1, 2, 1, 0, 1, 2, 1];
+      let step = 0;
+      const stepMs = 230;
+
+      function tick() {
+        if (step >= 32) {
+          clearInterval(backTimer);
+          backTimer = null;
+          if (status) status.textContent = '再生終了（白玉・刻み・アルペジオを聴き比べてみましょう）';
+          return;
+        }
+        const t = ctx.currentTime + 0.02;
+        const barIdx = Math.floor(step / 8);
+        const sub = step % 8;
+        const chord = chords[barIdx];
+
+        if (mode === 'pad') {
+          if (sub === 0) chord.forEach(f => playBackingNote(ctx, f, t, 1.75, 0.09));
+        } else if (mode === 'kizami') {
+          chord.forEach(f => playBackingNote(ctx, f, t, 0.19, 0.08));
+        } else if (mode === 'arp') {
+          const noteFreq = chord[arpOrder[sub]];
+          playBackingNote(ctx, noteFreq, t, 0.42, 0.15);
+        }
+        step++;
+      }
+
+      tick();
+      backTimer = setInterval(tick, stepMs);
+    }
+  </script>
+</body>
+</html>

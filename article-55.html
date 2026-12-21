@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>無料ツールで音を並べてみよう — 打ち込み（MIDI）とリズム・音程の作り方 | SoundHack Lab</title>
+  <meta name="description" content="無料ツールでも始められる「打ち込み（MIDI）」の仕組みを解説。画面上のミニ・ピアノロールのマス目をクリックして、4拍のメロディを自分で並べて鳴らせる実験付き。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221">
+  <style>
+    .mini-pr-wrap {
+      margin-top: 14px;
+      overflow-x: auto;
+    }
+    .mini-pr-table {
+      width: 100%;
+      min-width: 440px;
+      border-collapse: collapse;
+      user-select: none;
+    }
+    .mini-pr-table th,
+    .mini-pr-table td {
+      border: 1px solid #e4e4e7;
+      text-align: center;
+      padding: 0;
+    }
+    .mini-pr-head {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #52525b;
+      background: #f4f4f5;
+      height: 26px;
+    }
+    .mini-pr-beat-start {
+      border-left: 2px solid #a1a1aa !important;
+    }
+    .mini-pr-pitch {
+      width: 66px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #18181b;
+      background: #fafafa;
+      padding: 4px 6px !important;
+      white-space: nowrap;
+    }
+    .mini-pr-cell {
+      height: 30px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .mini-pr-cell:hover {
+      background: #fef3c7;
+    }
+    .mini-pr-cell.active {
+      background: #d97706;
+      box-shadow: inset 0 0 0 2px #ffffff;
+    }
+    .mini-pr-cell.playing {
+      outline: 2px solid #18181b;
+      outline-offset: -2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">アドリブ・作曲 / ゼロからの作曲入門</span>
+      <h1>無料ツールで音を並べてみよう — 打ち込み（MIDI）とリズム・音程の作り方</h1>
+
+      <p>
+        作曲を始めるとき、高価なソフトをいきなり買う必要はありません。ブラウザだけで動く無料ツール（Chrome Music Lab、Soundtrap、BandLab など）や、スマホ・Macに最初から入っている GarageBand などを使えば、今日から0円で音を並べて曲を作ることができます。
+      </p>
+
+      <h2 class="section-sub">1. 「打ち込み（MIDI）」の正体は、音の設計図</h2>
+      <p>
+        パソコンやアプリで音を並べる作業を、音楽の世界では<strong>打ち込み（MIDI入力）</strong>と呼びます。MIDI（ミディ）は録音された音声データではなく、<strong>「どの高さの音を・いつ・どれくらいの長さで鳴らすか」</strong>を記録した設計図のデータです。設計図なので、後から音程を1つずらしたり、音色をピアノからギターに変えたりすることが何度でもやり直せます。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 175" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <rect x="20" y="16" width="560" height="142" rx="12" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.2"/>
+          <text x="40" y="42" font-size="11.5" font-weight="700" fill="#18181b">MIDIブロックが持っている3つの情報</text>
+
+          <!-- Vertical axis -->
+          <line x1="78" y1="58" x2="78" y2="132" stroke="#52525b" stroke-width="1.5"/>
+          <text x="46" y="98" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">高さ</text>
+          <text x="46" y="112" font-size="9.5" text-anchor="middle" fill="#71717a">(音程)</text>
+
+          <!-- Horizontal axis -->
+          <line x1="78" y1="132" x2="540" y2="132" stroke="#52525b" stroke-width="1.5"/>
+          <text x="160" y="148" font-size="10" fill="#52525b">1拍目</text>
+          <text x="275" y="148" font-size="10" fill="#52525b">2拍目</text>
+          <text x="390" y="148" font-size="10" fill="#52525b">3拍目</text>
+          <text x="495" y="148" font-size="10" fill="#52525b">4拍目</text>
+
+          <!-- Block -->
+          <rect x="160" y="76" width="150" height="26" rx="5" fill="#d97706"/>
+          <text x="235" y="93" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">鳴らす場所と長さ（ブロック幅）</text>
+
+          <!-- Annotations -->
+          <line x1="160" y1="106" x2="160" y2="128" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <text x="160" y="68" font-size="10" font-weight="700" fill="#18181b">① いつ鳴らすか（左端）</text>
+          <text x="330" y="93" font-size="10" font-weight="700" fill="#0369a1">② 長さ＝横幅</text>
+        </svg>
+        <div class="diagram-caption">図：ピアノロールの1つのマス・ブロックが表す「音程・タイミング・長さ」</div>
+      </div>
+
+      <h2 class="section-sub">2. このページで「ミニ・ピアノロール」を体験してみよう</h2>
+      <p>
+        実際にマス目をクリックして音を並べる感覚を、ここで体験してみましょう。下の表は、左が音の高さ（どのマスを押しても綺麗に響きやすい<strong>ド・レ・ミ・ソ・ラ・高いド</strong>の6音）、横が<strong>4拍（1拍を半分ずつ分けた8マス）</strong>になっています。マス目をクリックしてオレンジ色にし、「再生する」を押してみてください。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">ミニ・ピアノロール実験（4拍 × 6音）</span>
+        <div class="btn-row">
+          <button class="minimal-btn accent" onclick="playMiniRoll()">▶ 並べた音を再生する</button>
+          <button class="minimal-btn" onclick="loadSamplePattern()">サンプルパターンを読み込む</button>
+          <button class="minimal-btn" onclick="clearMiniRoll()">すべて消す（クリア）</button>
+        </div>
+
+        <div class="mini-pr-wrap">
+          <table class="mini-pr-table" id="mini-pr-table" aria-label="ミニ・ピアノロール">
+            <thead>
+              <tr>
+                <th class="mini-pr-head">音程 ＼ 拍</th>
+                <th class="mini-pr-head mini-pr-beat-start">1拍</th>
+                <th class="mini-pr-head">裏</th>
+                <th class="mini-pr-head mini-pr-beat-start">2拍</th>
+                <th class="mini-pr-head">裏</th>
+                <th class="mini-pr-head mini-pr-beat-start">3拍</th>
+                <th class="mini-pr-head">裏</th>
+                <th class="mini-pr-head mini-pr-beat-start">4拍</th>
+                <th class="mini-pr-head">裏</th>
+              </tr>
+            </thead>
+            <tbody id="mini-pr-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        まず初期状態のサンプルを「▶ 並べた音を再生する」で聴いてみてください。その後、「すべて消す」を押してから、自分の好きなように4〜6個のマス目をクリックしてオリジナルの4拍フレーズを作り、再生して確かめられたら合格です。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 世界共通の設計図「MIDI」は日本とアメリカの協力から生まれた</span>
+        1983年、それまでメーカーごとにバラバラだった電子楽器同士をつなぐために、日本の楽器メーカー（ローランドやヤマハなど）とアメリカのメーカーが協力して「MIDI」という共通ルールを作りました。このルールが40年以上経った今も使われているおかげで、無料アプリで作った設計図をプロ用のソフトにそのまま持ち込むこともできるのです。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221"></script>
+  <script src="js/piano-dock.js?v=20261221"></script>
+  <script>
+    initArticleProgress('article-55');
+
+    const PR_ROWS = [
+      { label: '高いド (C5)', freq: 523.25 },
+      { label: 'ラ (A4)', freq: 440.00 },
+      { label: 'ソ (G4)', freq: 392.00 },
+      { label: 'ミ (E4)', freq: 329.63 },
+      { label: 'レ (D4)', freq: 293.66 },
+      { label: 'ド (C4)', freq: 261.63 }
+    ];
+    const PR_COLS = 8;
+    const grid = PR_ROWS.map(() => Array(PR_COLS).fill(false));
+    let rollTimers = [];
+
+    if (window.registerStopHook) {
+      window.registerStopHook(() => {
+        rollTimers.forEach(t => clearTimeout(t));
+        rollTimers = [];
+        document.querySelectorAll('.mini-pr-cell.playing').forEach(el => el.classList.remove('playing'));
+      });
+    }
+
+    function renderGrid() {
+      const tbody = document.getElementById('mini-pr-body');
+      tbody.innerHTML = '';
+      PR_ROWS.forEach((row, rIdx) => {
+        const tr = document.createElement('tr');
+        const th = document.createElement('td');
+        th.className = 'mini-pr-pitch';
+        th.textContent = row.label;
+        tr.appendChild(th);
+
+        for (let cIdx = 0; cIdx < PR_COLS; cIdx++) {
+          const td = document.createElement('td');
+          td.className = 'mini-pr-cell' + (cIdx % 2 === 0 ? ' mini-pr-beat-start' : '') + (grid[rIdx][cIdx] ? ' active' : '');
+          td.dataset.row = rIdx;
+          td.dataset.col = cIdx;
+          td.onclick = () => {
+            grid[rIdx][cIdx] = !grid[rIdx][cIdx];
+            td.classList.toggle('active', grid[rIdx][cIdx]);
+            if (grid[rIdx][cIdx] && window.playCustomTone) {
+              window.playCustomTone(row.freq, 0.35);
+            }
+          };
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      });
+    }
+
+    function loadSamplePattern() {
+      window.stopAllAudio();
+      for (let r = 0; r < PR_ROWS.length; r++) {
+        for (let c = 0; c < PR_COLS; c++) grid[r][c] = false;
+      }
+      // Sample: ド → ミ → ソ → ラ → 高いド → ソ
+      grid[5][0] = true; // C4 on 1
+      grid[3][2] = true; // E4 on 2
+      grid[2][3] = true; // G4 on 2-and
+      grid[1][4] = true; // A4 on 3
+      grid[0][6] = true; // C5 on 4
+      grid[2][7] = true; // G4 on 4-and
+      renderGrid();
+      const status = document.getElementById('dock-status');
+      if (status) status.textContent = 'サンプルパターンを読み込みました。「▶ 並べた音を再生する」を押してみましょう';
+    }
+
+    function clearMiniRoll() {
+      window.stopAllAudio();
+      for (let r = 0; r < PR_ROWS.length; r++) {
+        for (let c = 0; c < PR_COLS; c++) grid[r][c] = false;
+      }
+      renderGrid();
+      const status = document.getElementById('dock-status');
+      if (status) status.textContent = 'マス目をクリアしました。好きな場所をクリックして音を置いてみてください';
+    }
+
+    function playMiniRoll() {
+      window.stopAllAudio();
+      const stepMs = 280;
+      const status = document.getElementById('dock-status');
+      if (status) status.textContent = 'ミニ・ピアノロールを再生中…';
+
+      for (let c = 0; c < PR_COLS; c++) {
+        const tid = setTimeout(() => {
+          document.querySelectorAll('.mini-pr-cell.playing').forEach(el => el.classList.remove('playing'));
+          document.querySelectorAll(`.mini-pr-cell[data-col="${c}"]`).forEach(el => el.classList.add('playing'));
+          PR_ROWS.forEach((row, r) => {
+            if (grid[r][c] && window.playCustomTone) {
+              window.playCustomTone(row.freq, 0.42);
+            }
+          });
+        }, c * stepMs);
+        rollTimers.push(tid);
+      }
+
+      const endTid = setTimeout(() => {
+        document.querySelectorAll('.mini-pr-cell.playing').forEach(el => el.classList.remove('playing'));
+        if (status) status.textContent = '再生完了：マス目を入れ替えて何度でも試せます';
+      }, PR_COLS * stepMs + 150);
+      rollTimers.push(endTid);
+    }
+
+    loadSamplePattern();
+  </script>
+</body>
+</html>

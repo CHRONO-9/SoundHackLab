@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>楽器が弾けなくても作曲できる理由 — 鼻歌と「ピアノロール（鍵盤）」で作る3要素 | SoundHack Lab</title>
+  <meta name="description" content="楽譜が読めなくても、楽器が一切弾けなくても作曲は始められます。現代の作曲の正体である「ピアノロール」と、曲を構成する3要素（リズム・コード・メロディ）の仕組みを実験で体感します。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">アドリブ・作曲 / ゼロからの作曲入門</span>
+      <h1>楽器が弾けなくても作曲できる理由 — 鼻歌と「ピアノロール（鍵盤）」で作る3要素</h1>
+
+      <p>
+        「作曲してみたいけれど、ピアノもギターも弾けないし、楽譜も読めない……」そう思って諦めていませんか？ 実は現代の作曲は、楽器をリアルタイムで演奏する技術がなくても、パソコンやスマホの画面上に<strong>「音のブロック」を並べるだけ</strong>で誰でも形にすることができます。
+      </p>
+
+      <h2 class="section-sub">1. 現代の作曲は「演奏」ではなく「ブロックの設計」</h2>
+      <p>
+        今の作曲ソフトや無料Webツールでは、五線譜の代わりに<strong>ピアノロール（Piano Roll）</strong>と呼ばれる画面を使います。これは、左側に縦向きに並んだ鍵盤があり、右側のマス目に「鳴らしたい音の高さ・タイミング・長さ」を四角いブロックとして置いていく仕組みです。
+      </p>
+      <p>
+        指が速く動かなくても、正しい場所にブロックを置けば、コンピュータがプロと同じ正確なリズムと音程で代わりに演奏してくれます。思い浮かんだ鼻歌をそのままブロックに置き換えていくだけなので、楽器経験はゼロでもまったく問題ありません。
+      </p>
+
+      <h2 class="section-sub">2. 曲をつくる「3つの要素」を知る</h2>
+      <p>
+        どんなジャンルの曲も、分解してみると次の<strong>3つの要素</strong>が重なり合ってできています。
+      </p>
+      <ul>
+        <li><strong>① リズム（時間の土台）</strong>：ドラムや手拍子など、曲のテンポとノリを作る骨組み。</li>
+        <li><strong>② コード（雰囲気・色）</strong>：複数の音を同時に鳴らし、明るい・切ないなどの感情の背景を作る和音。</li>
+        <li><strong>③ メロディ（歌う主役）</strong>：鼻歌で口ずさめる、曲の中で一番目立つ1本の音の線。</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 220" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <rect x="20" y="16" width="560" height="186" rx="12" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.2"/>
+          <text x="36" y="38" font-size="11" font-weight="700" fill="#52525b">ピアノロールのイメージ（縦＝音の高さ ／ 横＝時間の流れ）</text>
+
+          <!-- Grid background -->
+          <rect x="90" y="50" width="470" height="136" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/>
+          <line x1="207" y1="50" x2="207" y2="186" stroke="#e4e4e7" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="325" y1="50" x2="325" y2="186" stroke="#e4e4e7" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="442" y1="50" x2="442" y2="186" stroke="#e4e4e7" stroke-width="1" stroke-dasharray="3,3"/>
+
+          <!-- Left Piano Keys -->
+          <rect x="36" y="50" width="54" height="44" fill="#ffffff" stroke="#d4d4d8"/>
+          <text x="63" y="76" font-size="10.5" font-weight="700" text-anchor="middle" fill="#b45309">メロディ</text>
+          <rect x="36" y="94" width="54" height="52" fill="#ffffff" stroke="#d4d4d8"/>
+          <text x="63" y="124" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0369a1">コード</text>
+          <rect x="36" y="146" width="54" height="40" fill="#f4f4f5" stroke="#d4d4d8"/>
+          <text x="63" y="170" font-size="10.5" font-weight="700" text-anchor="middle" fill="#3f3f46">リズム</text>
+
+          <!-- Melody blocks -->
+          <rect x="98" y="64" width="46" height="12" rx="3" fill="#d97706"/>
+          <rect x="150" y="58" width="46" height="12" rx="3" fill="#d97706"/>
+          <rect x="215" y="54" width="96" height="12" rx="3" fill="#d97706"/>
+          <rect x="333" y="60" width="46" height="12" rx="3" fill="#d97706"/>
+          <rect x="385" y="68" width="46" height="12" rx="3" fill="#d97706"/>
+          <rect x="450" y="64" width="96" height="12" rx="3" fill="#d97706"/>
+
+          <!-- Chord blocks -->
+          <rect x="98" y="102" width="214" height="8" rx="2" fill="#0284c7" opacity="0.85"/>
+          <rect x="98" y="116" width="214" height="8" rx="2" fill="#0284c7" opacity="0.85"/>
+          <rect x="98" y="130" width="214" height="8" rx="2" fill="#0284c7" opacity="0.85"/>
+
+          <rect x="333" y="106" width="214" height="8" rx="2" fill="#0284c7" opacity="0.85"/>
+          <rect x="333" y="120" width="214" height="8" rx="2" fill="#0284c7" opacity="0.85"/>
+          <rect x="333" y="134" width="214" height="8" rx="2" fill="#0284c7" opacity="0.85"/>
+
+          <!-- Rhythm blocks -->
+          <rect x="98" y="160" width="20" height="12" rx="2" fill="#18181b"/>
+          <rect x="154" y="160" width="20" height="12" rx="2" fill="#71717a"/>
+          <rect x="215" y="160" width="20" height="12" rx="2" fill="#18181b"/>
+          <rect x="272" y="160" width="20" height="12" rx="2" fill="#71717a"/>
+          <rect x="333" y="160" width="20" height="12" rx="2" fill="#18181b"/>
+          <rect x="390" y="160" width="20" height="12" rx="2" fill="#71717a"/>
+          <rect x="450" y="160" width="20" height="12" rx="2" fill="#18181b"/>
+          <rect x="508" y="160" width="20" height="12" rx="2" fill="#71717a"/>
+        </svg>
+        <div class="diagram-caption">図：ピアノロール上で「メロディ・コード・リズム」の3要素が重なって曲になる仕組み</div>
+      </div>
+
+      <h2 class="section-sub">3. 1つずつ重ねて「曲になる瞬間」を聴いてみよう</h2>
+      <p>
+        頭の中で想像するよりも、実際に3つの要素がバラバラの状態と、すべて合体した状態を聴き比べるのが一番の近道です。下のボタンを順番に押して、音が重なっていく様子を確かめてみてください。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">作曲の3要素を1つずつ聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playElementRhythm()">① リズムのみ（土台のビート）</button>
+          <button class="minimal-btn" onclick="playElementChords()">② コードのみ（雰囲気の和音）</button>
+          <button class="minimal-btn" onclick="playElementMelody()">③ メロディのみ（鼻歌の主役）</button>
+          <button class="minimal-btn accent" onclick="playElementAll()">④ 3要素すべて合体！（1つの曲へ）</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        まず実験ボタンの①〜③を1つずつ聴き、それぞれの役割（リズム＝ノリ、コード＝色合い、メロディ＝歌）を耳で確認してください。最後に④を押して「シンプルな音の組み合わせでも、3つ重なるとちゃんと音楽になる！」と実感できたら合格です。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / 楽器が弾けなくても名曲を生み出したクリエイターたち</span>
+        現代のポップスや映画音楽の世界では、「楽譜は読めないし楽器もほとんど弾けないけれど、鼻歌をスマホに録音し、パソコンの画面上でブロックを並べて大ヒット曲を作る」という作曲家が珍しくありません。楽器の演奏技術と「良いメロディや音の組み合わせを思いつく力」は、実はまったく別のスキルなのです。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221"></script>
+  <script src="js/piano-dock.js?v=20261221"></script>
+  <script>
+    initArticleProgress('article-54');
+
+    let customTimers = [];
+    let customNodes = [];
+
+    if (window.registerStopHook) {
+      window.registerStopHook(() => {
+        customTimers.forEach(t => clearTimeout(t));
+        customTimers = [];
+        customNodes.forEach(n => { try { n.stop(); } catch (e) {} });
+        customNodes = [];
+      });
+    }
+
+    function setStatus(msg) {
+      const el = document.getElementById('dock-status');
+      if (el) el.textContent = msg;
+    }
+
+    function playSynthNote(ctx, freq, startTime, dur, type, vol) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type || 'triangle';
+      osc.frequency.setValueAtTime(freq, startTime);
+      g.gain.setValueAtTime(0.001, startTime);
+      g.gain.exponentialRampToValueAtTime(vol || 0.14, startTime + 0.02);
+      g.gain.setValueAtTime(vol || 0.14, Math.max(startTime + 0.03, startTime + dur - 0.08));
+      g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + dur + 0.02);
+      customNodes.push(osc);
+    }
+
+    function playKick(ctx, t) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(140, t);
+      osc.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+      g.gain.setValueAtTime(0.32, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.2);
+      customNodes.push(osc);
+    }
+
+    function playHat(ctx, t) {
+      const bufSize = ctx.sampleRate * 0.05;
+      const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.25));
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 6000;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.12, t);
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(ctx.destination);
+      src.start(t);
+      customNodes.push(src);
+    }
+
+    function playSnare(ctx, t) {
+      const bufSize = ctx.sampleRate * 0.12;
+      const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.18, t);
+      src.connect(g);
+      g.connect(ctx.destination);
+      src.start(t);
+      customNodes.push(src);
+    }
+
+    function runDemo(useRhythm, useChords, useMelody, msg) {
+      window.stopAllAudio();
+      const ctx = window.getSharedAudioCtx();
+      const now = ctx.currentTime + 0.05;
+      const step = 0.26; // 8th note at ~115 BPM
+
+      setStatus(msg);
+
+      // 16 steps = 2 bars (4/4)
+      if (useRhythm) {
+        for (let i = 0; i < 16; i++) {
+          const t = now + i * step;
+          if (i % 4 === 0) playKick(ctx, t);
+          if (i % 4 === 2) playSnare(ctx, t);
+          playHat(ctx, t);
+        }
+      }
+
+      if (useChords) {
+        const chords = [
+          { step: 0, dur: step * 4, freqs: [261.63, 329.63, 392.00] }, // C
+          { step: 4, dur: step * 4, freqs: [196.00, 246.94, 293.66] }, // G
+          { step: 8, dur: step * 4, freqs: [220.00, 261.63, 329.63] }, // Am
+          { step: 12, dur: step * 4, freqs: [174.61, 220.00, 261.63] } // F
+        ];
+        chords.forEach(c => {
+          c.freqs.forEach(f => playSynthNote(ctx, f, now + c.step * step, c.dur - 0.04, 'sine', 0.08));
+        });
+      }
+
+      if (useMelody) {
+        const melody = [
+          { step: 0, dur: step * 1.8, freq: 523.25 }, // C5
+          { step: 2, dur: step * 1.8, freq: 659.26 }, // E5
+          { step: 4, dur: step * 2.8, freq: 587.33 }, // D5
+          { step: 7, dur: step * 0.9, freq: 523.25 }, // C5
+          { step: 8, dur: step * 1.8, freq: 440.00 }, // A4
+          { step: 10, dur: step * 1.8, freq: 523.25 }, // C5
+          { step: 12, dur: step * 3.6, freq: 440.00 }  // A4
+        ];
+        melody.forEach(m => {
+          playSynthNote(ctx, m.freq, now + m.step * step, m.dur, 'triangle', 0.17);
+        });
+      }
+
+      const endTid = setTimeout(() => {
+        setStatus('再生完了：それぞれの役割の違いを比べてみましょう');
+      }, 16 * step * 1000 + 250);
+      customTimers.push(endTid);
+    }
+
+    function playElementRhythm() {
+      runDemo(true, false, false, '① リズムのみ：曲の骨組みとなるビートとテンポ感');
+    }
+
+    function playElementChords() {
+      runDemo(false, true, false, '② コードのみ：C → G → Am → F の背景の響き');
+    }
+
+    function playElementMelody() {
+      runDemo(false, false, true, '③ メロディのみ：鼻歌のように口ずさめる主役の線');
+    }
+
+    function playElementAll() {
+      runDemo(true, true, true, '④ 3要素すべて合体！リズム＋コード＋メロディで1つの曲になります');
+    }
+  </script>
+</body>
+</html>

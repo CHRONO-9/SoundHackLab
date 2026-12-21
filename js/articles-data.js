@@ -107,18 +107,45 @@ window.SOUNDHACK_LEVELS = [
     title: "アレンジ",
     subtitle: "ARRANGEMENT",
     url: "level-5.html",
-    description: "リハーモナイズ、ボイシング、アルペジオ展開など、曲を自分らしく彩る編曲技法を身につけます。",
+    description: "ドラムビート、ベースライン、白玉から刻み・アルペジオへの伴奏展開など、曲を彩る編曲技法を身につけます。",
     bridgeColumnId: null,
-    categories: []
+    categories: [
+      {
+        id: "lv5-rhythm-bass",
+        title: "ドラム・ベースのリズムアレンジ",
+        description: "8ビート・16ビート・4つ打ちのビート設計と、曲を支えるベースラインの作り方を学びます。"
+      },
+      {
+        id: "lv5-backing",
+        title: "コード伴奏とアレンジパターン",
+        description: "白玉コードから刻み・アルペジオへ広げる伴奏アレンジの引き出しを身につけます。"
+      }
+    ]
   },
   {
     id: "goal",
     title: "アドリブ・作曲",
     subtitle: "IMPROVISATION & COMPOSITION",
     url: "level-goal.html",
-    description: "学んだ理論と耳を統合し、即興演奏やオリジナル楽曲の創造へと踏み出す最終ステージです。",
+    description: "知識ゼロ・楽器ゼロからの作曲入門、メロディ構築、1曲の構成と仕上げまでを実践します。",
     bridgeColumnId: null,
-    categories: []
+    categories: [
+      {
+        id: "goal-compose-start",
+        title: "ゼロからの作曲入門",
+        description: "楽器が弾けなくても鼻歌とピアノロールで作曲を始めるための基本アプローチを学びます。"
+      },
+      {
+        id: "goal-melody",
+        title: "コード進行とメロディ構築",
+        description: "モチーフの反復と変化、音域のクライマックス設計で「歌うメロディ」を作ります。"
+      },
+      {
+        id: "goal-song-finish",
+        title: "1曲の構成と仕上げ",
+        description: "イントロ・Aメロ・Bメロ・サビの全体設計と、ミックス基礎・書き出しまでを完成させます。"
+      }
+    ]
   }
 ];
 
@@ -642,6 +669,126 @@ window.SOUNDHACK_ARTICLES = [
     title: "初めての吹奏楽合奏・実践ガイド — 基礎合奏から曲合奏への橋渡し",
     practice: "練習：ロングトーン・B♭スケール・コラール（和音練習）の3ステップを合奏の地図として確認する",
     related: ["article-47", "article-49", "article-52"]
+  },
+  {
+    id: "article-54",
+    url: "article-54.html",
+    level: "goal",
+    category: "goal-compose-start",
+    levelLabel: "アドリブ・作曲 / ゼロからの作曲入門",
+    title: "楽器が弾けなくても作曲できる理由 — 鼻歌と「ピアノロール（鍵盤）」で作る3要素",
+    practice: "練習：実験ボタンで「リズム＋コード＋メロディ」が1つずつ重なって曲になる流れを聴き分ける",
+    related: ["article-55", "article-3"]
+  },
+  {
+    id: "article-55",
+    url: "article-55.html",
+    level: "goal",
+    category: "goal-compose-start",
+    levelLabel: "アドリブ・作曲 / ゼロからの作曲入門",
+    title: "無料ツールで音を並べてみよう — 打ち込み（MIDI）とリズム・音程の作り方",
+    practice: "練習：画面上のミニ・ピアノロールでマス目をクリックし、4拍のメロディを並べて再生する",
+    related: ["article-54", "article-2", "article-10"]
+  },
+  {
+    id: "article-56",
+    url: "article-56.html",
+    level: "lv3",
+    category: "lv3-chord",
+    levelLabel: "コード・スケール / コードと機能和声の仕組み",
+    title: "王道コード進行パターン集 — カノン・小室・王道（4536）が愛される仕組み",
+    practice: "練習：カノン進行・小室進行・王道進行（4536）を聴き比べ、ベースの動きの違いを掴む",
+    related: ["article-43", "article-57"]
+  },
+  {
+    id: "article-57",
+    url: "article-57.html",
+    level: "goal",
+    category: "goal-melody",
+    levelLabel: "アドリブ・作曲 / コード進行とメロディ構築",
+    title: "コード先 vs メロディ先 — ゼロから曲を生み出す2つのアプローチ",
+    practice: "練習：同じC→G→Am→Fのコードの上で、異なる2パターンのメロディを聴き比べる",
+    related: ["article-56", "article-58"]
+  },
+  {
+    id: "article-58",
+    url: "article-58.html",
+    level: "goal",
+    category: "goal-melody",
+    levelLabel: "アドリブ・作曲 / コード進行とメロディ構築",
+    title: "最初の4小節を作る — 「モチーフ（音のタネ）」の反復と変化の法則",
+    practice: "練習：最初の1小節（タネ）を「そのまま反復」「少しずらして反復」「着地」の4小節で聴く",
+    related: ["article-57", "article-59", "article-26"]
+  },
+  {
+    id: "article-59",
+    url: "article-59.html",
+    level: "goal",
+    category: "goal-melody",
+    levelLabel: "アドリブ・作曲 / コード進行とメロディ構築",
+    title: "メロディの「山（クライマックス）」と呼吸 — 音域と休符で歌わせる設計術",
+    practice: "練習：休符あり／なしのメロディを比較し、息継ぎの「間」と最高音の位置を確かめる",
+    related: ["article-58", "article-46", "article-63"]
+  },
+  {
+    id: "article-60",
+    url: "article-60.html",
+    level: "lv5",
+    category: "lv5-rhythm-bass",
+    levelLabel: "アレンジ / ドラム・ベースのリズムアレンジ",
+    title: "ドラムビートの基本（8ビート・16ビート・4つ打ち）— ジャンルとノリを決める仕組み",
+    practice: "練習：同じコード進行の上で「8ビート」「16ビート」「4つ打ち」を切り替え、曲の印象の変化を聴く",
+    related: ["article-6", "article-61"]
+  },
+  {
+    id: "article-61",
+    url: "article-61.html",
+    level: "lv5",
+    category: "lv5-rhythm-bass",
+    levelLabel: "アレンジ / ドラム・ベースのリズムアレンジ",
+    title: "ベースラインの作り方 — ルート弾きから「動きのあるベース」へのステップ",
+    practice: "練習：全音符ルート弾き→8分刻み→経過音入りベースの3段階を聴き比べる",
+    related: ["article-60", "article-62"]
+  },
+  {
+    id: "article-62",
+    url: "article-62.html",
+    level: "lv5",
+    category: "lv5-backing",
+    levelLabel: "アレンジ / コード伴奏とアレンジパターン",
+    title: "伴奏パターンの引き出し — 白玉コードから「刻み」と「アルペジオ」へ",
+    practice: "練習：白玉・8分刻み・アルペジオの3パターンを聴き比べ、サビとAメロでの使い分けをイメージする",
+    related: ["article-28", "article-61", "article-63"]
+  },
+  {
+    id: "article-63",
+    url: "article-63.html",
+    level: "goal",
+    category: "goal-song-finish",
+    levelLabel: "アドリブ・作曲 / 1曲の構成と仕上げ",
+    title: "1曲の設計図（Song Form）— イントロ・Aメロ・Bメロ・サビ・アウトロの組み立て",
+    practice: "練習：セクションごとの音量と楽器数の変化（Aメロ小→Bメロ中→サビ大）を確認する",
+    related: ["article-59", "article-62", "article-64"]
+  },
+  {
+    id: "article-64",
+    url: "article-64.html",
+    level: "goal",
+    category: "goal-song-finish",
+    levelLabel: "アドリブ・作曲 / 1曲の構成と仕上げ",
+    title: "イントロとエンディングの作り方 — 曲の始まりと終わりを印象づける仕掛け",
+    practice: "練習：サビ先取りイントロ・コード循環イントロと、王道エンディングの響きを聴き比べる",
+    related: ["article-63", "article-65"]
+  },
+  {
+    id: "article-65",
+    url: "article-65.html",
+    level: "goal",
+    category: "goal-song-finish",
+    levelLabel: "アドリブ・作曲 / 1曲の構成と仕上げ",
+    title: "初めてのオリジナル曲・完成ガイド — 音量バランス調整（ミックス基礎）と書き出し",
+    practice: "練習：バランス調整前／調整後のミックスを聴き比べ、自分の曲を書き出すまでの手順を確認する",
+    related: ["article-63", "article-64"]
   }
 ];
 
@@ -731,6 +878,57 @@ window.SOUNDHACK_COURSES = [
         articleIds: [
           "article-47", "article-48", "article-49",
           "article-50", "article-51", "article-52", "article-53"
+        ]
+      }
+    ]
+  },
+  {
+    id: "zero-compose",
+    badge: "COURSE 02",
+    title: "音楽知識ゼロ・楽器経験ゼロから作曲コース",
+    url: "course-compose.html",
+    startUrl: "article-54.html",
+    startLabel: "第1回（楽器なしで曲が作れる理由）から始める",
+    description: "楽譜が読めなくても、楽器が弾けなくても大丈夫。ピアノロール（鍵盤画面）とコード進行・メロディ・伴奏の型を使ってオリジナル1曲を完成させるコースです。",
+    phases: [
+      {
+        id: "compose-phase-1",
+        title: "Phase 1：ゼロからの準備と音・リズムの基礎",
+        description: "作曲の3要素と打ち込みの基本を知り、最小限の譜読み・鍵盤の並び・リズム感を身につけます。",
+        articleIds: [
+          "article-54", "article-55",
+          "article-2", "article-3", "article-7", "article-9",
+          "article-10", "article-11", "article-16", "article-17"
+        ]
+      },
+      {
+        id: "compose-phase-2",
+        title: "Phase 2：響きの仕組みとスケールの道具箱",
+        description: "明るい・暗い響きの法則、外れない5音（ペンタトニック）、3和音と滑らかなつなぎ方を理解します。",
+        articleIds: [
+          "article-1", "article-4", "article-5", "article-8",
+          "article-22", "article-23", "article-24", "article-25",
+          "article-26", "article-27", "article-28"
+        ]
+      },
+      {
+        id: "compose-phase-3",
+        title: "Phase 3：コード進行とメロディを作る",
+        description: "王道コード進行と機能和声を使い、モチーフの反復とクライマックス設計でメロディを組み立てます。",
+        articleIds: [
+          "article-41", "article-42", "article-43",
+          "article-56", "article-57",
+          "article-44", "article-46",
+          "article-58", "article-59"
+        ]
+      },
+      {
+        id: "compose-phase-4",
+        title: "Phase 4：伴奏・アレンジと1曲の完成",
+        description: "ドラム・ベース・伴奏パターンを重ね、Aメロ〜サビの全体構成と音量バランスを整えて1曲を完成させます。",
+        articleIds: [
+          "article-60", "article-6", "article-61", "article-62",
+          "article-40", "article-63", "article-64", "article-65"
         ]
       }
     ]

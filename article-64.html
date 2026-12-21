@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>イントロとエンディングの作り方 — 曲の始まりと終わりを印象づける仕掛け | SoundHack Lab</title>
+  <meta name="description" content="作曲初心者が悩みがちなイントロとエンディングの作り方。サビ先取り型・コード循環型イントロと、王道解決（V→I）エンディングの仕組みを実験で学びます。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">アドリブ・作曲 / 1曲の構成と仕上げ</span>
+      <h1>イントロとエンディングの作り方 — 曲の始まりと終わりを印象づける仕掛け</h1>
+
+      <p>
+        「Aメロとサビは作れたけれど、曲の最初（イントロ）と最後（エンディング）をどうすればいいかわからない」という悩みはとても多いものです。実は、イントロとエンディングには<strong>新しく難しいフレーズを考えなくても作れる定番の型</strong>があります。
+      </p>
+
+      <h2 class="section-sub">1. 失敗しないイントロの2つの型</h2>
+      <ul>
+        <li><strong>① サビ先取り型：</strong>曲の一番おいしい「サビ」のメロディやコード進行を、そのまま冒頭4小節に持ってくる方法です。聴き手の心を最初の数秒で掴めます。</li>
+        <li><strong>② コード循環型（アルペジオ導入）：</strong>Aメロと同じコード進行の上で、ピアノのアルペジオだけを静かに4小節鳴らし、そこから歌（メロディ）に入る方法です。自然で物語性のある始まりになります。</li>
+      </ul>
+
+      <h2 class="section-sub">2. 気持ちよく終わるエンディングの型</h2>
+      <p>
+        曲の終わりは、緊張して次へ行きたくなる和音（G7）からホッと落ち着く和音（C）へ向かう<strong>「緊張（G7）→ 解決（C）」</strong>を使うのが王道です。最後のCコードを「ジャーン」と長く伸ばして余韻を残すと、「物語が終わった！」という納得感が生まれます。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 175" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <text x="16" y="22" font-size="11" font-weight="700" fill="#18181b">イントロ（始まり）とエンディング（終わり）の設計パターン</text>
+          <!-- Intro 1 -->
+          <rect x="16" y="34" width="270" height="58" rx="6" fill="#fafafa" stroke="#e4e4e7"/>
+          <text x="28" y="54" font-size="11" font-weight="700" fill="#b45309">イントロ①：サビ先取り型</text>
+          <text x="28" y="72" font-size="10" fill="#52525b">サビのメロディ／コードを最初に4小節鳴らす</text>
+          <!-- Intro 2 -->
+          <rect x="314" y="34" width="270" height="58" rx="6" fill="#fafafa" stroke="#e4e4e7"/>
+          <text x="326" y="54" font-size="11" font-weight="700" fill="#18181b">イントロ②：コード循環型</text>
+          <text x="326" y="72" font-size="10" fill="#52525b">Aメロのコード＋アルペジオで静かに助走する</text>
+          <!-- Ending -->
+          <rect x="16" y="108" width="568" height="52" rx="6" fill="#fafafa" stroke="#18181b"/>
+          <text x="28" y="128" font-size="11" font-weight="700" fill="#18181b">エンディング：王道解決（F → G7 → C でジャーンと伸ばす）</text>
+          <text x="28" y="146" font-size="10" fill="#52525b">※ 同じフレーズを繰り返しながら少しずつ音量を下げる「フェードアウト」も定番です</text>
+        </svg>
+        <div class="diagram-caption">図：イントロ2パターンと王道エンディングの構造</div>
+      </div>
+
+      <div class="exp-panel">
+        <span class="exp-label">イントロとエンディングの響きを聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn accent" onclick="playIntroSabi()">① サビ先取りイントロ（キャッチーな始まり）</button>
+          <button class="minimal-btn" onclick="playIntroArp()">② コード循環イントロ（静かな始まり）</button>
+          <button class="minimal-btn" onclick="playEndingResolve()">③ 王道エンディング（G7→Cで気持ちよく着地）</button>
+          <button class="minimal-btn" onclick="window.stopAllAudio()">■ 停止</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        上の3つのボタンを押して、曲の「入口」と「出口」の空気感の違いを確かめてみましょう。自分の曲を作るときは、まず「コード循環型イントロ」＋「王道解決エンディング」から試すのが一番確実です。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / なぜイントロに「1拍の無音」を入れるとカッコいいのか？</span>
+        イントロが盛り上がってAメロに入る直前に、すべての楽器をピタッと止める<strong>「ブレイク（無音）」</strong>を1拍〜2拍入れるだけで、次の歌い出しが驚くほど際立ちます。音を増やすだけでなく「音を止める勇気」も、プロの重要テクニックの1つです。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221"></script>
+  <script src="js/piano-dock.js?v=20261221"></script>
+  <script>
+    initArticleProgress('article-64');
+
+    function playIntroSabi() {
+      window.playChordSequence([
+        { notes: ['C4', 'E4', 'G4', 'E5'], label: 'サビ先取り①：C（明るい掴み）' },
+        { notes: ['G4', 'B4', 'D5', 'G5'], label: 'サビ先取り②：G（高揚感）' },
+        { notes: ['A4', 'C5', 'E5'], label: 'サビ先取り③：Am（切なさ）' },
+        { notes: ['F4', 'A4', 'C5'], label: 'サビ先取り④：F → いよいよAメロへ！' }
+      ], 750, 0.85);
+    }
+
+    function playIntroArp() {
+      window.playScaleSequence(
+        ['C4', 'E4', 'G4', 'E4', 'B4', 'D5', 'G4', 'D5', 'A4', 'C5', 'E5', 'C5'],
+        'コード循環イントロ：アルペジオで静かに世界観を作ってから歌へ入ります',
+        260,
+        0.55
+      );
+    }
+
+    function playEndingResolve() {
+      window.playChordSequence([
+        { notes: ['F4', 'A4', 'C5'], label: 'エンディング①：F（出発）' },
+        { notes: ['G4', 'B4', 'D5', 'F5'], label: 'エンディング②：G7（もうすぐ終わる緊張）' },
+        { notes: ['C4', 'E4', 'G4', 'C5'], label: 'エンディング③：C（すっきり着地して余韻を残す）' }
+      ], 900, 1.8);
+    }
+  </script>
+</body>
+</html>

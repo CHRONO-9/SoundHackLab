@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>コード先 vs メロディ先 — ゼロから曲を生み出す2つのアプローチ | SoundHack Lab</title>
+  <meta name="description" content="作曲するときはコード進行から作るべき？それとも鼻歌のメロディから？2つのアプローチの特徴と、同じコード進行から全く違う曲が生まれる仕組みを実験で確かめます。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">アドリブ・作曲 / コード進行とメロディ構築</span>
+      <h1>コード先 vs メロディ先 — ゼロから曲を生み出す2つのアプローチ</h1>
+
+      <p>
+        いざ作曲を始めようとすると、多くの人が最初にぶつかる疑問があります。それは「<strong>伴奏（コード）から先に作るべき？ それとも歌（メロディ）から先に作るべき？</strong>」という問題です。結論から言えばどちらも正解ですが、初心者におすすめの進め方にはハッキリした理由があります。
+      </p>
+
+      <h2 class="section-sub">1. 「コード先」と「メロディ先」の仕組みと違い</h2>
+      <ul>
+        <li><strong>アプローチ①：コード先（伴奏の土台 → 鼻歌・メロディ）</strong><br>#56で学んだ王道進行（たとえば <code>C → G → Am → F</code>）を先にループさせておき、その響きを聴きながら鼻歌やピアノロールでメロディを乗せる方法です。<strong>すでに「曲の背景」ができているため迷子になりにくく、楽器経験ゼロの初心者に特におすすめ</strong>です。</li>
+        <li><strong>アプローチ②：メロディ先（鼻歌 → あとからコード付け）</strong><br>歩いているときやシャワー中に浮かんだ鼻歌を録音・打ち込みし、「このメロディの1拍目に一番しっくりくる和音はどれだろう？」とパズルのようにコードを選んでいく方法です。制限がないぶん、<strong>自由で記憶に残るメロディが生まれやすい</strong>のが強みです。</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 185" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <!-- Left: Chord First -->
+          <rect x="20" y="20" width="268" height="145" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="154" y="46" font-size="12.5" font-weight="700" text-anchor="middle" fill="#b45309">① コード先（初心者におすすめ）</text>
+          <rect x="44" y="62" width="220" height="28" rx="6" fill="#ffffff" stroke="#d97706"/>
+          <text x="154" y="80" font-size="11" font-weight="700" text-anchor="middle" fill="#18181b">Step 1：王道コード進行をループ</text>
+          <text x="154" y="105" font-size="12" font-weight="700" text-anchor="middle" fill="#d97706">↓</text>
+          <rect x="44" y="114" width="220" height="28" rx="6" fill="#d97706"/>
+          <text x="154" y="132" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">Step 2：響きに乗って鼻歌・打ち込み</text>
+
+          <!-- Right: Melody First -->
+          <rect x="312" y="20" width="268" height="145" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="446" y="46" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e40af">② メロディ先（鼻歌アイデア型）</text>
+          <rect x="336" y="62" width="220" height="28" rx="6" fill="#ffffff" stroke="#2563eb"/>
+          <text x="446" y="80" font-size="11" font-weight="700" text-anchor="middle" fill="#18181b">Step 1：鼻歌のメロディを録音・入力</text>
+          <text x="446" y="105" font-size="12" font-weight="700" text-anchor="middle" fill="#2563eb">↓</text>
+          <rect x="336" y="114" width="220" height="28" rx="6" fill="#2563eb"/>
+          <text x="446" y="132" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">Step 2：メロディに合うコードを探す</text>
+        </svg>
+        <div class="diagram-caption">図：ゼロから曲を生み出す2つのルート（コード先 vs メロディ先）</div>
+      </div>
+
+      <h2 class="section-sub">2. 同じコード進行から「全く違う曲」が生まれる体験</h2>
+      <p>
+        「有名なコード進行を先に置いたら、同じような曲ばかりにならない？」と思うかもしれません。でも大丈夫です。同じ <code>C → G → Am → F</code> という土台の上でも、乗せるメロディのリズムや高さの選び方次第で、まったく別の表情の曲になります。下の実験で聴き比べてみましょう。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">同じコード進行（C → G → Am → F）でメロディの違いを聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn" onclick="playChordBaseOnly()">① 土台のコードのみ（C → G → Am → F）</button>
+          <button class="minimal-btn accent" onclick="playPatternA()">② パターンA：爽やかで軽やかなメロディ</button>
+          <button class="minimal-btn" onclick="playPatternB()">③ パターンB：切なく歌い上げるメロディ</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        まず「① 土台のコードのみ」を再生し、頭の中で自由に「ラーラーラー♪」と別の鼻歌を歌ってみてください。次に「② パターンA」と「③ パターンB」を聴き比べ、同じコードからまったく違う印象の曲が生まれることを実感できたら合格です。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / プロは曲の途中で「コード先」と「メロディ先」を行き来する</span>
+        プロの作曲家でも、「Aメロはコード進行を流しながらギターで作り、サビは散歩中に浮かんだ鼻歌（メロディ先）から組み立てて、あとからコードを合わせた」というように、1曲の中で2つの方法を混ぜて使うことがよくあります。どちらか一方に縛られず、アイデアが浮かびやすい方から始めるのが一番のコツです。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221"></script>
+  <script src="js/piano-dock.js?v=20261221"></script>
+  <script>
+    initArticleProgress('article-57');
+
+    let activeNodes = [];
+    if (window.registerStopHook) {
+      window.registerStopHook(() => {
+        activeNodes.forEach(n => { try { n.stop(); } catch (e) {} });
+        activeNodes = [];
+      });
+    }
+
+    function tone(ctx, freq, t, dur, type, vol) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type || 'triangle';
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.14, t + 0.02);
+      g.gain.setValueAtTime(vol || 0.14, Math.max(t + 0.03, t + dur - 0.08));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t);
+      o.stop(t + dur + 0.02);
+      activeNodes.push(o);
+    }
+
+    function playWithCGAmF(melody, msg) {
+      window.stopAllAudio();
+      const ctx = window.getSharedAudioCtx();
+      const now = ctx.currentTime + 0.05;
+      const step = 0.25;
+      const status = document.getElementById('dock-status');
+      if (status) status.textContent = msg;
+
+      const chords = [
+        { s: 0, freqs: [130.81, 261.63, 329.63, 392.00] }, // C
+        { s: 4, freqs: [196.00, 246.94, 293.66, 392.00] }, // G
+        { s: 8, freqs: [220.00, 261.63, 329.63, 440.00] }, // Am
+        { s: 12, freqs: [174.61, 220.00, 261.63, 349.23] } // F
+      ];
+
+      chords.forEach(c => {
+        c.freqs.forEach((f, idx) => {
+          tone(ctx, f, now + c.s * step, step * 3.85, idx === 0 ? 'sine' : 'sine', idx === 0 ? 0.12 : 0.07);
+        });
+      });
+
+      if (melody) {
+        melody.forEach(m => {
+          tone(ctx, m.f, now + m.s * step, m.d * step, 'triangle', 0.18);
+        });
+      }
+    }
+
+    function playChordBaseOnly() {
+      playWithCGAmF(null, '土台のコードのみ（C → G → Am → F）：この上で自由に鼻歌を歌えます');
+    }
+
+    function playPatternA() {
+      playWithCGAmF([
+        { s: 0, d: 1.4, f: 523.25 },
+        { s: 1.5, d: 1.4, f: 587.33 },
+        { s: 3, d: 0.9, f: 659.26 },
+        { s: 4, d: 2.8, f: 587.33 },
+        { s: 7, d: 0.9, f: 523.25 },
+        { s: 8, d: 1.4, f: 440.00 },
+        { s: 9.5, d: 1.4, f: 523.25 },
+        { s: 11, d: 0.9, f: 587.33 },
+        { s: 12, d: 3.6, f: 523.25 }
+      ], 'パターンA：弾むリズムで爽やかに歌うメロディ');
+    }
+
+    function playPatternB() {
+      playWithCGAmF([
+        { s: 0, d: 2.8, f: 659.26 },
+        { s: 3, d: 0.9, f: 587.33 },
+        { s: 4, d: 3.6, f: 493.88 },
+        { s: 8, d: 1.8, f: 523.25 },
+        { s: 10, d: 1.8, f: 659.26 },
+        { s: 12, d: 3.6, f: 440.00 }
+      ], 'パターンB：ゆったり伸ばして切なく歌い上げるメロディ');
+    }
+  </script>
+</body>
+</html>

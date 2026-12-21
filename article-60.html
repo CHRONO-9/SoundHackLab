@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ドラムビートの基本（8ビート・16ビート・4つ打ち）— ジャンルとノリを決める仕組み | SoundHack Lab</title>
+  <meta name="description" content="楽器経験ゼロからわかるドラムビートの仕組み。キック・スネア・ハイハットの3つの役割と、8ビート・16ビート・4つ打ちの違いをWeb Audio実験で聴き比べます。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Articles</a>
+        <a href="columns.html">Columns</a>
+        <a href="lesson.html">Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">アレンジ / ドラム・ベースのリズムアレンジ</span>
+      <h1>ドラムビートの基本（8ビート・16ビート・4つ打ち）— ジャンルとノリを決める仕組み</h1>
+
+      <p>
+        同じメロディとコード進行でも、後ろで鳴っているドラムのリズムが変わるだけで、ロックになったり、おしゃれなポップスになったり、ダンスミュージックに変わったりします。ドラムは一見パーツが多くて難しそうに見えますが、作曲で最初に覚えるべき主役は<strong>たった3つの音</strong>だけです。
+      </p>
+
+      <h2 class="section-sub">1. ドラムの主役は「低・中・高」の3人チーム</h2>
+      <p>
+        作曲ソフト（DAW）の打ち込み画面でも、ドラムの基本はこの3つの役割分担でできています。
+      </p>
+      <ul>
+        <li><strong>キック（バスドラム）：「ドン！」（低い音）</strong> — 足で踏む一番大きな太鼓。体の芯に響く拍子の土台です。</li>
+        <li><strong>スネア（スネアドラム）：「タン！」（真ん中の音）</strong> — 2拍目と4拍目に鳴って、曲にキレと推進力を与えます。</li>
+        <li><strong>ハイハット：「チッ・チッ」（高い音）</strong> — 細かいリズムを刻んで、曲のスピード感（ノリ）を決めます。</li>
+      </ul>
+
+      <h2 class="section-sub">2. マス目で覚える3大ビート（8ビート・16ビート・4つ打ち）</h2>
+      <p>
+        1小節をいくつのマス目に分けてハイハットやキックを置くかで、曲のジャンルとノリが決まります。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 600 220" width="100%" style="max-width:560px; display:block; margin:0 auto;">
+          <!-- 8 Beat -->
+          <text x="16" y="22" font-size="11" font-weight="700" fill="#18181b">① 8ビート（ロック・J-POPの王道：1小節＝8マス）</text>
+          <text x="16" y="40" font-size="10" fill="#52525b">HH (チッ)</text>
+          <text x="16" y="56" font-size="10" fill="#b45309">SD (タン)</text>
+          <text x="16" y="72" font-size="10" fill="#18181b">BD (ドン)</text>
+          <!-- Grid 8 cols from x=90 to x=570 (step 60) -->
+          <g transform="translate(90,28)">
+            <rect x="0" y="0" width="480" height="50" fill="#fafafa" stroke="#e4e4e7"/>
+            <line x1="120" y1="0" x2="120" y2="50" stroke="#d4d4d8" stroke-dasharray="2,2"/>
+            <line x1="240" y1="0" x2="240" y2="50" stroke="#d4d4d8" stroke-dasharray="2,2"/>
+            <line x1="360" y1="0" x2="360" y2="50" stroke="#d4d4d8" stroke-dasharray="2,2"/>
+            <!-- HH 8 notes -->
+            <circle cx="30" cy="10" r="4" fill="#52525b"/><circle cx="90" cy="10" r="4" fill="#52525b"/>
+            <circle cx="150" cy="10" r="4" fill="#52525b"/><circle cx="210" cy="10" r="4" fill="#52525b"/>
+            <circle cx="270" cy="10" r="4" fill="#52525b"/><circle cx="330" cy="10" r="4" fill="#52525b"/>
+            <circle cx="390" cy="10" r="4" fill="#52525b"/><circle cx="450" cy="10" r="4" fill="#52525b"/>
+            <!-- SD on 2, 4 -->
+            <circle cx="150" cy="25" r="5" fill="#b45309"/><circle cx="390" cy="25" r="5" fill="#b45309"/>
+            <!-- BD on 1, 3, 3.5 -->
+            <circle cx="30" cy="40" r="5.5" fill="#18181b"/><circle cx="270" cy="40" r="5.5" fill="#18181b"/><circle cx="330" cy="40" r="5.5" fill="#18181b"/>
+          </g>
+
+          <!-- 16 Beat -->
+          <text x="16" y="102" font-size="11" font-weight="700" fill="#18181b">② 16ビート（R&amp;B・都会的ポップス：ハイハットを倍の16マスで刻む）</text>
+          <text x="16" y="120" font-size="10" fill="#52525b">HH (チキ)</text>
+          <text x="16" y="136" font-size="10" fill="#b45309">SD (タン)</text>
+          <text x="16" y="152" font-size="10" fill="#18181b">BD (ドン)</text>
+          <g transform="translate(90,108)">
+            <rect x="0" y="0" width="480" height="50" fill="#fafafa" stroke="#e4e4e7"/>
+            <line x1="120" y1="0" x2="120" y2="50" stroke="#d4d4d8" stroke-dasharray="2,2"/>
+            <line x1="240" y1="0" x2="240" y2="50" stroke="#d4d4d8" stroke-dasharray="2,2"/>
+            <line x1="360" y1="0" x2="360" y2="50" stroke="#d4d4d8" stroke-dasharray="2,2"/>
+            <!-- HH 16 notes -->
+            <circle cx="15" cy="10" r="3" fill="#52525b"/><circle cx="45" cy="10" r="3" fill="#a1a1aa"/>
+            <circle cx="75" cy="10" r="3" fill="#52525b"/><circle cx="105" cy="10" r="3" fill="#a1a1aa"/>
+            <circle cx="135" cy="10" r="3" fill="#52525b"/><circle cx="165" cy="10" r="3" fill="#a1a1aa"/>
+            <circle cx="195" cy="10" r="3" fill="#52525b"/><circle cx="225" cy="10" r="3" fill="#a1a1aa"/>
+            <circle cx="255" cy="10" r="3" fill="#52525b"/><circle cx="285" cy="10" r="3" fill="#a1a1aa"/>
+            <circle cx="315" cy="10" r="3" fill="#52525b"/><circle cx="345" cy="10" r="3" fill="#a1a1aa"/>
+            <circle cx="375" cy="10" r="3" fill="#52525b"/><circle cx="405" cy="10" r="3" fill="#a1a1aa"/>
+            <circle cx="435" cy="10" r="3" fill="#52525b"/><circle cx="465" cy="10" r="3" fill="#a1a1aa"/>
+            <!-- SD -->
+            <circle cx="135" cy="25" r="5" fill="#b45309"/><circle cx="375" cy="25" r="5" fill="#b45309"/>
+            <!-- BD syncopated -->
+            <circle cx="15" cy="40" r="5.5" fill="#18181b"/><circle cx="195" cy="40" r="5.5" fill="#18181b"/><circle cx="255" cy="40" r="5.5" fill="#18181b"/><circle cx="345" cy="40" r="5.5" fill="#18181b"/>
+          </g>
+
+          <!-- Four on the floor -->
+          <text x="16" y="182" font-size="11" font-weight="700" fill="#18181b">③ 4つ打ち（ダンス・EDM・明るいポップス：全拍にキックが入る）</text>
+          <g transform="translate(90,188)">
+            <rect x="0" y="0" width="480" height="24" fill="#fafafa" stroke="#e4e4e7"/>
+            <circle cx="30" cy="12" r="5.5" fill="#18181b"/><circle cx="90" cy="12" r="3.5" fill="#52525b"/>
+            <circle cx="150" cy="12" r="5.5" fill="#18181b"/><circle cx="150" cy="12" r="8" fill="none" stroke="#b45309" stroke-width="1.8"/>
+            <circle cx="210" cy="12" r="3.5" fill="#52525b"/>
+            <circle cx="270" cy="12" r="5.5" fill="#18181b"/><circle cx="330" cy="12" r="3.5" fill="#52525b"/>
+            <circle cx="390" cy="12" r="5.5" fill="#18181b"/><circle cx="390" cy="12" r="8" fill="none" stroke="#b45309" stroke-width="1.8"/>
+            <circle cx="450" cy="12" r="3.5" fill="#52525b"/>
+          </g>
+        </svg>
+        <div class="diagram-caption">図：1小節のマス目に「ドン(BD)・タン(SD)・チッ(HH)」を配置した3大ビート</div>
+      </div>
+
+      <p>
+        <strong>8ビート</strong>は1小節を8等分して刻む一番素直で力強いビート。<strong>16ビート</strong>はハイハットを倍の16等分で細かく刻み、キックを少し裏拍（拍と拍の間のタイミング）にずらすことで跳ねるようなグルーヴ（心地よいノリ・うねり）が出ます。そして<strong>4つ打ち</strong>は、1・2・3・4拍すべてにキック「ドン・ドン・ドン・ドン」を入れることで、聴く人の体が自然に縦に揺れる高揚感を生み出します。
+      </p>
+
+      <div class="exp-panel">
+        <span class="exp-label">同じコード進行（C→G→Am→F）で3つのビートを聴き比べる</span>
+        <div class="btn-row">
+          <button class="minimal-btn accent" onclick="playBeatDemo('8beat')">① 8ビートで聴く（ロック・王道）</button>
+          <button class="minimal-btn" onclick="playBeatDemo('16beat')">② 16ビートで聴く（都会的・グルーヴ）</button>
+          <button class="minimal-btn" onclick="playBeatDemo('4beat')">③ 4つ打ちで聴く（ダンス・高揚感）</button>
+          <button class="minimal-btn" onclick="window.stopAllAudio()">■ 停止</button>
+        </div>
+      </div>
+
+      <div class="mission-strip">
+        <strong>今回の練習ステップ：</strong><br>
+        上の3つの実験ボタンを順番に押し、同じコード（C→G→Am→F）が鳴っているのに「曲のジャンルと体感スピード」がどう変わるか聴き比べてみましょう。自分の作りたい曲のイメージに一番近いビートを1つ選べたら合格です。
+      </div>
+
+      <div class="trivia-box">
+        <span class="trivia-title">TRIVIA / なぜスネアは「2拍目と4拍目」に鳴るのか？</span>
+        日本の手拍子は「1・2・3・4」の1と3に力が入りがちですが、ポップスやロックのドラムでは<strong>2拍目と4拍目（バックビート）</strong>に「タン！」とスネアが入ります。1拍目の重い「ドン（キック）」に対して、2拍目で「タン！」と跳ね返すことで、前に転がるような心地よいノリが生まれるのです。
+      </div>
+
+      <div class="related-nav" id="related-nav"></div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221"></script>
+  <script src="js/piano-dock.js?v=20261221"></script>
+  <script>
+    initArticleProgress('article-60');
+
+    let beatTimer = null;
+    window.registerStopHook(() => {
+      if (beatTimer) {
+        clearInterval(beatTimer);
+        beatTimer = null;
+      }
+    });
+
+    function createNoiseBuffer(ctx) {
+      const len = Math.floor(ctx.sampleRate * 0.25);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      return buf;
+    }
+
+    function trigKick(ctx, t) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(140, t);
+      o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+      g.gain.setValueAtTime(0.55, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 0.24);
+    }
+
+    function trigSnare(ctx, noiseBuf, t) {
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.setValueAtTime(1100, t);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.28, t);
+      ng.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      src.connect(hp);
+      hp.connect(ng);
+      ng.connect(ctx.destination);
+      src.start(t);
+      src.stop(t + 0.18);
+
+      const o = ctx.createOscillator();
+      const og = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(185, t);
+      o.frequency.exponentialRampToValueAtTime(110, t + 0.08);
+      og.gain.setValueAtTime(0.22, t);
+      og.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+      o.connect(og);
+      og.connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 0.12);
+    }
+
+    function trigHat(ctx, noiseBuf, t, accent) {
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.setValueAtTime(6500, t);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(accent ? 0.14 : 0.07, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      src.connect(hp);
+      hp.connect(g);
+      g.connect(ctx.destination);
+      src.start(t);
+      src.stop(t + 0.055);
+    }
+
+    function trigPadChord(ctx, freqs, t, dur) {
+      freqs.forEach(f => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.exponentialRampToValueAtTime(0.07, t + 0.04);
+        g.gain.setValueAtTime(0.07, t + dur - 0.15);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(t);
+        o.stop(t + dur + 0.02);
+      });
+    }
+
+    function playBeatDemo(mode) {
+      window.stopAllAudio();
+      const ctx = window.getSharedAudioCtx();
+      const noiseBuf = createNoiseBuffer(ctx);
+      const stepMs = 125; // 16th note at 120 BPM (0.125s)
+      const chords = [
+        [261.63, 329.63, 392.00], // C
+        [196.00, 246.94, 293.66], // G
+        [220.00, 261.63, 329.63], // Am
+        [174.61, 220.00, 261.63]  // F
+      ];
+      const labels = {
+        '8beat': '8ビート再生中（C→G→Am→F）：安定したロック・ポップスのノリ',
+        '16beat': '16ビート再生中（C→G→Am→F）：細かいハイハットと跳ねるキック',
+        '4beat': '4つ打ち再生中（C→G→Am→F）：全拍キックのダンス・高揚感'
+      };
+      const status = document.getElementById('dock-status');
+      if (status) status.textContent = labels[mode];
+
+      let step = 0;
+      const totalSteps = 64; // 4 bars of 16 steps
+
+      function tick() {
+        if (step >= totalSteps) {
+          clearInterval(beatTimer);
+          beatTimer = null;
+          if (status) status.textContent = '再生終了（もう一度押すと聴き直せます）';
+          return;
+        }
+        const t = ctx.currentTime + 0.02;
+        const barStep = step % 16;
+        const barIdx = Math.floor(step / 16);
+
+        if (barStep === 0) {
+          trigPadChord(ctx, chords[barIdx], t, 1.9);
+        }
+
+        if (mode === '8beat') {
+          if (barStep % 2 === 0) trigHat(ctx, noiseBuf, t, barStep % 4 === 0);
+          if (barStep === 4 || barStep === 12) trigSnare(ctx, noiseBuf, t);
+          if (barStep === 0 || barStep === 8 || barStep === 10) trigKick(ctx, t);
+        } else if (mode === '16beat') {
+          trigHat(ctx, noiseBuf, t, barStep % 2 === 0);
+          if (barStep === 4 || barStep === 12) trigSnare(ctx, noiseBuf, t);
+          if (barStep === 0 || barStep === 6 || barStep === 8 || barStep === 11) trigKick(ctx, t);
+        } else if (mode === '4beat') {
+          if (barStep % 4 === 0) trigKick(ctx, t);
+          if (barStep % 4 === 2) trigHat(ctx, noiseBuf, t, true);
+          if (barStep === 4 || barStep === 12) trigSnare(ctx, noiseBuf, t);
+        }
+        step++;
+      }
+
+      tick();
+      beatTimer = setInterval(tick, stepMs);
+    }
+  </script>
+</body>
+</html>
