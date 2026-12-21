@@ -268,24 +268,12 @@
         }
 
         // Accurate Treble Clef centered on 2nd line G4 (y = 150)
-        // Spiral center at (70, 150)
         html += `
-          <g transform="translate(70, 150)">
-            <path d="M 0 30
-                     C -6 30, -10 25, -9 20
-                     C -8 16, -3 15, -1 18
-                     C 2 22, -2 27, 4 27
-                     C 10 27, 11 19, 9 9
-                     L 1 -46
-                     C -1 -56, 5 -64, 10 -60
-                     C 15 -56, 13 -42, 3 -31
-                     C -8 -20, -16 -9, -15 4
-                     C -14 15, -4 20, 6 18
-                     C 15 16, 19 7, 15 -2
-                     C 11 -10, 0 -11, -5 -4
-                     C -9 1, -7 9, 0 11"
-                  fill="none" stroke="#18181b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="0" cy="0" r="2.2" fill="#b45309" opacity="0.45" />
+          <g transform="translate(72, 150) scale(0.875) translate(-68, -168)">
+            <g fill="none" stroke="#18181b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 59 197 C 59 204, 69 204, 69 194 L 67 112 C 67 100, 76 98, 77 109 C 78 121, 55 136, 53 156 C 51 174, 62 184, 73 184 C 83 184, 88 175, 86 165 C 84 156, 75 152, 67 154 C 59 156, 56 164, 59 171 C 61 175, 65 177, 69 175" />
+            </g>
+            <circle cx="58.5" cy="196.5" r="3.4" fill="#18181b" />
           </g>
         `;
 
