@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>触れる五度圏 × 移調楽器＆コードナビゲーター | SoundHack Lab</title>
+  <meta name="description" content="12キーをクリックできるSVG五度圏。調号・平行調・7つのダイアトニックコードの試聴に加え、C管・B♭管・E♭管・F管の移調楽器の記譜キーへリアルタイム変換します。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221i">
+  <style>
+    .circle-app-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 380px) 1fr;
+      gap: 24px;
+      align-items: start;
+      margin: 24px 0;
+    }
+    @media (max-width: 820px) {
+      .circle-app-grid { grid-template-columns: 1fr; }
+    }
+    .circle-svg-wrap {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 16px;
+      text-align: center;
+    }
+    .cof-slice {
+      cursor: pointer;
+      transition: opacity 0.15s, fill 0.15s;
+    }
+    .cof-slice:hover { opacity: 0.85; }
+    .cof-label {
+      pointer-events: none;
+      font-family: inherit;
+      font-weight: 700;
+    }
+    .cof-info-panel {
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 20px 22px;
+    }
+    .cof-key-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .cof-key-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .cof-key-title span {
+      color: var(--accent);
+    }
+    .cof-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .cof-meta-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+    .cof-meta-card small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+    .cof-meta-card strong {
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+    }
+    .diatonic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      gap: 8px;
+      margin: 10px 0 18px;
+    }
+    .chord-btn {
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 4px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .chord-btn:hover {
+      border-color: var(--accent);
+      background: #fffbeb;
+    }
+    .chord-btn.playing {
+      background: var(--ink-primary);
+      color: #ffffff;
+      border-color: var(--ink-primary);
+    }
+    .chord-btn .deg {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+    .chord-btn.playing .deg { color: #fbbf24; }
+    .chord-btn .cname {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .trans-box {
+      background: #111827;
+      color: #f4f4f5;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+    .trans-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .trans-btn {
+      background: #27272a;
+      color: #e4e4e7;
+      border: 1px solid #3f3f46;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+    .trans-btn.active {
+      background: #b45309;
+      color: #ffffff;
+      border-color: #fbbf24;
+    }
+    .trans-result {
+      background: #18181b;
+      border: 1px solid #3f3f46;
+      padding: 12px 14px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .trans-result strong { color: #fbbf24; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="rhythm-dojo.html">リズム道場</a>
+        <a href="columns.html">Columns</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">INTERACTIVE APP / CIRCLE OF FIFTHS</span>
+      <h1>触れる五度圏 × 移調楽器＆コードナビゲーター</h1>
+
+      <p>
+        外側のメジャーキー（または内側の平行調マイナー）をクリックすると、調号（♯/♭の数と音名）、7つのダイアトニックコード（音出し試聴つき）、さらに吹奏楽・ジャズで必須の「移調楽器（C管・B♭管・E♭管・F管）の記譜キー」がリアルタイムで分かります。
+      </p>
+
+      <div class="circle-app-grid">
+        <div class="circle-svg-wrap">
+          <svg id="cof-svg" viewBox="0 0 360 360" width="100%" style="max-width:350px; height:auto;"></svg>
+          <p class="diagram-caption">クリックで実音キーを選択（内側が平行調のマイナーキー）</p>
+        </div>
+
+        <div class="cof-info-panel">
+          <div class="cof-key-header">
+            <div class="cof-key-title" id="cof-key-title"><span>C</span> メジャー</div>
+            <button type="button" class="minimal-btn accent" id="play-scale-btn">♪ スケールを鳴らす</button>
+          </div>
+
+          <div class="cof-meta-grid">
+            <div class="cof-meta-card">
+              <small>調号（♯ / ♭の数・音名）</small>
+              <strong id="cof-sig">調号なし（すべて白鍵）</strong>
+            </div>
+            <div class="cof-meta-card">
+              <small>平行調（Relative Minor）</small>
+              <strong id="cof-rel">A minor（イ短調）</strong>
+            </div>
+          </div>
+
+          <span class="exp-label">ダイアトニックコード（クリックで和音を再生）</span>
+          <div class="diatonic-grid" id="diatonic-grid"></div>
+
+          <div class="trans-box">
+            <span class="exp-label" style="color:#fbbf24; margin-bottom:4px;">移調楽器セレクター（実音 → 記譜音キー変換）</span>
+            <div class="trans-tabs" id="trans-tabs">
+              <button type="button" class="trans-btn active" data-inst="C">C管（フルート等）</button>
+              <button type="button" class="trans-btn" data-inst="Bb">B♭管（Cl / Tp / TSax）</button>
+              <button type="button" class="trans-btn" data-inst="Eb">E♭管（ASax / BSax）</button>
+              <button type="button" class="trans-btn" data-inst="F">F管（ホルン / EH）</button>
+            </div>
+            <div class="trans-result" id="trans-result"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <a href="article-6.html">← 解説記事「スケール・調・五度圏」を読む</a>
+        <a href="course-flute.html">大人からのフルート × 吹奏楽コース →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221i"></script>
+  <script src="js/piano-dock.js?v=20261221i"></script>
+  <script>
+    (function () {
+      const KEYS = [
+        { major: 'C',  minor: 'Am',  jp: 'ハ長調', sig: '調号なし（すべて白鍵）', rootMidi: 60, scale: ['C','D','E','F','G','A','B'] },
+        { major: 'G',  minor: 'Em',  jp: 'ト長調', sig: '♯ × 1（F♯）', rootMidi: 67, scale: ['G','A','B','C','D','E','F♯'] },
+        { major: 'D',  minor: 'Bm',  jp: 'ニ長調', sig: '♯ × 2（F♯, C♯）', rootMidi: 62, scale: ['D','E','F♯','G','A','B','C♯'] },
+        { major: 'A',  minor: 'F♯m', jp: 'イ長調', sig: '♯ × 3（F♯, C♯, G♯）', rootMidi: 69, scale: ['A','B','C♯','D','E','F♯','G♯'] },
+        { major: 'E',  minor: 'C♯m', jp: 'ホ長調', sig: '♯ × 4（F♯, C♯, G♯, D♯）', rootMidi: 64, scale: ['E','F♯','G♯','A','B','C♯','D♯'] },
+        { major: 'B',  minor: 'G♯m', jp: 'ロ長調', sig: '♯ × 5（F♯, C♯, G♯, D♯, A♯）', rootMidi: 71, scale: ['B','C♯','D♯','E','F♯','G♯','A♯'] },
+        { major: 'G♭', minor: 'E♭m', jp: '変ト長調', sig: '♭ × 6（B♭, E♭, A♭, D♭, G♭, C♭）', rootMidi: 66, scale: ['G♭','A♭','B♭','C♭','D♭','E♭','F'] },
+        { major: 'D♭', minor: 'B♭m', jp: '変ニ長調', sig: '♭ × 5（B♭, E♭, A♭, D♭, G♭）', rootMidi: 61, scale: ['D♭','E♭','F','G♭','A♭','B♭','C'] },
+        { major: 'A♭', minor: 'Fm',  jp: '変イ長調', sig: '♭ × 4（B♭, E♭, A♭, D♭）', rootMidi: 68, scale: ['A♭','B♭','C','D♭','E♭','F','G'] },
+        { major: 'E♭', minor: 'Cm',  jp: '変ホ長調', sig: '♭ × 3（B♭, E♭, A♭）', rootMidi: 63, scale: ['E♭','F','G','A♭','B♭','C','D'] },
+        { major: 'B♭', minor: 'Gm',  jp: '変ロ長調', sig: '♭ × 2（B♭, E♭）', rootMidi: 70, scale: ['B♭','C','D','E♭','F','G','A'] },
+        { major: 'F',  minor: 'Dm',  jp: 'ヘ長調', sig: '♭ × 1（B♭）', rootMidi: 65, scale: ['F','G','A','B♭','C','D','E'] }
+      ];
+
+      const DEGREES = [
+        { roman: 'IM7',     suffix: 'M7',   intervals: [0, 4, 7, 11] },
+        { roman: 'IIm7',    suffix: 'm7',   intervals: [0, 3, 7, 10] },
+        { roman: 'IIIm7',   suffix: 'm7',   intervals: [0, 3, 7, 10] },
+        { roman: 'IVM7',    suffix: 'M7',   intervals: [0, 4, 7, 11] },
+        { roman: 'V7',      suffix: '7',    intervals: [0, 4, 7, 10] },
+        { roman: 'VIm7',    suffix: 'm7',   intervals: [0, 3, 7, 10] },
+        { roman: 'VIIm7♭5', suffix: 'm7♭5', intervals: [0, 3, 6, 10] }
+      ];
+
+      const MAJOR_STEPS = [0, 2, 4, 5, 7, 9, 11];
+
+      const INST_MAP = {
+        C:  { name: 'C管（フルート・オーボエ・ピアノ等）', stepShift: 0, rule: '実音と同じ高さ・同じ調号で記譜します。' },
+        Bb: { name: 'B♭管（クラリネット・トランペット・テナーサックス等）', stepShift: 2, rule: '実音より長2度高く（五度圏で時計回りに＋2つ）記譜します。' },
+        Eb: { name: 'E♭管（アルトサックス・バリトンサックス等）', stepShift: 3, rule: '実音より長6度高く／短3度低く（五度圏で時計回りに＋3つ）記譜します。' },
+        F:  { name: 'F管（ホルン・イングリッシュホルン等）', stepShift: 1, rule: '実音より完全5度高く（五度圏で時計回りに＋1つ）記譜します。' }
+      };
+
+      let selectedIdx = 0;
+      let selectedInst = 'C';
+      let activeTimers = [];
+
+      function midiToFreq(midi) {
+        return 440 * Math.pow(2, (midi - 69) / 12);
+      }
+
+      function playMidiNotes(midis, dur = 1.4, staggerMs = 40) {
+        const c = window.getSharedAudioCtx();
+        midis.forEach((m, i) => {
+          const tid = setTimeout(() => {
+            const now = c.currentTime;
+            const o = c.createOscillator();
+            const g = c.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(midiToFreq(m), now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.exponentialRampToValueAtTime(0.16, now + 0.025);
+            g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            o.connect(g);
+            g.connect(c.destination);
+            o.start(now);
+            o.stop(now + dur + 0.05);
+          }, i * staggerMs);
+          activeTimers.push(tid);
+        });
+      }
+
+      function clearTimers() {
+        activeTimers.forEach(t => clearTimeout(t));
+        activeTimers = [];
+      }
+      window.registerStopHook(clearTimers);
+
+      function polarToXY(cx, cy, r, deg) {
+        const rad = (deg - 90) * Math.PI / 180;
+        return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+      }
+
+      function arcPath(cx, cy, rIn, rOut, a1, a2) {
+        const [x1, y1] = polarToXY(cx, cy, rOut, a1);
+        const [x2, y2] = polarToXY(cx, cy, rOut, a2);
+        const [x3, y3] = polarToXY(cx, cy, rIn, a2);
+        const [x4, y4] = polarToXY(cx, cy, rIn, a1);
+        return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOut} ${rOut} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rIn} ${rIn} 0 0 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+      }
+
+      function renderCircle() {
+        const svg = document.getElementById('cof-svg');
+        svg.innerHTML = '';
+        const cx = 180, cy = 180;
+        KEYS.forEach((k, idx) => {
+          const a1 = idx * 30 - 15;
+          const a2 = idx * 30 + 15;
+          const isSel = idx === selectedIdx;
+          const isNeighbor = (idx === (selectedIdx + 1) % 12 || idx === (selectedIdx + 11) % 12);
+
+          // Outer Major slice
+          const pMaj = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          pMaj.setAttribute('d', arcPath(cx, cy, 108, 166, a1, a2));
+          pMaj.setAttribute('fill', isSel ? '#b45309' : (isNeighbor ? '#fef3c7' : '#f4f4f5'));
+          pMaj.setAttribute('stroke', '#ffffff');
+          pMaj.setAttribute('stroke-width', '2');
+          pMaj.classList.add('cof-slice');
+          pMaj.addEventListener('click', () => selectKey(idx));
+          svg.appendChild(pMaj);
+
+          const [mx, my] = polarToXY(cx, cy, 137, idx * 30);
+          const tMaj = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          tMaj.setAttribute('x', mx.toFixed(1));
+          tMaj.setAttribute('y', (my + 5).toFixed(1));
+          tMaj.setAttribute('text-anchor', 'middle');
+          tMaj.setAttribute('font-size', '14');
+          tMaj.setAttribute('fill', isSel ? '#ffffff' : '#18181b');
+          tMaj.classList.add('cof-label');
+          tMaj.textContent = k.major;
+          svg.appendChild(tMaj);
+
+          // Inner Minor slice
+          const pMin = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          pMin.setAttribute('d', arcPath(cx, cy, 58, 108, a1, a2));
+          pMin.setAttribute('fill', isSel ? '#d97706' : '#fafafa');
+          pMin.setAttribute('stroke', '#e4e4e7');
+          pMin.setAttribute('stroke-width', '1.5');
+          pMin.classList.add('cof-slice');
+          pMin.addEventListener('click', () => selectKey(idx));
+          svg.appendChild(pMin);
+
+          const [nx, ny] = polarToXY(cx, cy, 83, idx * 30);
+          const tMin = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          tMin.setAttribute('x', nx.toFixed(1));
+          tMin.setAttribute('y', (ny + 4).toFixed(1));
+          tMin.setAttribute('text-anchor', 'middle');
+          tMin.setAttribute('font-size', '11');
+          tMin.setAttribute('fill', isSel ? '#ffffff' : '#52525b');
+          tMin.classList.add('cof-label');
+          tMin.textContent = k.minor;
+          svg.appendChild(tMin);
+        });
+
+        // Center badge
+        const centerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        centerCircle.setAttribute('cx', cx);
+        centerCircle.setAttribute('cy', cy);
+        centerCircle.setAttribute('r', '52');
+        centerCircle.setAttribute('fill', '#111827');
+        svg.appendChild(centerCircle);
+
+        const cText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        cText.setAttribute('x', cx);
+        cText.setAttribute('y', cy - 2);
+        cText.setAttribute('text-anchor', 'middle');
+        cText.setAttribute('font-size', '18');
+        cText.setAttribute('font-weight', '700');
+        cText.setAttribute('fill', '#fbbf24');
+        cText.textContent = KEYS[selectedIdx].major;
+        svg.appendChild(cText);
+
+        const cSub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        cSub.setAttribute('x', cx);
+        cSub.setAttribute('y', cy + 16);
+        cSub.setAttribute('text-anchor', 'middle');
+        cSub.setAttribute('font-size', '10');
+        cSub.setAttribute('fill', '#d4d4d8');
+        cSub.textContent = KEYS[selectedIdx].minor;
+        svg.appendChild(cSub);
+      }
+
+      function renderDetails() {
+        const k = KEYS[selectedIdx];
+        document.getElementById('cof-key-title').innerHTML = `<span>${k.major}</span> メジャー（${k.jp}）`;
+        document.getElementById('cof-sig').textContent = k.sig;
+        document.getElementById('cof-rel').textContent = `${k.minor}（平行短調）`;
+
+        const grid = document.getElementById('diatonic-grid');
+        grid.innerHTML = '';
+        DEGREES.forEach((deg, i) => {
+          const rootName = k.scale[i];
+          const chordName = rootName + deg.suffix;
+          const chordRootMidi = k.rootMidi + MAJOR_STEPS[i];
+          const midis = deg.intervals.map(iv => chordRootMidi + iv);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chord-btn';
+          btn.innerHTML = `<span class="deg">${deg.roman}</span><span class="cname">${chordName}</span>`;
+          btn.addEventListener('click', () => {
+            clearTimers();
+            grid.querySelectorAll('.chord-btn').forEach(b => b.classList.remove('playing'));
+            btn.classList.add('playing');
+            playMidiNotes(midis, 1.5, 45);
+            const tid = setTimeout(() => btn.classList.remove('playing'), 1100);
+            activeTimers.push(tid);
+          });
+          grid.appendChild(btn);
+        });
+
+        renderTransposition();
+      }
+
+      function renderTransposition() {
+        const concert = KEYS[selectedIdx];
+        const inst = INST_MAP[selectedInst];
+        const writtenIdx = (selectedIdx + inst.stepShift) % 12;
+        const written = KEYS[writtenIdx];
+
+        document.getElementById('trans-result').innerHTML =
+          `<div>楽器：<strong>${inst.name}</strong></div>` +
+          `<div>実音キー <strong>${concert.major}</strong> に対して、楽譜上のキーは <strong>${written.major} メジャー（${written.jp}）</strong></div>` +
+          `<div>記譜の調号：<strong>${written.sig}</strong></div>` +
+          `<div style="font-size:0.8rem; color:#a1a1aa; margin-top:4px;">${inst.rule}</div>`;
+      }
+
+      function selectKey(idx) {
+        selectedIdx = idx;
+        renderCircle();
+        renderDetails();
+      }
+
+      document.getElementById('play-scale-btn').addEventListener('click', () => {
+        clearTimers();
+        const k = KEYS[selectedIdx];
+        const steps = [0, 2, 4, 5, 7, 9, 11, 12];
+        steps.forEach((st, i) => {
+          const tid = setTimeout(() => playMidiNotes([k.rootMidi + st], 0.45, 0), i * 240);
+          activeTimers.push(tid);
+        });
+      });
+
+      document.getElementById('trans-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('[data-inst]');
+        if (!btn) return;
+        document.querySelectorAll('#trans-tabs .trans-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedInst = btn.dataset.inst;
+        renderTransposition();
+      });
+
+      selectKey(0);
+    })();
+  </script>
+</body>
+</html>

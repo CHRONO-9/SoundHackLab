@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>リズム道場 Pro：裏拍・シャッフル・無音テスト | SoundHack Lab</title>
+  <meta name="description" content="BPM 60〜160・拍子（4/4, 3/4, 6/8）・イーブン/シャッフル（2:1）対応。全拍・2・4拍目裏拍クリック・1小節無音体内時計テストでリズム感をミリ秒単位で鍛えるアプリ。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221i">
+  <style>
+    .rhythm-pro-panel {
+      background: var(--dark-panel);
+      color: #f4f4f5;
+      padding: 24px;
+      margin: 24px 0;
+      border: 1px solid #27272a;
+      border-radius: 6px;
+    }
+    .rp-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .rp-control-box {
+      background: #18181b;
+      border: 1px solid #3f3f46;
+      padding: 14px 16px;
+      border-radius: 4px;
+    }
+    .rp-label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .rp-bpm-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rp-bpm-val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fbbf24;
+      min-width: 54px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rp-range {
+      flex: 1;
+      accent-color: #fbbf24;
+      cursor: pointer;
+    }
+    .rp-seg-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .rp-seg-btn {
+      background: #27272a;
+      color: #e4e4f7;
+      border: 1px solid #3f3f46;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 3px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .rp-seg-btn:hover { border-color: #a1a1aa; }
+    .rp-seg-btn.active {
+      background: #b45309;
+      color: #ffffff;
+      border-color: #fbbf24;
+    }
+    .rp-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .rp-mode-btn {
+      background: #18181b;
+      color: #d4d4d8;
+      border: 1px solid #3f3f46;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 4px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .rp-mode-btn strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #f4f4f5;
+      margin-bottom: 2px;
+    }
+    .rp-mode-btn span {
+      font-size: 0.76rem;
+      color: #a1a1aa;
+    }
+    .rp-mode-btn.active {
+      border-color: #fbbf24;
+      background: rgba(180, 83, 9, 0.22);
+    }
+    .rp-mode-btn.active strong { color: #fbbf24; }
+    .rp-stage {
+      background: #09090b;
+      border: 1px solid #27272a;
+      padding: 22px 18px;
+      border-radius: 4px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .rp-phase-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #27272a;
+      color: #d4d4d8;
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+    }
+    .rp-phase-badge.is-click { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+    .rp-phase-badge.is-silent { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
+    .rp-phase-badge.is-target { background: rgba(52, 211, 153, 0.22); color: #34d399; }
+    .rp-lamps {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 8px 0 18px;
+      flex-wrap: wrap;
+    }
+    .rp-lamp {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #18181b;
+      border: 2px solid #3f3f46;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #71717a;
+      transition: transform 0.08s, background 0.08s;
+    }
+    .rp-lamp.lit-strong {
+      background: #fbbf24;
+      border-color: #fef3c7;
+      color: #18181b;
+      transform: scale(1.12);
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.65);
+    }
+    .rp-lamp.lit-weak {
+      background: #38bdf8;
+      border-color: #e0f2fe;
+      color: #09090b;
+      transform: scale(1.06);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+    }
+    .rp-lamp.lit-silent {
+      border-color: #52525b;
+      background: #27272a;
+      color: #a1a1aa;
+    }
+    .rp-action-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .rp-main-btn {
+      background: #b45309;
+      color: #ffffff;
+      border: 1px solid #fbbf24;
+      padding: 12px 26px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+    .rp-main-btn:hover { background: #92400e; }
+    .rp-main-btn.is-running { background: #dc2626; border-color: #fca5a5; }
+    .rp-tap-btn {
+      background: #065f46;
+      color: #ecfdf5;
+      border: 2px solid #34d399;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 4px;
+      font-family: inherit;
+      min-width: 240px;
+      transition: transform 0.06s, background 0.1s;
+    }
+    .rp-tap-btn:active { transform: scale(0.97); background: #047857; }
+    .rp-tap-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .rp-result-box {
+      margin-top: 16px;
+      padding: 14px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 4px;
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .rp-eval-grade {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .rp-eval-ms {
+      font-size: 0.88rem;
+      color: #d4d4d8;
+      font-variant-numeric: tabular-nums;
+    }
+    .rp-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .rp-stat-card {
+      background: #18181b;
+      border: 1px solid #27272a;
+      padding: 10px 12px;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .rp-stat-card small {
+      display: block;
+      font-size: 0.72rem;
+      color: #a1a1aa;
+    }
+    .rp-stat-card strong {
+      font-size: 1.1rem;
+      color: #fbbf24;
+      font-variant-numeric: tabular-nums;
+    }
+    .rp-history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+    .rp-hist-chip {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #27272a;
+      color: #e4e4e7;
+      font-variant-numeric: tabular-nums;
+    }
+    .rp-hist-chip.good { border: 1px solid #34d399; color: #6ee7b7; }
+    .rp-hist-chip.mid { border: 1px solid #fbbf24; color: #fde68a; }
+    .rp-hist-chip.far { border: 1px solid #f87171; color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="rhythm-dojo.html" style="color:var(--ink-primary); font-weight:700;">リズム道場</a>
+        <a href="columns.html">Columns</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">INTERACTIVE APP / RHYTHM DOJO PRO</span>
+      <h1>リズム道場 Pro：裏拍・シャッフル・無音テスト</h1>
+
+      <p>
+        テンポ・拍子・ノリ（イーブン 1:1 / シャッフル 2:1）を自在に設定し、「全拍クリック」「2・4拍目（裏拍）クリック」「1小節無音の体内時計テスト」の3モードでグルーヴとタイム感を徹底トレーニングできます。
+      </p>
+
+      <div class="rhythm-pro-panel" id="rhythm-pro-app">
+        <div class="rp-controls-grid">
+          <div class="rp-control-box">
+            <span class="rp-label">テンポ（BPM 60〜160）</span>
+            <div class="rp-bpm-row">
+              <button type="button" class="rp-seg-btn" id="bpm-minus">-5</button>
+              <span class="rp-bpm-val" id="bpm-display">90</span>
+              <input type="range" class="rp-range" id="bpm-slider" min="60" max="160" value="90">
+              <button type="button" class="rp-seg-btn" id="bpm-plus">+5</button>
+            </div>
+          </div>
+
+          <div class="rp-control-box">
+            <span class="rp-label">拍子（Time Signature）</span>
+            <div class="rp-seg-group" id="meter-group">
+              <button type="button" class="rp-seg-btn active" data-meter="4/4">4/4拍子</button>
+              <button type="button" class="rp-seg-btn" data-meter="3/4">3/4拍子</button>
+              <button type="button" class="rp-seg-btn" data-meter="6/8">6/8拍子</button>
+            </div>
+          </div>
+
+          <div class="rp-control-box">
+            <span class="rp-label">ノリ（Subdivision Feel）</span>
+            <div class="rp-seg-group" id="feel-group">
+              <button type="button" class="rp-seg-btn active" data-feel="even">イーブン (1:1)</button>
+              <button type="button" class="rp-seg-btn" data-feel="shuffle">シャッフル (2:1)</button>
+            </div>
+          </div>
+        </div>
+
+        <span class="rp-label">練習モード</span>
+        <div class="rp-mode-tabs" id="mode-group">
+          <button type="button" class="rp-mode-btn active" data-mode="all">
+            <strong>① 全拍クリック</strong>
+            <span>1拍目を強調した基本メトロノーム</span>
+          </button>
+          <button type="button" class="rp-mode-btn" data-mode="backbeat">
+            <strong>② 2・4拍目（裏拍）クリック</strong>
+            <span>4/4時は2・4拍目のみ鳴動（3/4時は2・3拍目）</span>
+          </button>
+          <button type="button" class="rp-mode-btn" data-mode="silent">
+            <strong>③ 体内時計テスト（無音テスト）</strong>
+            <span>1小節鳴→1小節無音→次の1拍目をタップ判定</span>
+          </button>
+        </div>
+
+        <div class="rp-stage">
+          <div class="rp-phase-badge" id="rp-phase-badge">待機中 — スタートを押してください</div>
+          <div class="rp-lamps" id="rp-lamps"></div>
+
+          <div class="rp-action-row">
+            <button type="button" class="rp-main-btn" id="rp-start-btn">スタート</button>
+            <button type="button" class="rp-tap-btn" id="rp-tap-btn" disabled>1拍目をタップ（Spaceキー）</button>
+          </div>
+
+          <div class="rp-result-box" id="rp-result-box">
+            <div class="rp-eval-grade" id="rp-eval-grade" style="color:#a1a1aa;">体内時計テストの結果がここに表示されます</div>
+            <div class="rp-eval-ms" id="rp-eval-ms">無音テスト中に、無音小節の次の「1拍目」を狙ってタップしてください。</div>
+          </div>
+        </div>
+
+        <div class="rp-stats-grid">
+          <div class="rp-stat-card">
+            <small>直近スコア</small>
+            <strong id="stat-last">—</strong>
+          </div>
+          <div class="rp-stat-card">
+            <small>ベスト記録</small>
+            <strong id="stat-best">—</strong>
+          </div>
+          <div class="rp-stat-card">
+            <small>平均ズレ（絶対値）</small>
+            <strong id="stat-avg">—</strong>
+          </div>
+          <div class="rp-stat-card">
+            <small>試行回数</small>
+            <strong id="stat-count">0</strong>
+          </div>
+        </div>
+        <div class="rp-history-list" id="rp-history-list"></div>
+      </div>
+
+      <h2 class="section-sub">使い方のコツ</h2>
+      <p>
+        <strong>裏拍クリック（②）</strong>では、鳴っていない1・3拍目を心の中で「ウン」と感じながら、2・4拍目のクリックにスネアや手拍子を合わせる感覚を養います。<br>
+        <strong>体内時計テスト（③）</strong>では、無音の1小節のあいだ足や体で拍を刻み続け、次の小節の頭（1拍目）を <code>±35 ms</code> 以内で捉えられるか挑戦してみましょう。
+      </p>
+
+      <div class="step-nav">
+        <a href="rhythm-dojo.html">← 通常の「リズム道場（Lv1〜20）」へ</a>
+        <a href="course-rhythm.html">リズム感・グルーヴ徹底克服コース →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221i"></script>
+  <script src="js/piano-dock.js?v=20261221i"></script>
+  <script>
+    (function () {
+      let bpm = 90;
+      let meter = '4/4';
+      let feel = 'even';
+      let mode = 'all';
+      let isRunning = false;
+      let schedulerTimer = null;
+      let visualTimers = [];
+
+      let nextStepTime = 0;
+      let currentBeat = 0;
+      let currentBar = 0;
+      let targetBeatTime = null;
+      let targetJudged = false;
+      let history = [];
+
+      const bpmSlider = document.getElementById('bpm-slider');
+      const bpmDisplay = document.getElementById('bpm-display');
+      const lampsWrap = document.getElementById('rp-lamps');
+      const phaseBadge = document.getElementById('rp-phase-badge');
+      const startBtn = document.getElementById('rp-start-btn');
+      const tapBtn = document.getElementById('rp-tap-btn');
+      const evalGrade = document.getElementById('rp-eval-grade');
+      const evalMs = document.getElementById('rp-eval-ms');
+
+      function getBeatsPerBar() {
+        if (meter === '3/4') return 3;
+        if (meter === '6/8') return 6;
+        return 4;
+      }
+
+      function getBeatSec() {
+        if (meter === '6/8') return (60 / bpm) * 0.5;
+        return 60 / bpm;
+      }
+
+      function renderLamps() {
+        const count = getBeatsPerBar();
+        lampsWrap.innerHTML = '';
+        for (let i = 0; i < count; i++) {
+          const d = document.createElement('div');
+          d.className = 'rp-lamp';
+          d.textContent = i + 1;
+          lampsWrap.appendChild(d);
+        }
+      }
+
+      function setBpm(val) {
+        bpm = Math.max(60, Math.min(160, Number(val)));
+        bpmSlider.value = bpm;
+        bpmDisplay.textContent = bpm;
+      }
+
+      function playClickSound(time, kind) {
+        const c = window.getSharedAudioCtx();
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        if (kind === 'strong') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(1180, time);
+          g.gain.setValueAtTime(0.38, time);
+        } else if (kind === 'sub') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, time);
+          g.gain.setValueAtTime(0.11, time);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(840, time);
+          g.gain.setValueAtTime(0.24, time);
+        }
+        g.gain.exponentialRampToValueAtTime(0.001, time + 0.055);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start(time);
+        osc.stop(time + 0.065);
+      }
+
+      function playTapSound(isGood) {
+        const c = window.getSharedAudioCtx();
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(isGood ? 440 : 180, now);
+        osc.frequency.exponentialRampToValueAtTime(isGood ? 660 : 120, now + 0.09);
+        g.gain.setValueAtTime(0.3, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      }
+
+      function flashLamp(beatIdx, isAudible, isSilentBar) {
+        const lamps = lampsWrap.querySelectorAll('.rp-lamp');
+        lamps.forEach((l, idx) => {
+          l.classList.remove('lit-strong', 'lit-weak', 'lit-silent');
+          if (idx === beatIdx) {
+            if (isSilentBar) {
+              l.classList.add('lit-silent');
+            } else if (beatIdx === 0 || (meter === '6/8' && beatIdx === 3)) {
+              l.classList.add(isAudible ? 'lit-strong' : 'lit-silent');
+            } else {
+              l.classList.add(isAudible ? 'lit-weak' : 'lit-silent');
+            }
+          }
+        });
+      }
+
+      function scheduleBeat(barIdx, beatIdx, time) {
+        const beats = getBeatsPerBar();
+        const beatSec = getBeatSec();
+        const isSilentBar = (mode === 'silent') && (barIdx % 2 === 1);
+        let audible = true;
+
+        if (mode === 'backbeat') {
+          if (meter === '4/4') audible = (beatIdx === 1 || beatIdx === 3);
+          else if (meter === '3/4') audible = (beatIdx === 1 || beatIdx === 2);
+          else audible = (beatIdx === 3);
+        } else if (mode === 'silent') {
+          audible = !isSilentBar;
+        }
+
+        if (audible) {
+          const isStrong = (beatIdx === 0) || (meter === '6/8' && beatIdx === 3);
+          playClickSound(time, isStrong ? 'strong' : 'normal');
+          if (feel === 'shuffle' && meter !== '6/8') {
+            playClickSound(time + beatSec * (2 / 3), 'sub');
+          } else if (feel === 'even' && meter !== '6/8' && mode === 'all') {
+            playClickSound(time + beatSec * 0.5, 'sub');
+          }
+        }
+
+        // In silent mode, barIdx % 2 === 0 after bar 0 is the target bar (beat 0)
+        const isTargetDownbeat = (mode === 'silent' && barIdx > 0 && barIdx % 2 === 0 && beatIdx === 0);
+        if (isTargetDownbeat) {
+          targetBeatTime = time;
+          targetJudged = false;
+        }
+
+        const c = window.getSharedAudioCtx();
+        const delayMs = Math.max(0, (time - c.currentTime) * 1000);
+        const tid = setTimeout(() => {
+          if (!isRunning) return;
+          flashLamp(beatIdx, audible, isSilentBar);
+          if (mode === 'silent') {
+            if (isSilentBar) {
+              phaseBadge.className = 'rp-phase-badge is-silent';
+              phaseBadge.textContent = `無音区間（${beatIdx + 1}/${beats}）— 次の1拍目を狙って！`;
+            } else if (isTargetDownbeat) {
+              phaseBadge.className = 'rp-phase-badge is-target';
+              phaseBadge.textContent = '1拍目判定！ — ガイド再開';
+            } else {
+              phaseBadge.className = 'rp-phase-badge is-click';
+              phaseBadge.textContent = `ガイド小節（${beatIdx + 1}/${beats}）`;
+            }
+          } else {
+            phaseBadge.className = 'rp-phase-badge is-click';
+            const feelLabel = feel === 'shuffle' ? 'シャッフル 2:1' : 'イーブン 1:1';
+            phaseBadge.textContent = `${meter} / ${feelLabel} — 再生中`;
+          }
+        }, delayMs);
+        visualTimers.push(tid);
+      }
+
+      function schedulerLoop() {
+        const c = window.getSharedAudioCtx();
+        const lookahead = 0.12;
+        const beats = getBeatsPerBar();
+        const beatSec = getBeatSec();
+        while (nextStepTime < c.currentTime + lookahead) {
+          scheduleBeat(currentBar, currentBeat, nextStepTime);
+          nextStepTime += beatSec;
+          currentBeat++;
+          if (currentBeat >= beats) {
+            currentBeat = 0;
+            currentBar++;
+          }
+        }
+      }
+
+      function start() {
+        if (isRunning) return;
+        const c = window.getSharedAudioCtx();
+        isRunning = true;
+        currentBeat = 0;
+        currentBar = 0;
+        targetBeatTime = null;
+        targetJudged = false;
+        nextStepTime = c.currentTime + 0.08;
+        startBtn.textContent = 'ストップ';
+        startBtn.classList.add('is-running');
+        tapBtn.disabled = (mode !== 'silent');
+        schedulerLoop();
+        schedulerTimer = setInterval(schedulerLoop, 25);
+      }
+
+      function stop() {
+        if (!isRunning) return;
+        isRunning = false;
+        clearInterval(schedulerTimer);
+        schedulerTimer = null;
+        visualTimers.forEach(t => clearTimeout(t));
+        visualTimers = [];
+        startBtn.textContent = 'スタート';
+        startBtn.classList.remove('is-running');
+        tapBtn.disabled = true;
+        phaseBadge.className = 'rp-phase-badge';
+        phaseBadge.textContent = '待機中 — スタートを押してください';
+        lampsWrap.querySelectorAll('.rp-lamp').forEach(l => l.classList.remove('lit-strong', 'lit-weak', 'lit-silent'));
+      }
+
+      window.registerStopHook(stop);
+
+      function recordScore(diffMs) {
+        const absMs = Math.abs(diffMs);
+        let grade = '大きくズレ';
+        let color = '#f87171';
+        let chipClass = 'far';
+
+        if (absMs <= 15) {
+          grade = '神業 (JUST!)';
+          color = '#34d399';
+          chipClass = 'good';
+        } else if (absMs <= 35) {
+          grade = 'GREAT';
+          color = '#6ee7b7';
+          chipClass = 'good';
+        } else if (absMs <= 70) {
+          grade = 'GOOD';
+          color = '#fbbf24';
+          chipClass = 'mid';
+        } else if (absMs <= 120) {
+          grade = '惜しい！';
+          color = '#fb923c';
+          chipClass = 'mid';
+        }
+
+        const dir = diffMs === 0 ? 'ジャスト' : (diffMs > 0 ? '遅れ' : '走り');
+        const signStr = (diffMs > 0 ? '+' : '') + diffMs + ' ms';
+
+        evalGrade.textContent = grade;
+        evalGrade.style.color = color;
+        evalMs.textContent = `ズレ：${signStr}（${dir}）`;
+        playTapSound(absMs <= 70);
+
+        history.unshift({ diffMs, absMs, signStr, chipClass });
+        if (history.length > 10) history.pop();
+
+        document.getElementById('stat-last').textContent = signStr;
+        const best = Math.min(...history.map(h => h.absMs));
+        const avg = Math.round(history.reduce((s, h) => s + h.absMs, 0) / history.length);
+        document.getElementById('stat-best').textContent = `±${best} ms`;
+        document.getElementById('stat-avg').textContent = `±${avg} ms`;
+        document.getElementById('stat-count').textContent = history.length;
+
+        const histList = document.getElementById('rp-history-list');
+        histList.innerHTML = history.map(h => `<span class="rp-hist-chip ${h.chipClass}">${h.signStr}</span>`).join('');
+      }
+
+      function handleTap() {
+        if (!isRunning || mode !== 'silent') return;
+        const c = window.getSharedAudioCtx();
+        const now = c.currentTime;
+
+        // Compare against upcoming or just-passed targetBeatTime
+        let refTime = targetBeatTime;
+        const cycleSec = getBeatsPerBar() * getBeatSec() * 2;
+        if (refTime === null) {
+          // First cycle: target is bar 2 beat 0
+          refTime = nextStepTime + ((getBeatsPerBar() * 2 - currentBeat) - (currentBar % 2) * getBeatsPerBar()) * getBeatSec();
+        }
+        // Pick closest target downbeat (either current targetBeatTime or next cycle)
+        const diffCurrent = now - refTime;
+        const diffNext = now - (refTime + cycleSec);
+        const bestDiffSec = Math.abs(diffCurrent) <= Math.abs(diffNext) ? diffCurrent : diffNext;
+        const diffMs = Math.round(bestDiffSec * 1000);
+
+        if (Math.abs(diffMs) > 650) {
+          evalGrade.textContent = '無音小節の次の「1拍目」を狙ってください';
+          evalGrade.style.color = '#a1a1aa';
+          evalMs.textContent = `現在のタイミング差：${diffMs} ms`;
+          playTapSound(false);
+          return;
+        }
+        if (targetJudged) return;
+        targetJudged = true;
+        recordScore(diffMs);
+      }
+
+      bpmSlider.addEventListener('input', e => setBpm(e.target.value));
+      document.getElementById('bpm-minus').addEventListener('click', () => setBpm(bpm - 5));
+      document.getElementById('bpm-plus').addEventListener('click', () => setBpm(bpm + 5));
+
+      document.getElementById('meter-group').addEventListener('click', e => {
+        const btn = e.target.closest('[data-meter]');
+        if (!btn) return;
+        document.querySelectorAll('#meter-group .rp-seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        meter = btn.dataset.meter;
+        renderLamps();
+        if (isRunning) { stop(); start(); }
+      });
+
+      document.getElementById('feel-group').addEventListener('click', e => {
+        const btn = e.target.closest('[data-feel]');
+        if (!btn) return;
+        document.querySelectorAll('#feel-group .rp-seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        feel = btn.dataset.feel;
+      });
+
+      document.getElementById('mode-group').addEventListener('click', e => {
+        const btn = e.target.closest('[data-mode]');
+        if (!btn) return;
+        document.querySelectorAll('#mode-group .rp-mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        mode = btn.dataset.mode;
+        tapBtn.disabled = !(isRunning && mode === 'silent');
+        if (isRunning) { stop(); start(); }
+      });
+
+      startBtn.addEventListener('click', () => (isRunning ? stop() : start()));
+      tapBtn.addEventListener('click', handleTap);
+
+      document.addEventListener('keydown', e => {
+        if (e.code === 'Space' && isRunning && mode === 'silent') {
+          e.preventDefault();
+          handleTap();
+        }
+      });
+
+      renderLamps();
+    })();
+  </script>
+</body>
+</html>

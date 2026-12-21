@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>フルート加線＆運指フラッシュカード | SoundHack Lab</title>
+  <meta name="description" content="フルートの中高音域（E5〜A6）の加線譜読みと運指を4択でトレーニング。正解音がWeb Audioで鳴り、連続正解数や正答率も記録されます。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221i">
+  <style>
+    .fq-panel {
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin: 24px 0;
+    }
+    .fq-stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #111827;
+      color: #f4f4f5;
+      padding: 12px 18px;
+      border-radius: 4px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+    }
+    .fq-stats-bar strong { color: #fbbf24; font-size: 1.05rem; }
+    .fq-staff-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 18px 12px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .fq-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .fq-choices { grid-template-columns: 1fr; }
+    }
+    .fq-choice-btn {
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 4px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .fq-choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #fffbeb;
+    }
+    .fq-choice-btn .fq-note {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 3px;
+    }
+    .fq-choice-btn .fq-fingering {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+    .fq-choice-btn.is-correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+    }
+    .fq-choice-btn.is-wrong {
+      background: #fef2f2;
+      border-color: #ef4444;
+    }
+    .fq-feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .fq-feedback.show { display: flex; }
+    .fq-feedback-text strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+    .fq-feedback-text span {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="rhythm-dojo.html">リズム道場</a>
+        <a href="columns.html">Columns</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">INTERACTIVE APP / FLUTE FLASHCARD</span>
+      <h1>フルート加線＆運指フラッシュカード</h1>
+
+      <p>
+        フルート奏者がつまずきやすい五線の上の加線（E5〜A6）をランダムに出題します。ト音記号（第2線＝ソ中心）と加線の位置を見て、正しい音名と運指ヒントを4択から選びましょう。回答すると正解音が鳴ります。
+      </p>
+
+      <div class="fq-panel">
+        <div class="fq-stats-bar">
+          <div>連続正解：<strong id="fq-streak">0</strong> 回</div>
+          <div>正答率：<strong id="fq-rate">— %</strong>（<span id="fq-counts">0 / 0</span>）</div>
+          <div>出題範囲：<strong>E5 〜 A6（11音）</strong></div>
+        </div>
+
+        <div class="fq-staff-box">
+          <svg id="fq-staff-svg" viewBox="0 0 360 190" width="100%" style="max-width:360px; height:auto;"></svg>
+        </div>
+
+        <div class="fq-choices" id="fq-choices"></div>
+
+        <div class="fq-feedback" id="fq-feedback">
+          <div class="fq-feedback-text">
+            <strong id="fq-fb-title"></strong>
+            <span id="fq-fb-detail"></span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="minimal-btn" id="fq-replay-btn">♪ もう一度聴く</button>
+            <button type="button" class="minimal-btn active" id="fq-next-btn">次の問題へ →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <a href="article-30.html">← 「フルート入門・音出しと構え」へ</a>
+        <a href="course-flute.html">大人からのフルート × 吹奏楽コース →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221i"></script>
+  <script src="js/piano-dock.js?v=20261221i"></script>
+  <script>
+    (function () {
+      // Staff geometry: lineSpacing = 14px, step = 7px
+      // 5th line (F5) = y 108, 4th line (D5) = 122, 3rd line (B4) = 136, 2nd line (G4) = 150, 1st line (E4) = 164
+      const STEP = 7;
+      const F5_Y = 108;
+
+      const NOTES = [
+        { id: 'E5', label: 'E5（第4間・ミ）',  freq: 659.26,  stepsAboveF5: -1, ledgers: 0, fingering: '左手 親・1・2・3 ＋ 右手 1・2・小指E♭キイ' },
+        { id: 'F5', label: 'F5（第5線・ファ）', freq: 698.46,  stepsAboveF5: 0,  ledgers: 0, fingering: '左手 親・1・2・3 ＋ 右手 1・小指E♭キイ' },
+        { id: 'G5', label: 'G5（第5線上・ソ）', freq: 783.99,  stepsAboveF5: 1,  ledgers: 0, fingering: '左手 親・1・2・3 ＋ 右手 小指E♭キイ' },
+        { id: 'A5', label: 'A5（上第1線・ラ）', freq: 880.00,  stepsAboveF5: 2,  ledgers: 1, fingering: '左手 親・1・2 ＋ 右手 小指E♭キイ' },
+        { id: 'B5', label: 'B5（上第1線上・シ）', freq: 987.77, stepsAboveF5: 3, ledgers: 1, fingering: '左手 親・1 ＋ 右手 小指E♭キイ' },
+        { id: 'C6', label: 'C6（上第2線・ド）', freq: 1046.50, stepsAboveF5: 4,  ledgers: 2, fingering: '左手 1（親は離す）＋ 右手 小指E♭キイ' },
+        { id: 'D6', label: 'D6（上第2線上・レ）', freq: 1174.66, stepsAboveF5: 5, ledgers: 2, fingering: '左手 親・2・3（1は離す／右手小指なし）' },
+        { id: 'E6', label: 'E6（上第3線・ミ）', freq: 1318.51, stepsAboveF5: 6,  ledgers: 3, fingering: '左手 親・1・2（3は離す）＋ 右手 1・2・小指E♭キイ' },
+        { id: 'F6', label: 'F6（上第3線上・ファ）', freq: 1396.91, stepsAboveF5: 7, ledgers: 3, fingering: '左手 親・1・3（2は離す）＋ 右手 1・小指E♭キイ' },
+        { id: 'G6', label: 'G6（上第4線・ソ）', freq: 1567.98, stepsAboveF5: 8,  ledgers: 4, fingering: '左手 1・2・3（親は離す）＋ 右手 小指E♭キイ' },
+        { id: 'A6', label: 'A6（上第4線上・ラ）', freq: 1760.00, stepsAboveF5: 9, ledgers: 4, fingering: '左手 親・2（1・3は離す）＋ 右手 1・小指E♭キイ' }
+      ];
+
+      let currentNote = null;
+      let answered = false;
+      let totalCount = 0;
+      let correctCount = 0;
+      let streak = 0;
+
+      function playFluteTone(freq) {
+        const c = window.getSharedAudioCtx();
+        const now = c.currentTime;
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(0.22, now + 0.06);
+        g.gain.setValueAtTime(0.2, now + 0.55);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+
+        const o1 = c.createOscillator();
+        o1.type = 'sine';
+        o1.frequency.setValueAtTime(freq, now);
+
+        const o2 = c.createOscillator();
+        o2.type = 'triangle';
+        o2.frequency.setValueAtTime(freq, now);
+        const g2 = c.createGain();
+        g2.gain.setValueAtTime(0.18, now);
+
+        o1.connect(g);
+        o2.connect(g2);
+        g2.connect(g);
+        g.connect(c.destination);
+
+        o1.start(now); o2.start(now);
+        o1.stop(now + 1.0); o2.stop(now + 1.0);
+      }
+
+      function drawStaff(note) {
+        const svg = document.getElementById('fq-staff-svg');
+        const noteY = F5_Y - note.stepsAboveF5 * STEP;
+        const noteX = 215;
+
+        // 5 staff lines: F5(108), D5(122), B4(136), G4(150), E4(164)
+        let html = '';
+        for (let i = 0; i < 5; i++) {
+          const y = F5_Y + i * (STEP * 2);
+          html += `<line x1="36" y1="${y}" x2="324" y2="${y}" stroke="#27272a" stroke-width="1.4" />`;
+        }
+
+        // Accurate Treble Clef centered on 2nd line G4 (y = 150)
+        // Spiral center at (70, 150)
+        html += `
+          <g transform="translate(70, 150)">
+            <path d="M 0 30
+                     C -6 30, -10 25, -9 20
+                     C -8 16, -3 15, -1 18
+                     C 2 22, -2 27, 4 27
+                     C 10 27, 11 19, 9 9
+                     L 1 -46
+                     C -1 -56, 5 -64, 10 -60
+                     C 15 -56, 13 -42, 3 -31
+                     C -8 -20, -16 -9, -15 4
+                     C -14 15, -4 20, 6 18
+                     C 15 16, 19 7, 15 -2
+                     C 11 -10, 0 -11, -5 -4
+                     C -9 1, -7 9, 0 11"
+                  fill="none" stroke="#18181b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="0" cy="0" r="2.2" fill="#b45309" opacity="0.45" />
+          </g>
+        `;
+
+        // Ledger lines above F5
+        for (let l = 1; l <= note.ledgers; l++) {
+          const ly = F5_Y - l * (STEP * 2);
+          html += `<line x1="${noteX - 18}" y1="${ly}" x2="${noteX + 18}" y2="${ly}" stroke="#18181b" stroke-width="1.6" />`;
+        }
+
+        // Note head + stem (downward stem since above B4)
+        html += `
+          <ellipse cx="${noteX}" cy="${noteY}" rx="9.5" ry="6.8" transform="rotate(-18 ${noteX} ${noteY})" fill="#18181b" />
+          <line x1="${noteX - 8.5}" y1="${noteY + 2}" x2="${noteX - 8.5}" y2="${noteY + 42}" stroke="#18181b" stroke-width="2" />
+        `;
+
+        svg.innerHTML = html;
+      }
+
+      function pickQuestion() {
+        answered = false;
+        document.getElementById('fq-feedback').classList.remove('show');
+        const idx = Math.floor(Math.random() * NOTES.length);
+        currentNote = NOTES[idx];
+        drawStaff(currentNote);
+
+        // Build 4 unique choices including currentNote
+        const pool = NOTES.filter(n => n.id !== currentNote.id);
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        const options = [currentNote, ...pool.slice(0, 3)];
+        for (let i = options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [options[i], options[j]] = [options[j], options[i]];
+        }
+
+        const choicesEl = document.getElementById('fq-choices');
+        choicesEl.innerHTML = '';
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'fq-choice-btn';
+          btn.dataset.id = opt.id;
+          btn.innerHTML = `<span class="fq-note">${opt.label}</span><span class="fq-fingering">${opt.fingering}</span>`;
+          btn.addEventListener('click', () => handleAnswer(opt, btn));
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      function handleAnswer(selected, btn) {
+        if (answered) return;
+        answered = true;
+        totalCount++;
+        const isCorrect = selected.id === currentNote.id;
+
+        if (isCorrect) {
+          correctCount++;
+          streak++;
+          btn.classList.add('is-correct');
+        } else {
+          streak = 0;
+          btn.classList.add('is-wrong');
+          const correctBtn = document.querySelector(`.fq-choice-btn[data-id="${currentNote.id}"]`);
+          if (correctBtn) correctBtn.classList.add('is-correct');
+        }
+
+        document.querySelectorAll('.fq-choice-btn').forEach(b => { b.disabled = true; });
+
+        document.getElementById('fq-streak').textContent = streak;
+        const rate = Math.round((correctCount / totalCount) * 100);
+        document.getElementById('fq-rate').textContent = `${rate} %`;
+        document.getElementById('fq-counts').textContent = `${correctCount} / ${totalCount}`;
+
+        const fbTitle = document.getElementById('fq-fb-title');
+        const fbDetail = document.getElementById('fq-fb-detail');
+        fbTitle.textContent = isCorrect ? `○ 正解！ ${currentNote.label}` : `× 惜しい！ 正解は ${currentNote.label}`;
+        fbTitle.style.color = isCorrect ? '#047857' : '#b91c1c';
+        fbDetail.textContent = `運指：${currentNote.fingering}`;
+        document.getElementById('fq-feedback').classList.add('show');
+
+        playFluteTone(currentNote.freq);
+      }
+
+      document.getElementById('fq-replay-btn').addEventListener('click', () => {
+        if (currentNote) playFluteTone(currentNote.freq);
+      });
+      document.getElementById('fq-next-btn').addEventListener('click', pickQuestion);
+
+      pickQuestion();
+    })();
+  </script>
+</body>
+</html>

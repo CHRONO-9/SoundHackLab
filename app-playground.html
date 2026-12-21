@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>コード進行 × 光る鍵盤 即興・作曲プレイグラウンド | SoundHack Lab</title>
+  <meta name="description" content="王道進行・小室進行・カノン進行の上で、外れない音（ペンタトニック＆コードトーン）がリアルタイムに光る鍵盤を使って即興演奏や16ステップ打ち込み・MIDI書き出しが体験できるWebアプリ。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221i">
+  <style>
+    .app-panel {
+      background: var(--dark-panel);
+      color: #f4f4f5;
+      padding: 22px 24px;
+      margin: 24px 0;
+      border: 1px solid #27272a;
+      border-radius: 6px;
+    }
+    .app-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #27272a;
+    }
+    .app-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fbbf24;
+      letter-spacing: 0.06em;
+    }
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .control-box {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+    .control-label {
+      display: block;
+      font-size: 0.74rem;
+      color: #a1a1aa;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .prog-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .dark-btn {
+      background: #27272a;
+      color: #e4e4e7;
+      border: 1px solid #3f3f46;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s;
+    }
+    .dark-btn:hover { background: #3f3f46; color: #ffffff; }
+    .dark-btn.active {
+      background: #d97706;
+      border-color: #f59e0b;
+      color: #ffffff;
+    }
+    .dark-btn.play-main {
+      background: #b45309;
+      border-color: #d97706;
+      color: #ffffff;
+      padding: 9px 20px;
+      font-size: 0.88rem;
+    }
+    .dark-btn.play-main.playing {
+      background: #dc2626;
+      border-color: #ef4444;
+    }
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .bpm-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bpm-row input[type="range"] {
+      flex: 1;
+      accent-color: #f59e0b;
+      cursor: pointer;
+    }
+    .bpm-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fbbf24;
+      min-width: 64px;
+      text-align: right;
+    }
+
+    /* Chord progression timeline */
+    .chord-timeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .chord-pill {
+      flex: 1;
+      min-width: 62px;
+      text-align: center;
+      padding: 8px 6px;
+      background: #18181b;
+      border: 1px solid #3f3f46;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #a1a1aa;
+      transition: all 0.12s;
+    }
+    .chord-pill.current {
+      background: #78350f;
+      border-color: #fbbf24;
+      color: #fef3c7;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+      transform: translateY(-1px);
+    }
+    .beat-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-left: auto;
+    }
+    .beat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #27272a;
+      border: 1px solid #52525b;
+    }
+    .beat-dot.on {
+      background: #fbbf24;
+      border-color: #fef3c7;
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
+    }
+
+    /* Glowing Improvisation Keyboard */
+    .kb-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.76rem;
+      color: #d4d4d8;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot-chord {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+    }
+    .dot-penta {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: #fde68a;
+      border: 1px solid #d97706;
+    }
+    .pg-keys-wrap {
+      position: relative;
+      display: flex;
+      height: 152px;
+      user-select: none;
+      background: #09090b;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #27272a;
+    }
+    .pg-white {
+      flex: 1;
+      background: #f4f4f5;
+      border: 1px solid #d4d4d8;
+      border-radius: 0 0 5px 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 8px;
+      color: #71717a;
+      font-size: 0.72rem;
+      font-weight: 700;
+      position: relative;
+      transition: background 0.1s, box-shadow 0.1s;
+    }
+    .pg-white .note-name {
+      font-size: 0.68rem;
+      color: #52525b;
+      margin-bottom: 2px;
+    }
+    .pg-white.in-penta {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+    .pg-white.in-chord {
+      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+      color: #451a03;
+      border-color: #d97706;
+      box-shadow: inset 0 -4px 10px rgba(180, 83, 9, 0.35), 0 0 12px rgba(245, 158, 11, 0.45);
+    }
+    .pg-white.pressed,
+    .pg-white:active {
+      background: #fbbf24 !important;
+      color: #18181b !important;
+      transform: translateY(2px);
+    }
+    .pg-black {
+      width: 5.5%;
+      height: 92px;
+      background: #18181b;
+      border: 1px solid #3f3f46;
+      border-radius: 0 0 4px 4px;
+      position: absolute;
+      top: 6px;
+      z-index: 3;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 6px;
+      color: #a1a1aa;
+      font-size: 0.64rem;
+      font-weight: 700;
+      transition: background 0.1s, box-shadow 0.1s;
+    }
+    .pg-black.in-penta {
+      background: #78350f;
+      border-color: #f59e0b;
+      color: #fef3c7;
+    }
+    .pg-black.in-chord {
+      background: #d97706;
+      border-color: #fbbf24;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.7);
+    }
+    .pg-black.pressed,
+    .pg-black:active {
+      background: #fbbf24 !important;
+      color: #18181b !important;
+    }
+    .pg-status-line {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #d4d4d8;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 16-step Piano Roll */
+    .pr-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 4px;
+      padding: 10px;
+    }
+    .pr-table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      user-select: none;
+    }
+    .pr-table th,
+    .pr-table td {
+      border: 1px solid #27272a;
+      text-align: center;
+      padding: 0;
+    }
+    .pr-head {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #a1a1aa;
+      background: #09090b;
+      height: 24px;
+    }
+    .pr-beat-start {
+      border-left: 2px solid #52525b !important;
+    }
+    .pr-pitch {
+      width: 74px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      background: #09090b;
+      padding: 4px 6px !important;
+      white-space: nowrap;
+    }
+    .pr-cell {
+      height: 28px;
+      background: #18181b;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .pr-cell:hover {
+      background: #27272a;
+    }
+    .pr-cell.active {
+      background: #d97706;
+      box-shadow: inset 0 0 0 2px #18181b;
+    }
+    .pr-cell.playing {
+      outline: 2px solid #fef08a;
+      outline-offset: -2px;
+    }
+    .pr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="rhythm-dojo.html">リズム道場</a>
+        <a href="columns.html">Columns</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">INTERACTIVE APP / IMPROVISATION &amp; MIDI PLAYGROUND</span>
+      <h1>コード進行 × 光る鍵盤 即興・作曲プレイグラウンド</h1>
+
+      <p>
+        「どの音を弾けば外れないのか」を目で見て耳で確かめながら、定番コード進行の上で即興演奏と16ステップ打ち込みが楽しめる実践スタジオです。作成したフレーズはそのまま標準MIDIファイル（<code>.mid</code>）としてダウンロードし、DAWや無料作曲ツールに読み込めます。
+      </p>
+
+      <!-- Main Playground Panel -->
+      <section class="app-panel" aria-label="即興・作曲プレイグラウンド">
+        <div class="app-head">
+          <span class="app-badge">STEP 1：バッキング設定 ＆ 光る鍵盤で即興</span>
+          <div class="toggle-row">
+            <button type="button" class="dark-btn play-main" id="pg-play-btn" onclick="togglePlay()">▶ 再生</button>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <div class="control-box" style="grid-column: 1 / -1;">
+            <span class="control-label">コード進行を選択</span>
+            <div class="prog-btn-group" id="prog-btn-group">
+              <button type="button" class="dark-btn active" data-prog="royal" onclick="selectProgression('royal')">王道進行 (F→G→Em→Am)</button>
+              <button type="button" class="dark-btn" data-prog="komuro" onclick="selectProgression('komuro')">小室進行 (Am→F→G→C)</button>
+              <button type="button" class="dark-btn" data-prog="canon" onclick="selectProgression('canon')">カノン進行 (C→G→Am→Em→F→C→F→G)</button>
+              <button type="button" class="dark-btn" data-prog="oneC" onclick="selectProgression('oneC')">1コード (Cメジャー)</button>
+              <button type="button" class="dark-btn" data-prog="oneCm7" onclick="selectProgression('oneCm7')">1コード (Cm7)</button>
+            </div>
+          </div>
+
+          <div class="control-box">
+            <span class="control-label">テンポ（BPM 70〜140）</span>
+            <div class="bpm-row">
+              <input type="range" id="pg-bpm" min="70" max="140" value="105" oninput="updateBpm(this.value)">
+              <span class="bpm-val" id="pg-bpm-val">105 BPM</span>
+            </div>
+          </div>
+
+          <div class="control-box">
+            <span class="control-label">伴奏パート ON / OFF</span>
+            <div class="toggle-row">
+              <button type="button" class="dark-btn active" id="pg-drums-btn" onclick="togglePart('drums')">ドラム: ON</button>
+              <button type="button" class="dark-btn active" id="pg-bass-btn" onclick="togglePart('bass')">ベース: ON</button>
+              <button type="button" class="dark-btn active" id="pg-roll-enable-btn" onclick="togglePart('roll')">打ち込みメロディ: ON</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Current Chord & Beat Indicator -->
+        <div class="chord-timeline" id="chord-timeline"></div>
+
+        <!-- Glowing Keyboard -->
+        <div class="kb-legend">
+          <span class="legend-chip"><span class="dot-chord"></span>今のコードトーン（特に綺麗に溶け合う音）</span>
+          <span class="legend-chip"><span class="dot-penta"></span>ペンタトニック（どの瞬間も外れない音）</span>
+          <span style="margin-left:auto; color:#a1a1aa;" id="pg-scale-label">スケール：Cメジャーペンタ（C D E G A）</span>
+        </div>
+
+        <div class="pg-keys-wrap" id="pg-keyboard">
+          <div class="pg-white" data-note="C4"><span class="note-name">ド</span>A</div>
+          <div class="pg-white" data-note="D4"><span class="note-name">レ</span>S</div>
+          <div class="pg-white" data-note="E4"><span class="note-name">ミ</span>D</div>
+          <div class="pg-white" data-note="F4"><span class="note-name">ファ</span>F</div>
+          <div class="pg-white" data-note="G4"><span class="note-name">ソ</span>G</div>
+          <div class="pg-white" data-note="A4"><span class="note-name">ラ</span>H</div>
+          <div class="pg-white" data-note="B4"><span class="note-name">シ</span>J</div>
+          <div class="pg-white" data-note="C5"><span class="note-name">ド</span>K</div>
+          <div class="pg-white" data-note="D5"><span class="note-name">レ</span>L</div>
+          <div class="pg-white" data-note="E5"><span class="note-name">ミ</span>;</div>
+          <div class="pg-white" data-note="F5"><span class="note-name">ファ</span></div>
+          <div class="pg-white" data-note="G5"><span class="note-name">ソ</span></div>
+
+          <div class="pg-black" data-note="C#4" style="left:5.6%;">W</div>
+          <div class="pg-black" data-note="D#4" style="left:13.9%;">E</div>
+          <div class="pg-black" data-note="F#4" style="left:30.6%;">T</div>
+          <div class="pg-black" data-note="G#4" style="left:38.9%;">Y</div>
+          <div class="pg-black" data-note="A#4" style="left:47.2%;">U</div>
+          <div class="pg-black" data-note="C#5" style="left:63.9%;">O</div>
+          <div class="pg-black" data-note="D#5" style="left:72.2%;">P</div>
+          <div class="pg-black" data-note="F#5" style="left:88.9%;"></div>
+        </div>
+
+        <div class="pg-status-line">
+          <span id="pg-status">鍵盤をクリック、またはPCキーボード（A〜; / W,E,T,Y,U,O,P）で即興演奏できます</span>
+          <span id="pg-last-note" style="color:#fbbf24; font-weight:700;"></span>
+        </div>
+      </section>
+
+      <!-- 16-Step Piano Roll + MIDI Export -->
+      <section class="app-panel" aria-label="16ステップ・ピアノロールとMIDI書き出し">
+        <div class="app-head">
+          <span class="app-badge">STEP 2：16ステップ・簡易ピアノロール（Cメジャーペンタ）＆ MIDI書き出し</span>
+          <span style="font-size:0.76rem; color:#a1a1aa;">クリックで音を並べて再生／そのまま .mid 保存</span>
+        </div>
+
+        <div class="pr-wrap">
+          <table class="pr-table">
+            <thead>
+              <tr>
+                <th class="pr-head">音階</th>
+                <th class="pr-head pr-beat-start">1</th><th class="pr-head">e</th><th class="pr-head">&amp;</th><th class="pr-head">a</th>
+                <th class="pr-head pr-beat-start">2</th><th class="pr-head">e</th><th class="pr-head">&amp;</th><th class="pr-head">a</th>
+                <th class="pr-head pr-beat-start">3</th><th class="pr-head">e</th><th class="pr-head">&amp;</th><th class="pr-head">a</th>
+                <th class="pr-head pr-beat-start">4</th><th class="pr-head">e</th><th class="pr-head">&amp;</th><th class="pr-head">a</th>
+              </tr>
+            </thead>
+            <tbody id="pg-pr-body"></tbody>
+          </table>
+        </div>
+
+        <div class="pr-actions">
+          <button type="button" class="dark-btn" onclick="loadSampleRoll()">サンプルフレーズ</button>
+          <button type="button" class="dark-btn" onclick="clearRoll()">すべてクリア</button>
+          <button type="button" class="dark-btn active" onclick="downloadMidi()" style="margin-left:auto;">⬇ 標準MIDIファイル (.mid) をダウンロード</button>
+        </div>
+      </section>
+
+      <h2 class="section-sub" style="margin-top: 32px;">仕組みを深く知る関連コース・記事</h2>
+      <div class="step-nav">
+        <a href="article-24.html">← ペンタトニックが外れない仕組み</a>
+        <a href="article-56.html">王道・小室・カノン進行の解説</a>
+        <a href="article-55.html">打ち込み（MIDI）の基礎 →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221i"></script>
+  <script src="js/piano-dock.js?v=20261221i"></script>
+  <script>
+    const NOTE_FREQS = {
+      'C4': 261.63, 'C#4': 277.18, 'D4': 293.66, 'D#4': 311.13, 'E4': 329.63,
+      'F4': 349.23, 'F#4': 369.99, 'G4': 392.00, 'G#4': 415.30, 'A4': 440.00,
+      'A#4': 466.16, 'B4': 493.88, 'C5': 523.25, 'C#5': 554.37, 'D5': 587.33,
+      'D#5': 622.25, 'E5': 659.26, 'F5': 698.46, 'F#5': 739.99, 'G5': 783.99
+    };
+
+    const PC_KEY_MAP = {
+      'KeyA': 'C4', 'KeyW': 'C#4', 'KeyS': 'D4', 'KeyE': 'D#4', 'KeyD': 'E4',
+      'KeyF': 'F4', 'KeyT': 'F#4', 'KeyG': 'G4', 'KeyY': 'G#4', 'KeyH': 'A4',
+      'KeyU': 'A#4', 'KeyJ': 'B4', 'KeyK': 'C5', 'KeyO': 'C#5', 'KeyL': 'D5',
+      'KeyP': 'D#5', 'Semicolon': 'E5'
+    };
+
+    const CHORD_DEFS = {
+      'C':   { name: 'C',   bass: 130.81, tones: [261.63, 329.63, 392.00], pcs: ['C', 'E', 'G'], penta: ['C', 'D', 'E', 'G', 'A'] },
+      'G':   { name: 'G',   bass: 98.00,  tones: [246.94, 293.66, 392.00], pcs: ['G', 'B', 'D'], penta: ['C', 'D', 'E', 'G', 'A'] },
+      'Am':  { name: 'Am',  bass: 110.00, tones: [220.00, 261.63, 329.63], pcs: ['A', 'C', 'E'], penta: ['C', 'D', 'E', 'G', 'A'] },
+      'Em':  { name: 'Em',  bass: 82.41,  tones: [246.94, 329.63, 392.00], pcs: ['E', 'G', 'B'], penta: ['C', 'D', 'E', 'G', 'A'] },
+      'F':   { name: 'F',   bass: 87.31,  tones: [261.63, 349.23, 440.00], pcs: ['F', 'A', 'C'], penta: ['C', 'D', 'E', 'G', 'A'] },
+      'Cm7': { name: 'Cm7', bass: 130.81, tones: [261.63, 311.13, 392.00, 466.16], pcs: ['C', 'D#', 'G', 'A#'], penta: ['C', 'D#', 'F', 'G', 'A#'] }
+    };
+
+    const PROGRESSIONS = {
+      royal:  { label: '王道進行', chords: ['F', 'G', 'Em', 'Am'], scaleText: 'Cメジャーペンタ（C D E G A）' },
+      komuro: { label: '小室進行', chords: ['Am', 'F', 'G', 'C'], scaleText: 'Cメジャーペンタ（C D E G A）' },
+      canon:  { label: 'カノン進行', chords: ['C', 'G', 'Am', 'Em', 'F', 'C', 'F', 'G'], scaleText: 'Cメジャーペンタ（C D E G A）' },
+      oneC:   { label: '1コード (Cメジャー)', chords: ['C'], scaleText: 'Cメジャーペンタ（C D E G A）' },
+      oneCm7: { label: '1コード (Cm7)', chords: ['Cm7'], scaleText: 'Cm7ペンタ（C Eb F G Bb）' }
+    };
+
+    const PR_ROWS = [
+      { label: '高いド (C5)', midi: 72, freq: 523.25 },
+      { label: 'ラ (A4)',     midi: 69, freq: 440.00 },
+      { label: 'ソ (G4)',     midi: 67, freq: 392.00 },
+      { label: 'ミ (E4)',     midi: 64, freq: 329.63 },
+      { label: 'レ (D4)',     midi: 62, freq: 293.66 },
+      { label: 'ド (C4)',     midi: 60, freq: 261.63 }
+    ];
+    const PR_COLS = 16;
+    const rollGrid = PR_ROWS.map(() => Array(PR_COLS).fill(false));
+
+    let currentProgKey = 'royal';
+    let bpm = 105;
+    let parts = { drums: true, bass: true, roll: true };
+    let isPlaying = false;
+    let schedulerTimer = null;
+    let nextNoteTime = 0;
+    let currentStep = 0;
+    let currentChordIdx = 0;
+    let uiTimers = [];
+
+    if (window.registerStopHook) {
+      window.registerStopHook(() => {
+        stopSequencer(true);
+      });
+    }
+
+    function getPitchClass(note) {
+      return note.replace(/[0-9]/g, '');
+    }
+
+    function renderTimeline() {
+      const wrap = document.getElementById('chord-timeline');
+      const chords = PROGRESSIONS[currentProgKey].chords;
+      let html = '';
+      chords.forEach((c, idx) => {
+        html += `<div class="chord-pill${idx === currentChordIdx ? ' current' : ''}" data-cidx="${idx}">${c}</div>`;
+      });
+      html += '<div class="beat-dots">';
+      for (let b = 0; b < 4; b++) {
+        html += `<span class="beat-dot" id="beat-dot-${b}"></span>`;
+      }
+      html += '</div>';
+      wrap.innerHTML = html;
+      document.getElementById('pg-scale-label').textContent = 'スケール：' + PROGRESSIONS[currentProgKey].scaleText;
+    }
+
+    function updateKeyboardHighlights(chordName) {
+      const def = CHORD_DEFS[chordName] || CHORD_DEFS['C'];
+      document.querySelectorAll('#pg-keyboard [data-note]').forEach(el => {
+        const pc = getPitchClass(el.dataset.note);
+        el.classList.remove('in-chord', 'in-penta');
+        if (def.pcs.includes(pc)) {
+          el.classList.add('in-chord');
+        } else if (def.penta.includes(pc)) {
+          el.classList.add('in-penta');
+        }
+      });
+    }
+
+    function selectProgression(key) {
+      currentProgKey = key;
+      currentChordIdx = 0;
+      document.querySelectorAll('#prog-btn-group .dark-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.prog === key);
+      });
+      renderTimeline();
+      updateKeyboardHighlights(PROGRESSIONS[key].chords[0]);
+    }
+
+    function updateBpm(val) {
+      bpm = parseInt(val, 10) || 105;
+      document.getElementById('pg-bpm-val').textContent = bpm + ' BPM';
+    }
+
+    function togglePart(part) {
+      parts[part] = !parts[part];
+      const map = { drums: ['pg-drums-btn', 'ドラム'], bass: ['pg-bass-btn', 'ベース'], roll: ['pg-roll-enable-btn', '打ち込みメロディ'] };
+      const [id, label] = map[part];
+      const btn = document.getElementById(id);
+      btn.classList.toggle('active', parts[part]);
+      btn.textContent = `${label}: ${parts[part] ? 'ON' : 'OFF'}`;
+    }
+
+    function playSynthVoice(freq, startTime, dur, type, gainVal) {
+      const ctx = window.getSharedAudioCtx();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type || 'triangle';
+      o.frequency.setValueAtTime(freq, startTime);
+      g.gain.setValueAtTime(0.0001, startTime);
+      g.gain.exponentialRampToValueAtTime(gainVal, startTime + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(startTime);
+      o.stop(startTime + dur + 0.03);
+    }
+
+    function playKick(t) {
+      const ctx = window.getSharedAudioCtx();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(140, t);
+      o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+      g.gain.setValueAtTime(0.32, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 0.2);
+    }
+
+    function playSnare(t) {
+      const ctx = window.getSharedAudioCtx();
+      const bufSize = Math.floor(ctx.sampleRate * 0.12);
+      const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 900;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.16, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(ctx.destination);
+      src.start(t);
+    }
+
+    function playHiHat(t, accent) {
+      const ctx = window.getSharedAudioCtx();
+      const bufSize = Math.floor(ctx.sampleRate * 0.045);
+      const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 6500;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(accent ? 0.07 : 0.04, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(ctx.destination);
+      src.start(t);
+    }
+
+    function scheduleStep(step, chordIdx, time) {
+      const chords = PROGRESSIONS[currentProgKey].chords;
+      const chordName = chords[chordIdx % chords.length];
+      const def = CHORD_DEFS[chordName];
+      const stepDur = 60 / bpm / 4;
+
+      // Chord pad on beat 1 of bar
+      if (step === 0) {
+        def.tones.forEach(f => playSynthVoice(f, time, stepDur * 14, 'triangle', 0.065));
+      }
+
+      // Bass
+      if (parts.bass) {
+        if (step === 0 || step === 6 || step === 8 || step === 14) {
+          const bassFreq = step === 6 ? def.bass * 1.5 : def.bass;
+          playSynthVoice(bassFreq, time, stepDur * 2.2, 'triangle', 0.17);
+        }
+      }
+
+      // Drums
+      if (parts.drums) {
+        if (step === 0 || step === 8 || step === 10) playKick(time);
+        if (step === 4 || step === 12) playSnare(time);
+        if (step % 2 === 0) playHiHat(time, step % 4 === 0);
+      }
+
+      // 16-step Piano Roll melody
+      if (parts.roll) {
+        PR_ROWS.forEach((row, r) => {
+          if (rollGrid[r][step]) {
+            playSynthVoice(row.freq, time, stepDur * 1.8, 'sine', 0.16);
+          }
+        });
+      }
+
+      // Schedule UI update synced to audio time
+      const ctx = window.getSharedAudioCtx();
+      const delayMs = Math.max(0, (time - ctx.currentTime) * 1000);
+      const tid = setTimeout(() => {
+        if (!isPlaying) return;
+        document.querySelectorAll('.chord-pill').forEach((el, idx) => {
+          el.classList.toggle('current', idx === (chordIdx % chords.length));
+        });
+        updateKeyboardHighlights(chordName);
+        const beat = Math.floor(step / 4);
+        for (let b = 0; b < 4; b++) {
+          const dot = document.getElementById('beat-dot-' + b);
+          if (dot) dot.classList.toggle('on', b === beat);
+        }
+        document.querySelectorAll('.pr-cell.playing').forEach(el => el.classList.remove('playing'));
+        document.querySelectorAll(`.pr-cell[data-col="${step}"]`).forEach(el => el.classList.add('playing'));
+      }, delayMs);
+      uiTimers.push(tid);
+    }
+
+    function schedulerLoop() {
+      const ctx = window.getSharedAudioCtx();
+      const stepDur = 60 / bpm / 4;
+      const chords = PROGRESSIONS[currentProgKey].chords;
+      while (nextNoteTime < ctx.currentTime + 0.12) {
+        scheduleStep(currentStep, currentChordIdx, nextNoteTime);
+        nextNoteTime += stepDur;
+        currentStep++;
+        if (currentStep >= 16) {
+          currentStep = 0;
+          currentChordIdx = (currentChordIdx + 1) % chords.length;
+        }
+      }
+    }
+
+    function startSequencer() {
+      if (window.stopAllAudio) window.stopAllAudio();
+      const ctx = window.getSharedAudioCtx();
+      isPlaying = true;
+      currentStep = 0;
+      currentChordIdx = 0;
+      nextNoteTime = ctx.currentTime + 0.05;
+      schedulerTimer = setInterval(schedulerLoop, 25);
+      const btn = document.getElementById('pg-play-btn');
+      btn.textContent = '■ 停止';
+      btn.classList.add('playing');
+      document.getElementById('pg-status').textContent = 'バッキング再生中：光っている鍵盤を自由に弾いてみましょう！';
+    }
+
+    function stopSequencer(fromHook) {
+      isPlaying = false;
+      if (schedulerTimer) {
+        clearInterval(schedulerTimer);
+        schedulerTimer = null;
+      }
+      uiTimers.forEach(t => clearTimeout(t));
+      uiTimers = [];
+      const btn = document.getElementById('pg-play-btn');
+      if (btn) {
+        btn.textContent = '▶ 再生';
+        btn.classList.remove('playing');
+      }
+      document.querySelectorAll('.beat-dot.on').forEach(el => el.classList.remove('on'));
+      document.querySelectorAll('.pr-cell.playing').forEach(el => el.classList.remove('playing'));
+      if (!fromHook) {
+        document.getElementById('pg-status').textContent = '停止しました。鍵盤やピアノロールはいつでも試せます';
+      }
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        stopSequencer(false);
+      } else {
+        startSequencer();
+      }
+    }
+
+    // Glowing Keyboard Interaction
+    function triggerPlaygroundNote(note) {
+      const freq = NOTE_FREQS[note];
+      if (!freq) return;
+      const ctx = window.getSharedAudioCtx();
+      playSynthVoice(freq, ctx.currentTime, 0.55, 'triangle', 0.22);
+      const el = document.querySelector(`#pg-keyboard [data-note="${note}"]`);
+      if (el) {
+        el.classList.add('pressed');
+        setTimeout(() => el.classList.remove('pressed'), 220);
+      }
+      document.getElementById('pg-last-note').textContent = `♪ ${note} (${freq} Hz)`;
+    }
+
+    document.querySelectorAll('#pg-keyboard [data-note]').forEach(el => {
+      el.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        triggerPlaygroundNote(el.dataset.note);
+      });
+      el.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        triggerPlaygroundNote(el.dataset.note);
+      }, { passive: false });
+    });
+
+    // Visual sync for PC keyboard (audio is handled by piano-dock.js to avoid double triggering)
+    window.addEventListener('keydown', (e) => {
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      const note = PC_KEY_MAP[e.code];
+      if (!note) return;
+      const el = document.querySelector(`#pg-keyboard [data-note="${note}"]`);
+      if (el) el.classList.add('pressed');
+      document.getElementById('pg-last-note').textContent = `♪ ${note} (${NOTE_FREQS[note]} Hz)`;
+    });
+
+    window.addEventListener('keyup', (e) => {
+      const note = PC_KEY_MAP[e.code];
+      if (!note) return;
+      const el = document.querySelector(`#pg-keyboard [data-note="${note}"]`);
+      if (el) el.classList.remove('pressed');
+    });
+
+    // 16-Step Piano Roll
+    function renderRoll() {
+      const tbody = document.getElementById('pg-pr-body');
+      tbody.innerHTML = '';
+      PR_ROWS.forEach((row, r) => {
+        const tr = document.createElement('tr');
+        const labelTd = document.createElement('td');
+        labelTd.className = 'pr-pitch';
+        labelTd.textContent = row.label;
+        tr.appendChild(labelTd);
+
+        for (let c = 0; c < PR_COLS; c++) {
+          const td = document.createElement('td');
+          td.className = 'pr-cell' + (c % 4 === 0 ? ' pr-beat-start' : '') + (rollGrid[r][c] ? ' active' : '');
+          td.dataset.row = r;
+          td.dataset.col = c;
+          td.onclick = () => {
+            rollGrid[r][c] = !rollGrid[r][c];
+            td.classList.toggle('active', rollGrid[r][c]);
+            if (rollGrid[r][c]) {
+              const ctx = window.getSharedAudioCtx();
+              playSynthVoice(row.freq, ctx.currentTime, 0.25, 'sine', 0.18);
+            }
+          };
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      });
+    }
+
+    function loadSampleRoll() {
+      clearRoll();
+      rollGrid[5][0] = true;  // C4
+      rollGrid[3][2] = true;  // E4
+      rollGrid[2][4] = true;  // G4
+      rollGrid[1][6] = true;  // A4
+      rollGrid[0][8] = true;  // C5
+      rollGrid[1][10] = true; // A4
+      rollGrid[2][12] = true; // G4
+      rollGrid[3][14] = true; // E4
+      renderRoll();
+    }
+
+    function clearRoll() {
+      for (let r = 0; r < PR_ROWS.length; r++) {
+        for (let c = 0; c < PR_COLS; c++) rollGrid[r][c] = false;
+      }
+      renderRoll();
+    }
+
+    // Pure JS Standard MIDI File (Format 0) Exporter
+    function encodeVLQ(val) {
+      const bytes = [];
+      let v = val >>> 0;
+      bytes.unshift(v & 0x7F);
+      while ((v >>= 7) > 0) {
+        bytes.unshift((v & 0x7F) | 0x80);
+      }
+      return bytes;
+    }
+
+    function downloadMidi() {
+      const PPQ = 480;
+      const stepTicks = PPQ / 4; // 120 ticks per 16th note
+      const noteLenTicks = 100;
+      const events = [];
+
+      // Tempo meta event
+      const usPerBeat = Math.round(60000000 / bpm);
+      events.push({
+        tick: 0,
+        bytes: [0xFF, 0x51, 0x03, (usPerBeat >> 16) & 0xFF, (usPerBeat >> 8) & 0xFF, usPerBeat & 0xFF]
+      });
+
+      for (let c = 0; c < PR_COLS; c++) {
+        const startTick = c * stepTicks;
+        PR_ROWS.forEach((row, r) => {
+          if (rollGrid[r][c]) {
+            events.push({ tick: startTick, bytes: [0x90, row.midi, 100] });
+            events.push({ tick: startTick + noteLenTicks, bytes: [0x80, row.midi, 0] });
+          }
+        });
+      }
+
+      events.sort((a, b) => a.tick - b.tick);
+
+      const trackBytes = [];
+      let prevTick = 0;
+      events.forEach(ev => {
+        const delta = ev.tick - prevTick;
+        prevTick = ev.tick;
+        trackBytes.push(...encodeVLQ(delta), ...ev.bytes);
+      });
+      // End of Track
+      trackBytes.push(0x00, 0xFF, 0x2F, 0x00);
+
+      const header = [
+        0x4D, 0x54, 0x68, 0x64, // "MThd"
+        0x00, 0x00, 0x00, 0x06, // header length 6
+        0x00, 0x00,             // format 0
+        0x00, 0x01,             // 1 track
+        (PPQ >> 8) & 0xFF, PPQ & 0xFF
+      ];
+      const len = trackBytes.length;
+      const trackHeader = [
+        0x4D, 0x54, 0x72, 0x6B, // "MTrk"
+        (len >> 24) & 0xFF, (len >> 16) & 0xFF, (len >> 8) & 0xFF, len & 0xFF
+      ];
+
+      const midiData = new Uint8Array([...header, ...trackHeader, ...trackBytes]);
+      const blob = new Blob([midiData], { type: 'audio/midi' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `soundhack-${currentProgKey}-${bpm}bpm.mid`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Initialize
+    selectProgression('royal');
+    loadSampleRoll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>純正律ハモり＆耳のチューニングトレーナー | SoundHack Lab</title>
+  <meta name="description" content="B♭3・C4・F4・A4の基準音に対し、完全5度(+2ct)・長3度(-14ct)・短3度(+16ct)・短7度(-31ct)の純正律ターゲットに自分の声や楽器を合わせるマイクチューナー＆うなりを聴き分ける耳トレシミュレーター。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221i">
+  <style>
+    .tuner-panel {
+      background: var(--dark-panel);
+      color: #f4f4f5;
+      padding: 22px 24px;
+      margin: 24px 0;
+      border: 1px solid #27272a;
+      border-radius: 6px;
+    }
+    .tuner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #27272a;
+    }
+    .tuner-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fbbf24;
+      letter-spacing: 0.06em;
+    }
+    .tuner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .tuner-box {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+    .tuner-label {
+      display: block;
+      font-size: 0.74rem;
+      color: #a1a1aa;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .btn-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .t-btn {
+      background: #27272a;
+      color: #e4e4e7;
+      border: 1px solid #3f3f46;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s;
+    }
+    .t-btn:hover { background: #3f3f46; color: #ffffff; }
+    .t-btn.active {
+      background: #d97706;
+      border-color: #f59e0b;
+      color: #ffffff;
+    }
+    .t-btn.primary {
+      background: #b45309;
+      border-color: #d97706;
+      color: #ffffff;
+      padding: 9px 18px;
+      font-size: 0.86rem;
+    }
+    .t-btn.danger {
+      background: #dc2626;
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+    .target-summary {
+      background: #18181b;
+      border: 1px solid #3f3f46;
+      border-radius: 4px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+    .target-freq-strong {
+      color: #fbbf24;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Meter */
+    .meter-card {
+      background: #09090b;
+      border: 1px solid #27272a;
+      border-radius: 6px;
+      padding: 18px 16px;
+      margin-top: 14px;
+      text-align: center;
+    }
+    .meter-readout {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .meter-note {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .meter-cents {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fbbf24;
+      min-width: 110px;
+    }
+    .meter-cents.just-ok {
+      color: #34d399;
+    }
+    .meter-bar-wrap {
+      position: relative;
+      height: 28px;
+      background: #18181b;
+      border: 1px solid #3f3f46;
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 10px auto;
+      max-width: 560px;
+    }
+    .meter-just-zone {
+      position: absolute;
+      left: 45%;
+      width: 10%;
+      top: 0;
+      bottom: 0;
+      background: rgba(52, 211, 153, 0.25);
+      border-left: 1px dashed #34d399;
+      border-right: 1px dashed #34d399;
+    }
+    .meter-center-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #34d399;
+      transform: translateX(-50%);
+    }
+    .meter-needle {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      width: 8px;
+      border-radius: 4px;
+      background: #fbbf24;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: left 0.08s ease-out, background 0.12s;
+    }
+    .meter-needle.just-ok {
+      background: #34d399;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+    }
+    .meter-scale-labels {
+      display: flex;
+      justify-content: space-between;
+      max-width: 560px;
+      margin: 4px auto 0;
+      font-size: 0.72rem;
+      color: #a1a1aa;
+    }
+    .mic-error-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: rgba(220, 38, 38, 0.14);
+      border: 1px solid #ef4444;
+      border-radius: 4px;
+      color: #fecaca;
+      font-size: 0.84rem;
+      text-align: left;
+      line-height: 1.65;
+    }
+
+    /* Simulator */
+    .sim-slider-wrap {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 4px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .sim-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+    }
+    .sim-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: #f59e0b;
+      cursor: pointer;
+    }
+    .sim-val-pill {
+      min-width: 112px;
+      text-align: center;
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: #27272a;
+      color: #fbbf24;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .quiz-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 4px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid #d97706;
+      font-size: 0.85rem;
+      color: #fef3c7;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">Sound<span>Hack</span> Lab</a>
+        <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
+      </div>
+      <nav class="nav-links">
+        <a href="rhythm-dojo.html">リズム道場</a>
+        <a href="columns.html">Columns</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">INTERACTIVE APP / JUST INTONATION TRAINER</span>
+      <h1>純正律ハモり＆耳のチューニングトレーナー</h1>
+
+      <p>
+        ピアノなどの「12平均律」と、声や管・弦楽器がハモるときに使う「純正律」には、数セント〜数十セントの差があります。このトレーナーでは、基準音に対して純正律のハモりポイントを<strong>マイクで実践測定（モード1）</strong>したり、マイクなしで<strong>「うなり」が消える瞬間を耳で探す（モード2）</strong>ことができます。
+      </p>
+
+      <!-- Common Reference & Interval Selector -->
+      <section class="tuner-panel" aria-label="基準音と目標音程の設定">
+        <div class="tuner-head">
+          <span class="tuner-badge">STEP 1：基準音と目標ハモり音程を選ぶ</span>
+          <button type="button" class="t-btn" id="ref-drone-btn" onclick="toggleRefDrone()">♪ 基準音だけを鳴らす</button>
+        </div>
+
+        <div class="tuner-grid">
+          <div class="tuner-box">
+            <span class="tuner-label">基準音（ルート）</span>
+            <div class="btn-wrap" id="root-btn-group">
+              <button type="button" class="t-btn" data-root="Bb3" onclick="selectRoot('Bb3')">B♭3 (233.1Hz)</button>
+              <button type="button" class="t-btn active" data-root="C4" onclick="selectRoot('C4')">C4 (261.6Hz)</button>
+              <button type="button" class="t-btn" data-root="F4" onclick="selectRoot('F4')">F4 (349.2Hz)</button>
+              <button type="button" class="t-btn" data-root="A4" onclick="selectRoot('A4')">A4 (440.0Hz)</button>
+            </div>
+          </div>
+
+          <div class="tuner-box">
+            <span class="tuner-label">目標ハモり音程（平均律からの純正律補正）</span>
+            <div class="btn-wrap" id="interval-btn-group">
+              <button type="button" class="t-btn" data-iv="unison" onclick="selectInterval('unison')">完全1度 (0ct)</button>
+              <button type="button" class="t-btn" data-iv="fifth" onclick="selectInterval('fifth')">完全5度 (+2ct)</button>
+              <button type="button" class="t-btn active" data-iv="maj3" onclick="selectInterval('maj3')">長3度 (-14ct)</button>
+              <button type="button" class="t-btn" data-iv="min3" onclick="selectInterval('min3')">短3度 (+16ct)</button>
+              <button type="button" class="t-btn" data-iv="min7" onclick="selectInterval('min7')">短7度 (-31ct)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="target-summary">
+          <div>
+            <span style="color:#a1a1aa;">現在のターゲット：</span>
+            <strong id="target-desc" style="color:#ffffff;">C4 ＋ 長3度 (純正律 5:4)</strong>
+          </div>
+          <div>
+            <span style="color:#a1a1aa;">目標周波数：</span>
+            <span class="target-freq-strong" id="target-freq-text">327.03 Hz</span>
+            <span style="font-size:0.76rem; color:#a1a1aa;" id="target-et-diff">(12平均律 329.63 Hz より -13.7 ct)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mode 1: Mic Input -->
+      <section class="tuner-panel" aria-label="モード1 マイク入力チューナー">
+        <div class="tuner-head">
+          <span class="tuner-badge">モード1：マイク入力モード（自分の声・楽器で純正律に合わせる）</span>
+          <div class="btn-wrap">
+            <button type="button" class="t-btn primary" id="mic-toggle-btn" onclick="toggleMic()">🎤 マイク測定を開始</button>
+          </div>
+        </div>
+
+        <p style="font-size:0.84rem; color:#d4d4d8; margin:0 0 10px;">
+          上の「基準音だけを鳴らす」をONにして聴きながら、目標のハモり音程を声や楽器で出してみてください。純正律のターゲットに±5セント以内で合うとゲージが緑に光ります。
+        </p>
+
+        <div class="meter-card">
+          <div class="meter-readout">
+            <span class="meter-note" id="mic-freq-display">-- Hz</span>
+            <span class="meter-cents" id="mic-cents-display">待機中</span>
+          </div>
+          <div class="meter-bar-wrap">
+            <div class="meter-just-zone"></div>
+            <div class="meter-center-line"></div>
+            <div class="meter-needle" id="mic-needle"></div>
+          </div>
+          <div class="meter-scale-labels">
+            <span>-50 ct（低い ♭）</span>
+            <span style="color:#34d399; font-weight:700;">0 ct（純正律ジャスト）</span>
+            <span>+50 ct（高い ♯）</span>
+          </div>
+
+          <div class="mic-error-box" id="mic-error-box"></div>
+        </div>
+      </section>
+
+      <!-- Mode 2: Ear Training Simulator -->
+      <section class="tuner-panel" aria-label="モード2 耳トレ・シミュレーター">
+        <div class="tuner-head">
+          <span class="tuner-badge">モード2：耳トレ・シミュレーター（マイクなしで「うなり」を聴き分ける）</span>
+          <div class="btn-wrap">
+            <button type="button" class="t-btn primary" id="sim-play-btn" onclick="toggleSimulator()">▶ 基準音＋模擬音を同時に鳴らす</button>
+          </div>
+        </div>
+
+        <p style="font-size:0.84rem; color:#d4d4d8; margin:0 0 12px;">
+          基準音と模擬音の2音を同時に鳴らしながら、スライダーを左右に動かしてみてください。純正律のポイント（0 ct）からズレるほど「ワワワ…」という<strong>うなり</strong>が速くなり、ジャストの位置で波がピタッと消えて溶け合います。
+        </p>
+
+        <div class="sim-slider-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:0.82rem; font-weight:700; color:#e4e4e7;">模擬音のセントズレ（純正律ターゲット基準：-30ct 〜 +30ct）</span>
+            <span class="sim-val-pill" id="sim-offset-label">0 ct（純正律）</span>
+          </div>
+
+          <div class="sim-slider-row">
+            <span style="font-size:0.75rem; color:#a1a1aa;">-30ct</span>
+            <input type="range" id="sim-slider" min="-30" max="30" step="1" value="0" oninput="onSimSlider(this.value)">
+            <span style="font-size:0.75rem; color:#a1a1aa;">+30ct</span>
+          </div>
+
+          <div class="btn-wrap" style="margin-top:10px;">
+            <button type="button" class="t-btn" onclick="jumpSimToJust()">純正律ジャスト (0 ct) に合わせる</button>
+            <button type="button" class="t-btn" onclick="jumpSimToET()">12平均律の位置を聴く</button>
+            <button type="button" class="t-btn active" id="quiz-start-btn" onclick="startQuiz()" style="margin-left:auto;">🎲 ランダム出題クイズ</button>
+            <button type="button" class="t-btn" id="quiz-check-btn" onclick="checkQuiz()" style="display:none; background:#059669; border-color:#10b981; color:#fff;">✓ 答え合わせ</button>
+          </div>
+
+          <div class="quiz-banner" id="quiz-banner"></div>
+        </div>
+      </section>
+
+      <h2 class="section-sub" style="margin-top: 32px;">仕組みを深く知る関連コース・記事</h2>
+      <div class="step-nav">
+        <a href="article-20.html">← 純正律と12平均律の仕組み</a>
+        <a href="article-45.html">3度・5度・7度の純正律ハモり方 →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221i"></script>
+  <script src="js/piano-dock.js?v=20261221i"></script>
+  <script>
+    const ROOTS = {
+      'Bb3': { label: 'B♭3', freq: 233.0819 },
+      'C4':  { label: 'C4',  freq: 261.6256 },
+      'F4':  { label: 'F4',  freq: 349.2282 },
+      'A4':  { label: 'A4',  freq: 440.0000 }
+    };
+
+    const INTERVALS = {
+      'unison': { label: '完全1度', ratio: 1,     ratioLabel: '1:1', semitones: 0,  jiDiff: 0 },
+      'fifth':  { label: '完全5度', ratio: 3 / 2, ratioLabel: '3:2', semitones: 7,  jiDiff: +1.96 },
+      'maj3':   { label: '長3度',   ratio: 5 / 4, ratioLabel: '5:4', semitones: 4,  jiDiff: -13.69 },
+      'min3':   { label: '短3度',   ratio: 6 / 5, ratioLabel: '6:5', semitones: 3,  jiDiff: +15.64 },
+      'min7':   { label: '短7度',   ratio: 7 / 4, ratioLabel: '7:4', semitones: 10, jiDiff: -31.17 }
+    };
+
+    let currentRoot = 'C4';
+    let currentIv = 'maj3';
+
+    // Audio nodes
+    let refDroneOsc = null;
+    let refDroneGain = null;
+
+    let simPlaying = false;
+    let simRootOsc = null;
+    let simHarmOsc = null;
+    let simGain = null;
+    let simOffsetCents = 0;
+
+    let quizActive = false;
+    let quizCount = 0;
+    let quizScore = 0;
+
+    // Mic state
+    let micRunning = false;
+    let micStream = null;
+    let micSource = null;
+    let micAnalyser = null;
+    let micRafId = null;
+
+    if (window.registerStopHook) {
+      window.registerStopHook(() => {
+        stopRefDrone(true);
+        stopSimulator(true);
+        stopMic();
+      });
+    }
+
+    function getTargetFreq() {
+      return ROOTS[currentRoot].freq * INTERVALS[currentIv].ratio;
+    }
+
+    function getETFreq() {
+      return ROOTS[currentRoot].freq * Math.pow(2, INTERVALS[currentIv].semitones / 12);
+    }
+
+    function updateTargetSummary() {
+      const r = ROOTS[currentRoot];
+      const iv = INTERVALS[currentIv];
+      const jiFreq = getTargetFreq();
+      const etFreq = getETFreq();
+      const diffSign = iv.jiDiff >= 0 ? '+' : '';
+      document.getElementById('target-desc').textContent = `${r.label} ＋ ${iv.label} (純正律 ${iv.ratioLabel})`;
+      document.getElementById('target-freq-text').textContent = `${jiFreq.toFixed(2)} Hz`;
+      document.getElementById('target-et-diff').textContent = `(12平均律 ${etFreq.toFixed(2)} Hz より ${diffSign}${iv.jiDiff.toFixed(1)} ct)`;
+
+      // Update live oscillators if playing
+      const ctx = window.getSharedAudioCtx ? window.getSharedAudioCtx() : null;
+      if (ctx && refDroneOsc) {
+        refDroneOsc.frequency.setTargetAtTime(r.freq, ctx.currentTime, 0.02);
+      }
+      if (ctx && simPlaying && simRootOsc && simHarmOsc) {
+        simRootOsc.frequency.setTargetAtTime(r.freq, ctx.currentTime, 0.02);
+        updateSimHarmFreq();
+      }
+    }
+
+    function selectRoot(key) {
+      currentRoot = key;
+      document.querySelectorAll('#root-btn-group .t-btn').forEach(b => b.classList.toggle('active', b.dataset.root === key));
+      updateTargetSummary();
+    }
+
+    function selectInterval(key) {
+      currentIv = key;
+      document.querySelectorAll('#interval-btn-group .t-btn').forEach(b => b.classList.toggle('active', b.dataset.iv === key));
+      updateTargetSummary();
+    }
+
+    // Reference Drone
+    function toggleRefDrone() {
+      if (refDroneOsc) {
+        stopRefDrone(false);
+      } else {
+        stopSimulator(false);
+        const ctx = window.getSharedAudioCtx();
+        const now = ctx.currentTime;
+        refDroneGain = ctx.createGain();
+        refDroneGain.gain.setValueAtTime(0.001, now);
+        refDroneGain.gain.exponentialRampToValueAtTime(0.16, now + 0.06);
+        refDroneOsc = ctx.createOscillator();
+        refDroneOsc.type = 'triangle';
+        refDroneOsc.frequency.setValueAtTime(ROOTS[currentRoot].freq, now);
+        refDroneOsc.connect(refDroneGain);
+        refDroneGain.connect(ctx.destination);
+        refDroneOsc.start(now);
+
+        const btn = document.getElementById('ref-drone-btn');
+        btn.classList.add('active');
+        btn.textContent = '■ 基準音を止める';
+      }
+    }
+
+    function stopRefDrone(fromHook) {
+      if (refDroneOsc) {
+        try { refDroneOsc.stop(); } catch (e) {}
+        refDroneOsc = null;
+      }
+      if (refDroneGain) {
+        try { refDroneGain.disconnect(); } catch (e) {}
+        refDroneGain = null;
+      }
+      const btn = document.getElementById('ref-drone-btn');
+      if (btn) {
+        btn.classList.remove('active');
+        btn.textContent = '♪ 基準音だけを鳴らす';
+      }
+    }
+
+    // Mode 1: Mic Input & Autocorrelation Pitch Detection
+    async function toggleMic() {
+      if (micRunning) {
+        stopMic();
+        return;
+      }
+      const errBox = document.getElementById('mic-error-box');
+      errBox.style.display = 'none';
+      errBox.innerHTML = '';
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showMicError('お使いのブラウザはマイク入力（getUserMedia）に対応していないか、HTTPS環境ではありません。下の「モード2：耳トレ・シミュレーター」をお試しください。');
+        return;
+      }
+
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+        });
+        const ctx = window.getSharedAudioCtx();
+        micSource = ctx.createMediaStreamSource(micStream);
+        micAnalyser = ctx.createAnalyser();
+        micAnalyser.fftSize = 2048;
+        micSource.connect(micAnalyser);
+
+        micRunning = true;
+        const btn = document.getElementById('mic-toggle-btn');
+        btn.textContent = '■ マイク測定を停止';
+        btn.classList.add('danger');
+        document.getElementById('mic-cents-display').textContent = '音を出してください…';
+        detectPitchLoop();
+      } catch (err) {
+        let msg = 'マイクへのアクセスが許可されませんでした。ブラウザのアドレスバー付近のマイク許可設定を確認してください。';
+        if (err && err.name === 'NotFoundError') {
+          msg = '使用可能なマイクが見つかりませんでした。マイクが接続されているか確認してください。';
+        }
+        showMicError(msg + '<br>※マイクが使えない環境でも、下の<strong>「モード2：耳トレ・シミュレーター」</strong>で純正律の響きとウナリをそのまま体験できます。');
+      }
+    }
+
+    function showMicError(html) {
+      const errBox = document.getElementById('mic-error-box');
+      errBox.innerHTML = html;
+      errBox.style.display = 'block';
+    }
+
+    function stopMic() {
+      micRunning = false;
+      if (micRafId) {
+        cancelAnimationFrame(micRafId);
+        micRafId = null;
+      }
+      if (micSource) {
+        try { micSource.disconnect(); } catch (e) {}
+        micSource = null;
+      }
+      if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+      }
+      const btn = document.getElementById('mic-toggle-btn');
+      if (btn) {
+        btn.textContent = '🎤 マイク測定を開始';
+        btn.classList.remove('danger');
+      }
+      document.getElementById('mic-freq-display').textContent = '-- Hz';
+      const centsEl = document.getElementById('mic-cents-display');
+      centsEl.textContent = '待機中';
+      centsEl.classList.remove('just-ok');
+      const needle = document.getElementById('mic-needle');
+      needle.style.left = '50%';
+      needle.classList.remove('just-ok');
+    }
+
+    function autoCorrelate(buf, sampleRate) {
+      const SIZE = buf.length;
+      let rms = 0;
+      for (let i = 0; i < SIZE; i++) rms += buf[i] * buf[i];
+      rms = Math.sqrt(rms / SIZE);
+      if (rms < 0.015) return -1;
+
+      let r1 = 0, r2 = SIZE - 1;
+      const thres = 0.2;
+      for (let i = 0; i < SIZE / 2; i++) {
+        if (Math.abs(buf[i]) < thres) { r1 = i; break; }
+      }
+      for (let i = 1; i < SIZE / 2; i++) {
+        if (Math.abs(buf[SIZE - i]) < thres) { r2 = SIZE - i; break; }
+      }
+
+      const slice = buf.slice(r1, r2);
+      const len = slice.length;
+      if (len < 32) return -1;
+
+      const c = new Float32Array(len);
+      for (let i = 0; i < len; i++) {
+        let sum = 0;
+        for (let j = 0; j < len - i; j++) {
+          sum += slice[j] * slice[j + i];
+        }
+        c[i] = sum;
+      }
+
+      let d = 0;
+      while (d < len - 1 && c[d] > c[d + 1]) d++;
+      let maxval = -1, maxpos = -1;
+      for (let i = d; i < len; i++) {
+        if (c[i] > maxval) {
+          maxval = c[i];
+          maxpos = i;
+        }
+      }
+      if (maxpos <= 0 || maxval < c[0] * 0.45) return -1;
+
+      let T0 = maxpos;
+      if (maxpos > 0 && maxpos < len - 1) {
+        const x1 = c[maxpos - 1], x2 = c[maxpos], x3 = c[maxpos + 1];
+        const a = (x1 + x3 - 2 * x2) / 2;
+        const b = (x3 - x1) / 2;
+        if (a) T0 = maxpos - b / (2 * a);
+      }
+      return sampleRate / T0;
+    }
+
+    function detectPitchLoop() {
+      if (!micRunning || !micAnalyser) return;
+      const buf = new Float32Array(micAnalyser.fftSize);
+      micAnalyser.getFloatTimeDomainData(buf);
+      const ctx = window.getSharedAudioCtx();
+      const freq = autoCorrelate(buf, ctx.sampleRate);
+
+      if (freq > 60 && freq < 1600) {
+        document.getElementById('mic-freq-display').textContent = `${freq.toFixed(1)} Hz`;
+        const target = getTargetFreq();
+        // Octave-folded comparison against target so any octave works smoothly
+        let cents = 1200 * Math.log2(freq / target);
+        while (cents > 600) cents -= 1200;
+        while (cents < -600) cents += 1200;
+
+        const clamped = Math.max(-50, Math.min(50, cents));
+        const pct = 50 + (clamped / 50) * 46;
+        const needle = document.getElementById('mic-needle');
+        needle.style.left = pct + '%';
+
+        const isJust = Math.abs(cents) <= 5;
+        needle.classList.toggle('just-ok', isJust);
+
+        const centsEl = document.getElementById('mic-cents-display');
+        const sign = cents >= 0 ? '+' : '';
+        centsEl.textContent = isJust ? `${sign}${cents.toFixed(1)} ct ★ジャスト!` : `${sign}${cents.toFixed(1)} ct`;
+        centsEl.classList.toggle('just-ok', isJust);
+      }
+      micRafId = requestAnimationFrame(detectPitchLoop);
+    }
+
+    // Mode 2: Ear Training Simulator
+    function updateSimHarmFreq() {
+      if (!simHarmOsc) return;
+      const ctx = window.getSharedAudioCtx();
+      const jiFreq = getTargetFreq();
+      const freq = jiFreq * Math.pow(2, simOffsetCents / 1200);
+      simHarmOsc.frequency.setTargetAtTime(freq, ctx.currentTime, 0.015);
+    }
+
+    function toggleSimulator() {
+      if (simPlaying) {
+        stopSimulator(false);
+      } else {
+        stopRefDrone(false);
+        const ctx = window.getSharedAudioCtx();
+        const now = ctx.currentTime;
+        simGain = ctx.createGain();
+        simGain.gain.setValueAtTime(0.001, now);
+        simGain.gain.exponentialRampToValueAtTime(0.16, now + 0.06);
+        simGain.connect(ctx.destination);
+
+        simRootOsc = ctx.createOscillator();
+        simRootOsc.type = 'triangle';
+        simRootOsc.frequency.setValueAtTime(ROOTS[currentRoot].freq, now);
+        simRootOsc.connect(simGain);
+        simRootOsc.start(now);
+
+        simHarmOsc = ctx.createOscillator();
+        simHarmOsc.type = 'triangle';
+        const jiFreq = getTargetFreq();
+        simHarmOsc.frequency.setValueAtTime(jiFreq * Math.pow(2, simOffsetCents / 1200), now);
+        simHarmOsc.connect(simGain);
+        simHarmOsc.start(now);
+
+        simPlaying = true;
+        const btn = document.getElementById('sim-play-btn');
+        btn.textContent = '■ 模擬音を止める';
+        btn.classList.add('danger');
+      }
+    }
+
+    function stopSimulator(fromHook) {
+      simPlaying = false;
+      if (simRootOsc) { try { simRootOsc.stop(); } catch (e) {} simRootOsc = null; }
+      if (simHarmOsc) { try { simHarmOsc.stop(); } catch (e) {} simHarmOsc = null; }
+      if (simGain) { try { simGain.disconnect(); } catch (e) {} simGain = null; }
+      const btn = document.getElementById('sim-play-btn');
+      if (btn) {
+        btn.textContent = '▶ 基準音＋模擬音を同時に鳴らす';
+        btn.classList.remove('danger');
+      }
+    }
+
+    function onSimSlider(val) {
+      simOffsetCents = parseInt(val, 10) || 0;
+      updateSimHarmFreq();
+      const label = document.getElementById('sim-offset-label');
+      if (quizActive) {
+        label.textContent = '??? ct（探索中）';
+      } else {
+        const sign = simOffsetCents > 0 ? '+' : '';
+        label.textContent = simOffsetCents === 0 ? '0 ct（純正律）' : `${sign}${simOffsetCents} ct`;
+      }
+    }
+
+    function jumpSimToJust() {
+      quizActive = false;
+      document.getElementById('quiz-check-btn').style.display = 'none';
+      document.getElementById('quiz-banner').style.display = 'none';
+      document.getElementById('sim-slider').value = 0;
+      onSimSlider(0);
+    }
+
+    function jumpSimToET() {
+      quizActive = false;
+      document.getElementById('quiz-check-btn').style.display = 'none';
+      document.getElementById('quiz-banner').style.display = 'none';
+      // 12-ET offset relative to Just Intonation target
+      const etOffset = Math.round(-INTERVALS[currentIv].jiDiff);
+      const clamped = Math.max(-30, Math.min(30, etOffset));
+      document.getElementById('sim-slider').value = clamped;
+      onSimSlider(clamped);
+    }
+
+    function startQuiz() {
+      const ivKeys = ['fifth', 'maj3', 'min3', 'min7'];
+      const randIv = ivKeys[Math.floor(Math.random() * ivKeys.length)];
+      selectInterval(randIv);
+
+      // Random starting offset away from 0 (-26..-10 or +10..+26)
+      const dir = Math.random() < 0.5 ? -1 : 1;
+      const randOffset = dir * (10 + Math.floor(Math.random() * 17));
+      quizActive = true;
+      document.getElementById('sim-slider').value = randOffset;
+      onSimSlider(randOffset);
+
+      document.getElementById('quiz-check-btn').style.display = 'inline-block';
+      const banner = document.getElementById('quiz-banner');
+      banner.style.display = 'block';
+      banner.innerHTML = `<strong>🎲 クイズ出題中（目標：${INTERVALS[randIv].label}）</strong> — スライダーを動かして「うなり」が消える純正律ポイントを見つけたら「答え合わせ」を押してください！`;
+
+      if (!simPlaying) toggleSimulator();
+    }
+
+    function checkQuiz() {
+      if (!quizActive) return;
+      quizActive = false;
+      quizCount++;
+      const err = Math.abs(simOffsetCents);
+      const ok = err <= 3;
+      if (ok) quizScore++;
+
+      document.getElementById('quiz-check-btn').style.display = 'none';
+      onSimSlider(simOffsetCents);
+
+      const banner = document.getElementById('quiz-banner');
+      const sign = simOffsetCents > 0 ? '+' : '';
+      if (ok) {
+        banner.innerHTML = `<strong>🎉 正解！（誤差 ${sign}${simOffsetCents} ct）</strong> — うなりが消える純正律の響きを正確に捉えました！（正解数: ${quizScore}/${quizCount}）`;
+      } else {
+        banner.innerHTML = `<strong>惜しい！（現在 ${sign}${simOffsetCents} ct / 正解は 0 ct）</strong> — 「純正律ジャスト (0 ct) に合わせる」を押して、うなりが消える瞬間を聴き比べてみましょう。（正解数: ${quizScore}/${quizCount}）`;
+      }
+    }
+
+    updateTargetSummary();
+  </script>
+</body>
+</html>
