@@ -2035,3 +2035,64 @@ a.column-strip .column-strip-badge {
   background: var(--accent-soft);
   color: var(--accent);
 }
+
+/* Hero App List Selector */
+.hero-app-box {
+  margin-top: 20px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  backdrop-filter: blur(10px);
+}
+
+.hero-app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.hero-app-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.hero-app-all {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.hero-app-all:hover {
+  text-decoration: underline;
+}
+
+.hero-app-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero-app-select {
+  flex: 1 1 280px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 9px 12px;
+  border: 1px solid #d4d4d8;
+  background: #ffffff;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.hero-app-select:focus {
+  outline: none;
+  border-color: var(--ink-primary);
+}

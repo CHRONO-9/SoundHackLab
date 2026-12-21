@@ -31,7 +31,7 @@
   }
   </script>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=20261221i">
+  <link rel="stylesheet" href="css/style.css?v=20261221j">
 </head>
 <body>
   <div class="bg-landscape" aria-hidden="true"></div>
@@ -43,6 +43,7 @@
         <span class="brand-sub">音の「仕組み」を解き明かす実践音楽理論</span>
       </div>
       <nav class="nav-links">
+        <a href="apps.html">Apps</a>
         <a href="rhythm-dojo.html">リズム道場</a>
         <a href="columns.html">Columns</a>
         <a href="about.html">About</a>
@@ -62,6 +63,24 @@
       <span class="philosophy-label">Philosophy（音楽への想い）</span>
       音楽は、神様が人間に与えた最大の贈り物であり、言語を超えた感情との会話です。
       私たちが音の仕組みを学ぶのは、人々の心の豊かさと平和のために、この贈り物をより自由に、深く分かち合うためです。
+    </div>
+
+    <div class="hero-app-box">
+      <div class="hero-app-header">
+        <span class="hero-app-label">INTERACTIVE APPS（実践アプリを選ぶ）</span>
+        <a href="apps.html" class="hero-app-all">アプリ一覧ページを見る →</a>
+      </div>
+      <div class="hero-app-controls">
+        <select id="hero-app-select" class="hero-app-select" aria-label="実践アプリを選択">
+          <option value="app-playground.html">コード進行 × 光る鍵盤プレイグラウンド（即興・MIDI作曲）</option>
+          <option value="app-tuner.html">純正律ハモり＆耳のチューニングトレーナー（マイク・耳トレ）</option>
+          <option value="app-rhythm.html">リズム道場 Pro（裏拍・シャッフル・無音テスト）</option>
+          <option value="app-circle.html">触れる五度圏 × 移調楽器ナビゲーター（C/B♭/E♭/F管）</option>
+          <option value="app-flute-quiz.html">フルート加線＆運指フラッシュカード（中高音域トレーニング）</option>
+          <option value="rhythm-dojo.html">リズム道場（Lv1〜20＋修了試験）</option>
+        </select>
+        <button type="button" class="next-step-cta" onclick="openSelectedApp()">アプリを開く →</button>
+      </div>
     </div>
   </section>
 
@@ -87,19 +106,6 @@
     </div>
 
     <div class="column-list" id="top-column-list"></div>
-
-    <div class="section-head" id="apps" style="margin-top: 40px;">
-      <h2>実践アプリ・ツール</h2>
-      <span class="section-num">INTERACTIVE APPS</span>
-    </div>
-
-    <div class="app-tile-grid">
-      <a href="app-playground.html" class="app-tile">
-        <div>
-          <span class="app-tile-kicker">APP 01 / COMPOSE &amp; ADLIB</span>
-          <h3 class="app-tile-title">コード進行 × 光る鍵盤プレイグラウンド</h3>
-          <p class="app-tile-desc">王道進行や1コード伴奏を鳴らしながら外れない音で即興演奏。4小節ピアノロールのMIDI書き出しにも対応。</p>
-        </div>
         <div class="app-tile-cta">アプリを開く →</div>
       </a>
       <a href="app-tuner.html" class="app-tile">
@@ -171,8 +177,8 @@
     </div>
   </div>
 
-  <script src="js/articles-data.js?v=20261221i"></script>
-  <script src="js/piano-dock.js?v=20261221i"></script>
+  <script src="js/articles-data.js?v=20261221j"></script>
+  <script src="js/piano-dock.js?v=20261221j"></script>
   <script>
     function renderLevelTiles() {
       const container = document.getElementById('level-tile-grid');
@@ -267,6 +273,13 @@
         `;
       }).join('');
     }
+
+    window.openSelectedApp = function () {
+      const sel = document.getElementById('hero-app-select');
+      if (sel && sel.value) {
+        window.location.href = sel.value;
+      }
+    };
 
     renderCourseTiles();
     renderBottomColumns();

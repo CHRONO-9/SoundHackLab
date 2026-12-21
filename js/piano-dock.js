@@ -282,6 +282,7 @@
             <h4>学習ガイド</h4>
             <ul class="footer-links">
               <li><a href="index.html">トップ（目的別コース・カテゴリ）</a></li>
+              <li><a href="apps.html">実践アプリ・ツール一覧</a></li>
               <li><a href="rhythm-dojo.html">リズム道場</a></li>
               <li><a href="columns.html">読み物コラム一覧</a></li>
             </ul>
