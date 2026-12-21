@@ -131,8 +131,7 @@ window.SOUNDHACK_ARTICLES = [
     levelLabel: "基礎知識 / 音の高さと鍵盤の基本",
     title: "初心者のための譜面の読み方 — まずは覚える最小限の基礎",
     practice: "練習：ド・レ・ミ・ファ・ソを1音ずつゆっくり弾いてみる",
-    related: ["article-3", "article-7", "article-12"],
-    youtubeId: "bk57aJ4Zyec"
+    related: ["article-3", "article-7", "article-12"]
   },
   {
     id: "article-3",
@@ -252,8 +251,7 @@ window.SOUNDHACK_ARTICLES = [
     levelLabel: "音の仕組み / 音響と音律の仕組み",
     title: "なぜ「ドとソ」は美しいのか？ピタゴラスが見つけた『2：3』の魔法",
     practice: "練習：どの音からでも1度と5度（完全5度）を押さえる",
-    related: ["article-29", "article-19", "article-20"],
-    youtubeId: "lnOth7cukoU"
+    related: ["article-29", "article-19", "article-20"]
   },
   {
     id: "article-4",
@@ -383,8 +381,7 @@ window.SOUNDHACK_ARTICLES = [
     levelLabel: "音の仕組み / 音響と音律の仕組み",
     title: "完全5度で音階を「生成」する — ピタゴラス音律と5音・7音・12音の誕生",
     practice: "練習：ド→ソ→レ→ラ→ミと5度で積み上げ、並べ替えると5音階（ペンタ）になることを弾いて確かめる",
-    related: ["article-20", "article-23", "article-26"],
-    youtubeId: "DSGV7Llsw9M"
+    related: ["article-20", "article-23", "article-26"]
   },
   {
     id: "article-28",
