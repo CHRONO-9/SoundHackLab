@@ -683,3 +683,59 @@ window.SOUNDHACK_COLUMNS = [
     related: []
   }
 ];
+
+/**
+ * SoundHack Lab — Goal-Oriented Model Courses
+ */
+window.SOUNDHACK_COURSES = [
+  {
+    id: "flute-band",
+    badge: "COURSE 01",
+    title: "大人からのフルート × 吹奏楽デビュー",
+    url: "course-flute.html",
+    startUrl: "article-30.html",
+    startLabel: "第1回（構え方と呼吸）から始める",
+    description: "楽器の構え・最初の1音から、加線の譜読み・♭系スケール・純正律のハモり・合奏実践まで、吹奏楽団で演奏するための最短ルートです。",
+    phases: [
+      {
+        id: "flute-phase-1",
+        title: "Phase 1：最初の1音と譜読み・リズムの基礎",
+        description: "楽器の組み立て・呼吸・アンブシュアから、加線の読み方・運指・タンギング・リズムの基本までを身につけます。",
+        articleIds: [
+          "article-30", "article-31", "article-36",
+          "article-2", "article-32", "article-33", "article-7", "article-9",
+          "article-10", "article-11", "article-16", "article-17", "article-18",
+          "article-34", "article-35", "article-13"
+        ]
+      },
+      {
+        id: "flute-phase-2",
+        title: "Phase 2：倍音・調号・吹奏楽の音の仕組み",
+        description: "オクターブ吹き分けの倍音原理、純正律と平均律、移調楽器（B♭管・E♭管）と吹奏楽で頻出する♭系スケールを理解します。",
+        articleIds: [
+          "article-37", "article-1", "article-19", "article-20",
+          "article-8", "article-22", "article-38", "article-39",
+          "article-23", "article-24", "article-25", "article-40"
+        ]
+      },
+      {
+        id: "flute-phase-3",
+        title: "Phase 3：単旋律から和音・ハモりを知る",
+        description: "セブンスコードや機能和声の骨格を知り、和音の中での自分の役割（1・3・5・7度）と純正律のハモり方を掴みます。",
+        articleIds: [
+          "article-27", "article-41", "article-42", "article-43",
+          "article-44", "article-45", "article-46"
+        ]
+      },
+      {
+        id: "flute-phase-4",
+        title: "Phase 4：吹奏楽団で合奏する",
+        description: "耳でのチューニング、音域別の音程補正、指揮のアインザッツ、木管・金管とのバランス調整など合奏の実践へ進みます。",
+        articleIds: [
+          "article-47", "article-48", "article-49",
+          "article-50", "article-51", "article-52", "article-53"
+        ]
+      }
+    ]
+  }
+];

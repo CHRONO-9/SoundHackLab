@@ -1678,3 +1678,114 @@ a.column-strip .column-strip-badge {
   font-size: 0.9rem;
   backdrop-filter: blur(10px);
 }
+
+/* Goal-Oriented Model Courses */
+.course-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.course-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  padding: 22px 24px;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.18s, transform 0.18s;
+}
+
+.course-tile:hover {
+  border-color: var(--ink-primary);
+  border-left-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.course-tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.course-tile-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+}
+
+.course-tile-title {
+  margin: 8px 0 6px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink-primary);
+  text-decoration: none;
+  display: block;
+}
+
+.course-tile-title:hover {
+  text-decoration: underline;
+}
+
+.course-tile-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.course-tile-start {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.course-tile-start:hover {
+  text-decoration: underline;
+}
+
+.course-tile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--ink-primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  transition: opacity 0.15s;
+}
+
+.course-tile-link:hover {
+  opacity: 0.85;
+}
+
+.course-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.course-meta-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+}

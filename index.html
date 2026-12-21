@@ -6,7 +6,7 @@
   <title>SoundHack Lab — 音の「仕組み」を解き明かす実践音楽理論</title>
   <meta name="description" content="基礎はシンプルに、仕組みは深く。動画と常設鍵盤で音を確かめながら、コード進行・スケール・アルペジオ・アドリブへと一歩ずつ成長できる実践音楽理論サイト。">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=20261221">
+  <link rel="stylesheet" href="css/style.css?v=20261221b">
 </head>
 <body>
   <div class="bg-landscape" aria-hidden="true"></div>
@@ -42,7 +42,14 @@
 
   <main class="container">
 
-    <div class="section-head" id="finder" style="margin-top: 24px;">
+    <div class="section-head" id="courses" style="margin-top: 24px;">
+      <h2>目的別ロードマップ</h2>
+      <span class="section-num">MODEL COURSES</span>
+    </div>
+
+    <div class="course-tile-grid" id="course-tile-grid"></div>
+
+    <div class="section-head" id="finder" style="margin-top: 40px;">
       <h2>カテゴリ別ガイド</h2>
       <span class="section-num">CATEGORIES</span>
     </div>
@@ -99,8 +106,8 @@
     </div>
   </div>
 
-  <script src="js/articles-data.js?v=20261221"></script>
-  <script src="js/piano-dock.js?v=20261221"></script>
+  <script src="js/articles-data.js?v=20261221b"></script>
+  <script src="js/piano-dock.js?v=20261221b"></script>
   <script>
     function renderLevelTiles() {
       const container = document.getElementById('level-tile-grid');
@@ -205,6 +212,35 @@
       `).join('');
     }
 
+    function renderCourseTiles() {
+      const container = document.getElementById('course-tile-grid');
+      if (!container) return;
+
+      const courses = window.SOUNDHACK_COURSES || [];
+      container.innerHTML = courses.map(c => {
+        const totalArticles = (c.phases || []).reduce((sum, p) => sum + (p.articleIds || []).length, 0);
+        const phaseTags = (c.phases || []).map(p => `<span class="level-tile-cat-tag">${p.title.split('：')[0]}</span>`).join('');
+        return `
+          <div class="course-tile">
+            <div>
+              <div class="course-tile-top">
+                <span class="course-tile-badge">${c.badge}</span>
+                <span class="level-tile-count">${totalArticles}記事</span>
+              </div>
+              <a href="${c.url}" class="course-tile-title">${c.title}</a>
+              <p class="level-tile-desc">${c.description}</p>
+              <div class="level-tile-cats">${phaseTags}</div>
+            </div>
+            <div class="course-tile-actions">
+              ${c.startUrl ? `<a href="${c.startUrl}" class="course-tile-start">▶ ${c.startLabel || '第1回から始める'}</a>` : '<span></span>'}
+              <a href="${c.url}" class="course-tile-link">ロードマップを見る →</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderCourseTiles();
     renderLatestArticles();
     renderBottomColumns();
     renderLevelTiles();

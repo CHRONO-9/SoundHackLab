@@ -126,4 +126,46 @@
       navRoot.innerHTML = `${prevLink}${nextLink}`;
     }
   };
+
+  window.renderCoursePage = function (courseId) {
+    const courses = window.SOUNDHACK_COURSES || [];
+    const articles = window.SOUNDHACK_ARTICLES || [];
+    const byId = new Map(articles.map(a => [a.id, a]));
+    const course = courses.find(c => c.id === courseId);
+    if (!course) return;
+
+    const actionsRoot = document.getElementById('course-hero-actions');
+    if (actionsRoot && course.startUrl) {
+      const totalArticles = (course.phases || []).reduce((sum, p) => sum + (p.articleIds || []).length, 0);
+      actionsRoot.innerHTML = `
+        <a href="${course.startUrl}" class="next-step-cta">${course.startLabel || '第1回から始める'} →</a>
+        <span class="course-meta-pill">全 ${(course.phases || []).length} フェーズ · ${totalArticles} 記事</span>
+      `;
+    }
+
+    const phasesRoot = document.getElementById('course-phases-root');
+    if (phasesRoot) {
+      let stepCounter = 0;
+      phasesRoot.innerHTML = (course.phases || []).map(phase => {
+        const items = (phase.articleIds || []).map(id => byId.get(id)).filter(Boolean);
+        if (items.length === 0) return '';
+        const tilesHtml = items.map(a => {
+          stepCounter += 1;
+          return renderArticleTile(a, stepCounter);
+        }).join('');
+        return `
+          <section class="category-section" id="${phase.id}">
+            <div class="category-header">
+              <h2>${phase.title}</h2>
+              <span class="category-count">${items.length} ARTICLES</span>
+            </div>
+            <p class="category-desc">${phase.description}</p>
+            <div class="article-tile-grid">
+              ${tilesHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+  };
 })();
