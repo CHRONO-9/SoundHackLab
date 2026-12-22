@@ -9,7 +9,7 @@
     <creator type="lyricist">文部省唱歌</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,24 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 文部省唱歌</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">降るとも見えじ春の雨
+水に輪をかく波なくば
+けぶるとばかり思わせて
+降るとも見えじ春の雨
+俄に過ぐる夏の雨
+物干し竿に白露を
+名残りとしばし走らせて
+俄かに過ぐる夏の雨</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">おりおりそそぐ秋の雨
+木の葉木の実を野に山に
+色さまざまにそめなして
+おりおりそそぐ秋の雨
+聞くだに寒き冬の雨
+窓の小笹にさやさやと
+更行く夜半をおとずれて
+聞くだに寒き冬の雨</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

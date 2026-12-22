@@ -9,7 +9,7 @@
     <creator type="lyricist">文部省唱歌</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -40,8 +40,21 @@
   <credit page="1">
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 文部省唱歌</credit-words>
   </credit>
-  <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+  <credit page="2">
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">松原遠く消ゆるところ、
+白帆の影は浮かぶ。
+干網浜に高くして、
+かもめは低く波に飛ぶ。
+見よ、昼の海。
+見よ、昼の海。</credit-words>
+  </credit>
+  <credit page="2">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">島山闇に著きあたり、
+漁火、光淡し。
+寄る波岸に緩くして、
+浦風輕く沙吹く、
+見よ、夜の海。
+見よ、夜の海。</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

@@ -9,7 +9,7 @@
     <creator type="lyricist">文部省唱歌</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,20 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 文部省唱歌</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">さ霧消ゆる湊江の
+舟に白し 朝の霜
+ただ水鳥の声はして
+いまだ覚めず 岸の家
+烏啼きて木に高く
+人は畑に麦を踏む</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">げに小春日ののどけしや
+かえり咲の花も見ゆ
+嵐吹きて雲は落ち
+時雨降りて日は暮れぬ
+若し燈火のもれ来ずば
+それと分かじ野辺の里</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

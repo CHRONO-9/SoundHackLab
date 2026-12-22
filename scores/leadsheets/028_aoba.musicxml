@@ -9,7 +9,7 @@
     <creator type="lyricist">文部省唱歌</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,32 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 文部省唱歌</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">雨が歇む
+雲が散る
+雲のあとに
+うねうねと
+青葉若葉の
+山々が
+遠く近く残る
+あめがやむ
+くもがちる
+くものあとに
+うねうねと
+あおばわかばの</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">やまやまが
+とおくちかくのこる
+風が吹く
+木が揺れる
+木々の影は
+ゆらゆらと
+水の面に
+地の上に
+青く黒く映る
+かぜがふく
+きがゆれる
+きぎのかげは</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

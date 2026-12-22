@@ -9,7 +9,7 @@
     <creator type="lyricist">文部省唱歌</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,32 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 文部省唱歌</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">燈火ちかく衣縫う母は
+春の遊びの楽しさ語る
+居並ぶ子どもは指を折りつつ
+日数かぞえて喜び勇む
+囲炉裏火はとろとろ
+外は吹雪
+ともしびちかくきぬぬうははは
+はるのあそびのたのしさかたる
+いならぶこどもはゆびをおりつつ
+ひかずかぞえてよろこびいさむ
+いろりびはとろとろ
+そとはふぶき</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">囲炉裏のはたに縄なう父は
+過ぎしいくさの手柄を語る
+居並ぶ子どもはねむさ忘れて
+耳を傾け
+こぶしを握る
+囲炉裏火はとろとろ
+外は吹雪
+いろりのはたになわなうちちは
+すぎしいくさのてがらをかたる
+いならぶこどもはねむさわすれて
+みみをかたむけ
+こぶしをにぎる</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

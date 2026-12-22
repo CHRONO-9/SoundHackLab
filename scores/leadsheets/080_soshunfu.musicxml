@@ -9,7 +9,7 @@
     <creator type="lyricist">吉丸一昌 (1873-1916)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,32 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 吉丸一昌 (1873-1916)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">春は名のみの 風の寒さや
+谷の鶯 歌は思えど
+時にあらずと 声も立てず
+時にあらずと 声も立てず
+はるはなのみの かぜのさむさや
+たにのうぐいす うたはおもえど
+ときにあらずと こえもたてず
+ときにあらずと こえもたてず
+氷解け去り 葦は角ぐむ
+さては時ぞと 思うあやにく
+今日も昨日も 雪の空
+今日も昨日も 雪の空</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">こおりとけさり あしはつのぐむ
+さてはときぞと おもうあやにく
+きょうもきのうも ゆきのそら
+きょうもきのうも ゆきのそら
+春と聞かねば 知らでありしを
+聞けば急かるる 胸の思いを
+いかにせよとの この頃か
+いかにせよとの この頃か
+はるときかねば しらでありしを
+きけばせかるる むねのおもいを
+いかにせよとの このごろか
+いかにせよとの このごろか</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

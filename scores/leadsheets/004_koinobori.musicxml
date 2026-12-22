@@ -9,7 +9,7 @@
     <creator type="lyricist">文部省唱歌</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,20 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 文部省唱歌</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">甍の波と雲の波
+重なる波の中空を
+橘かおる朝風に
+高く泳ぐや 鯉のぼり
+開ける広き其の口に
+舟をも呑まん 様見えて</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">ゆたかに振う尾鰭には
+物に動ぜぬ姿あり
+百瀬の滝を登りなば
+忽ち竜になりぬべき
+わが身に似よや男子と
+空に躍るや鯉のぼり</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

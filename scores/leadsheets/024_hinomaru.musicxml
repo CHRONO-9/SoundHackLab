@@ -9,7 +9,7 @@
     <creator type="lyricist">高野辰之 (1876-1947)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,14 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 高野辰之 (1876-1947)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">白地に 赤く
+日の丸 染めて
+ああ うつくしい
+日本の 旗は
+朝日の 昇る
+いきおい 見せて
+ああ 勇ましい
+日本の 旗は</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

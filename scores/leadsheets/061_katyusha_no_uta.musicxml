@@ -9,7 +9,7 @@
     <creator type="lyricist">島村抱月・相馬御風</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,32 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 島村抱月・相馬御風</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">カチューシャ可愛いや
+別れのつらさ
+せめて淡雪 とけぬ間と
+神に願いを ララ かけましょか
+かちゅーしゃかわいや
+わかれのつらさ
+せめてあわゆき とけぬまと
+まみにねがいを らら かけましょか
+カチューシャ可愛いや
+別れのつらさ
+今宵一夜に 降る雪の
+明日は野山の ララ 路かくせ</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">かちゅーしゃかわいや
+わかれのつらさ
+こよいひとよに ふるゆきの
+あすはのやまの らら みちかくせ
+カチューシャ可愛いや
+別れのつらさ
+せめて又逢う それまでは
+おなじ姿で ララ いてたもれ
+かちゅーしゃかわいや
+わかれのつらさ
+せめてまたあう それまでは
+おなじすがたで らら いてたもれ</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

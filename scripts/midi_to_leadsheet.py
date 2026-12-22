@@ -733,7 +733,7 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
     ET.SubElement(ident, "creator", {"type": "lyricist"}).text = meta["lyricist"]
     ET.SubElement(ident, "rights").text = "Public Domain (PD)"
     enc = ET.SubElement(ident, "encoding")
-    ET.SubElement(enc, "software").text = "SoundHackLab MIDI-to-Leadsheet Converter v2"
+    ET.SubElement(enc, "software").text = "MusicXML Leadsheet"
 
     defaults = ET.SubElement(root, "defaults")
     scaling = ET.SubElement(defaults, "scaling")
@@ -770,11 +770,48 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
         "valign": "top", "font-size": "10",
     }).text = f"作詞: {meta['lyricist']}"
 
-    cr_rights = ET.SubElement(root, "credit", {"page": "1"})
-    ET.SubElement(cr_rights, "credit-words", {
-        "default-x": "595", "default-y": "50", "justify": "center",
-        "valign": "bottom", "font-size": "9",
-    }).text = "Public Domain / 音トキ (SoundHackLab)"
+    # Songbook / Real Book style lyrics block below the staff
+    lyric_lines = meta.get("lyrics", [])
+    if lyric_lines:
+        # Clean and cap to a readable 2-column songbook block (up to 24 lines)
+        clean_lines = [ln.strip() for ln in lyric_lines if ln.strip()][:24]
+        n_systems = (n_bars + 3) // 4
+        # Determine target page and Y coordinate so lyrics never overlap staves
+        if n_systems <= 4:
+            lyr_page = "1"
+            lyr_y = "470"
+            fsize = "9.5"
+        elif n_systems == 5:
+            lyr_page = "1"
+            lyr_y = "320"
+            fsize = "8.5"
+            clean_lines = clean_lines[:16]
+        else:
+            # 6+ systems span onto page 2 in MuseScore 4 A4 Jazz Lead Sheet style
+            lyr_page = "2"
+            lyr_y = "470"
+            fsize = "9.5"
+
+        if len(clean_lines) <= 8:
+            cr_l1 = ET.SubElement(root, "credit", {"page": lyr_page})
+            ET.SubElement(cr_l1, "credit-words", {
+                "default-x": "85", "default-y": lyr_y, "justify": "left",
+                "valign": "top", "font-size": fsize,
+            }).text = "\n".join(clean_lines)
+        else:
+            mid = (len(clean_lines) + 1) // 2
+            left_txt = "\n".join(clean_lines[:mid])
+            right_txt = "\n".join(clean_lines[mid:])
+            cr_l1 = ET.SubElement(root, "credit", {"page": lyr_page})
+            ET.SubElement(cr_l1, "credit-words", {
+                "default-x": "85", "default-y": lyr_y, "justify": "left",
+                "valign": "top", "font-size": fsize,
+            }).text = left_txt
+            cr_l2 = ET.SubElement(root, "credit", {"page": lyr_page})
+            ET.SubElement(cr_l2, "credit-words", {
+                "default-x": "620", "default-y": lyr_y, "justify": "left",
+                "valign": "top", "font-size": fsize,
+            }).text = right_txt
 
     part_list = ET.SubElement(root, "part-list")
     sp = ET.SubElement(part_list, "score-part", {"id": "P1"})
@@ -950,11 +987,17 @@ def main():
             os.remove(os.path.join(out_dir, fn))
 
     manifest_path = r"C:\Users\keiji\.gemini\antigravity\brain\93505bb4-e0d5-43b2-a625-4c6911a458b5\scratch\midis\manifest.json"
+    lyrics_path = r"C:\Users\keiji\.gemini\antigravity\brain\93505bb4-e0d5-43b2-a625-4c6911a458b5\scratch\midis\lyrics.json"
     with open(manifest_path, encoding="utf-8") as f:
         songs = json.load(f)
+    lyrics_map = {}
+    if os.path.exists(lyrics_path):
+        with open(lyrics_path, encoding="utf-8") as f:
+            lyrics_map = json.load(f)
 
     catalog = []
     for meta in songs:
+        meta["lyrics"] = lyrics_map.get(meta["id"], [])
         xml_text, info = convert_song_to_musicxml(meta)
         out_path = os.path.join(out_dir, f"{meta['id']}.musicxml")
         with open(out_path, "w", encoding="utf-8") as f:

@@ -9,7 +9,7 @@
     <creator type="lyricist">三木露風 (1889-1964)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,14 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 三木露風 (1889-1964)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">夕焼小焼の 赤とんぼ
+負われて見たのは いつの日か
+山の畑の 桑の実を
+小籠に摘んだは まぼろしか
+十五でねえやは 嫁に行き
+お里のたよりも 絶えはてた
+夕焼小焼の 赤とんぼ
+とまっているよ 竿の先</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

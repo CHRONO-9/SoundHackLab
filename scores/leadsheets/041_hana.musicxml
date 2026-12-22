@@ -9,7 +9,7 @@
     <creator type="lyricist">武島羽衣 (1872-1967)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,20 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 武島羽衣 (1872-1967)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">春のうららの 隅田川
+のぼりくだりの 船人が
+櫂のしずくも 花と散る
+ながめを何に たとうべき
+見ずやあけぼの 露あびて
+われにもの言う 桜木を</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">見ずや夕ぐれ 手をのべて
+われさしまねく 青柳を
+錦おりなす 長堤に
+暮るればのぼる おぼろ月
+げに一刻も 千金の
+ながめを何に たとうべき</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

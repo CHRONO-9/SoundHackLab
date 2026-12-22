@@ -9,7 +9,7 @@
     <creator type="lyricist">杉村楚人冠 (1872-1945)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,23 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 杉村楚人冠 (1872-1945)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="320" justify="left" valign="top" font-size="8.5">ただ一面に立ちこめた
+牧場の朝の霧の海
+ポプラ並木のうっすりと
+黒い底から 勇ましく
+鐘が鳴る鳴る かんかんと
+もう起き出した小舎小舎の
+あたりに高い人の声
+霧に包まれ あちこちに</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="320" justify="left" valign="top" font-size="8.5">動く羊の幾群の
+鈴が鳴る鳴る りんりんと
+今さし昇る日の影に
+夢からさめた森や山
+あかい光に染められた
+遠い野末に 牧童の
+笛が鳴る鳴る ぴいぴいと</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

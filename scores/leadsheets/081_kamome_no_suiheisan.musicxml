@@ -9,7 +9,7 @@
     <creator type="lyricist">武内俊子 (1905-1945)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,20 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 武内俊子 (1905-1945)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">かもめの水兵さん ならんだ水兵さん
+白い帽子 白いシャツ 白い服
+波にチャップ チャップ うかんでる
+かもめの水兵さん かけあし水兵さん
+白い帽子 白いシャツ 白い服
+波をチャップ チャップ 越えていく</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">かもめの水兵さん ずぶぬれ水兵さん
+白い帽子 白いシャツ 白い服
+波でチャップ チャップ おせんたく
+かもめの水兵さん なかよし水兵さん
+白い帽子 白いシャツ 白い服
+波にチャップ チャップ 揺れている</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

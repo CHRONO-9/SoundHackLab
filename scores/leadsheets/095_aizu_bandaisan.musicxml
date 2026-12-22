@@ -9,7 +9,7 @@
     <creator type="lyricist">福島県民謡</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,27 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 福島県民謡</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">エイヤー会津磐梯山は
+宝の山よ
+笹に黄金が
+エーマタなり下がる
+エイヤー東山から
+日日の便り
+行かざなるまい
+エーマタ顔見せに
+小原庄助さん
+何で身上潰した</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">朝寝、朝酒、朝湯が
+大好きで
+それで身上潰した
+ハーモットモダー
+モットモダ
+エイヤー会津盆地の
+緑の夏よ
+風もほがらに
+エーマタ鶴ケ城</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

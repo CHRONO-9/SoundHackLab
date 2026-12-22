@@ -9,7 +9,7 @@
     <creator type="lyricist">里見義 (1824-1886)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -40,8 +40,21 @@
   <credit page="1">
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 里見義 (1824-1886)</credit-words>
   </credit>
-  <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+  <credit page="2">
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">埴生の宿も わが宿
+玉の装い 羨まじ
+のどかなりや 春の空
+花はあるじ 鳥は友
+おお わが宿よ
+楽しとも たのもしや</credit-words>
+  </credit>
+  <credit page="2">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">書読む窓も わが窓
+瑠璃の床も 羨まじ
+清らかなりや 秋の夜半
+月はあるじ 虫は友
+おお わが窓よ
+楽しとも たのもしや</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

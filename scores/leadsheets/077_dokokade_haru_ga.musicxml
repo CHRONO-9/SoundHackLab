@@ -9,7 +9,7 @@
     <creator type="lyricist">百田宗治 (1893-1955)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,12 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 百田宗治 (1893-1955)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">どこかで春が 生まれてる
+どこかで水が 流れ出す
+どこかで雲雀が 啼いている
+どこかで芽の出る 音がする
+山の三月 そよ風吹いて
+どこかで春が 生まれてる</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

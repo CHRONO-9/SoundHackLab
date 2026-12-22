@@ -9,7 +9,7 @@
     <creator type="lyricist">吉井勇 (1886-1960)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,24 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 吉井勇 (1886-1960)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">いのち短し 恋せよ乙女
+あかき唇 褪せぬ間に
+熱き血潮の 冷えぬ間に
+明日の月日は ないものを
+いのち短し 恋せよ乙女
+いざ手をとりて かの舟に
+いざ燃ゆる頬を 君が頬に
+ここには誰れも 来ぬものを</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">いのち短し 恋せよ乙女
+波にただよい 波のよに
+君が柔わ手を 我が肩に
+ここには人目も 無いものを
+いのち短し 恋せよ乙女
+黒髪の色 褪せぬ間に
+心のほのお 消えぬ間に
+今日はふたたび 来ぬものを</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

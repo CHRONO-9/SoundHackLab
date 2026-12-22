@@ -9,7 +9,7 @@
     <creator type="lyricist">大和田建樹 (1857-1910)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,14 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 大和田建樹 (1857-1910)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">一の谷の 軍破れ
+討たれし平家の 公達あわれ
+暁寒き 須磨の嵐に
+聞こえしはこれか 青葉の笛
+更くる夜半に 門を敲き
+わが師に託せし 言の葉あわれ
+今わの際まで 持ちし箙に
+残れるは「花や 今宵」の歌</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

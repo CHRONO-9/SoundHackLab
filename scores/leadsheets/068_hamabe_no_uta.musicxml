@@ -9,7 +9,7 @@
     <creator type="lyricist">林古渓 (1875-1947)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,21 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 林古渓 (1875-1947)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">あした浜辺を さまよえば
+昔のことぞ 忍ばるる
+風の音よ 雲のさまよ
+寄する波も 貝の色も
+ゆうべ浜辺を もとおれば
+昔の人ぞ 忍ばるる
+寄する波よ 返す波よ</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">月の色も 星の影も
+はやちたちまち 波を吹き
+赤裳のすそぞ ぬれひじし
+病みし我は すべていえて
+浜の真砂 まなごいまは
+歌曲です。2007年に文化庁が選定した「日本の歌百選」に選ばれた曲です。</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

@@ -9,7 +9,7 @@
     <creator type="lyricist">高野辰之 (1876-1947)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,20 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 高野辰之 (1876-1947)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">春の小川は さらさら流る
+岸のすみれや れんげの花に
+においめでたく 色うつくしく
+咲けよ咲けよと ささやくごとく
+春の小川は さらさら流る
+えびやめだかや 小ぶなの群れに</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">きょうも一日 ひなたに出でて
+遊べ遊べと ささやくごとく
+春の小川は さらさら流る
+唄の上手よ いとしき子ども
+声をそろえて 小川の歌を
+うたえうたえと ささやくごとく</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

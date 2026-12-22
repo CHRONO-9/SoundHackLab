@@ -9,7 +9,7 @@
     <creator type="lyricist">稲垣千穎 (1845-1913)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,24 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 稲垣千穎 (1845-1913)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">蛍の光 窓の雪
+書よむ月日 重ねつつ
+いつしか年も すぎの戸を
+明けてぞ けさは 別れゆく
+とまるも行くも 限りとて
+かたみに思う ちよろずの
+心のはしを 一言に
+さきくとばかり 歌うなり</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">筑紫のきわみ みちのおく
+海山とおく へだつとも
+その真心は へだてなく
+ひとつに尽くせ 国のため
+千島のおくも 沖縄も
+八洲のうちの 守りなり
+至らんくにに いさおしく
+つとめよわがせ つつがなく</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

@@ -9,7 +9,7 @@
     <creator type="lyricist">相馬御風 (1883-1950)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,14 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 相馬御風 (1883-1950)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">春よ来い 早く来い
+あるきはじめた みいちゃんが
+赤い鼻緒の じょじょはいて
+おんもへ出たいと 待っている
+春よ来い 早く来い
+おうちのまえの 桃の木の
+つぼみもみんな ふくらんで
+はよ咲きたいと 待っている</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

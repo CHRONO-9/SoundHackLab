@@ -9,7 +9,7 @@
     <creator type="lyricist">佐佐木信綱 (1872-1963)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,23 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 佐佐木信綱 (1872-1963)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">卯の花の、匂う垣根に
+時鳥、早も来鳴きて
+忍音もらす、夏は来ぬ
+さみだれの、そそぐ山田に
+早乙女が、裳裾ぬらして
+玉苗植うる、夏は来ぬ
+橘の、薫るのきばの
+窓近く、蛍飛びかい</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">おこたり諌むる、夏は来ぬ
+楝ちる、川べの宿の
+門遠く、水鶏声して
+夕月すずしき、夏は来ぬ
+五月やみ、蛍飛びかい
+水鶏鳴き、卯の花咲きて
+早苗植えわたす、夏は来ぬ</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">

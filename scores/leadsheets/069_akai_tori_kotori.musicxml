@@ -9,7 +9,7 @@
     <creator type="lyricist">北原白秋 (1885-1942)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
+      <software>MusicXML Leadsheet</software>
     </encoding>
   </identification>
   <defaults>
@@ -41,7 +41,17 @@
     <credit-words default-x="70" default-y="1535" justify="left" valign="top" font-size="10">作詞: 北原白秋 (1885-1942)</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="50" justify="center" valign="bottom" font-size="9">Public Domain / 音トキ (SoundHackLab)</credit-words>
+    <credit-words default-x="85" default-y="470" justify="left" valign="top" font-size="9.5">赤い鳥 小鳥
+なぜなぜ 赤い
+赤い実を 食べた
+白い鳥 小鳥
+なぜなぜ 白い</credit-words>
+  </credit>
+  <credit page="1">
+    <credit-words default-x="620" default-y="470" justify="left" valign="top" font-size="9.5">白い実を 食べた
+青い鳥 小鳥
+なぜなぜ 青い
+青い実を 食べた</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">
