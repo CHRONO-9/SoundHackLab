@@ -41,11 +41,113 @@
     .tq-setup-view {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
     .tq-setup-view[hidden],
     .tq-play-view[hidden] {
       display: none !important;
+    }
+    .tq-level-section-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+    .tq-level-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .tq-level-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 6px;
+      padding: 7px 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .tq-level-item:hover {
+      border-color: var(--accent);
+      background: #fffbeb;
+    }
+    .tq-level-item.active {
+      border-color: var(--ink-primary);
+      background: #fef3c7;
+      box-shadow: inset 3px 0 0 #d97706;
+    }
+    .tq-lv-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .tq-lv-badge {
+      display: inline-block;
+      background: var(--ink-primary);
+      color: #fbbf24;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tq-lv-item-text {
+      min-width: 0;
+    }
+    .tq-lv-name {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tq-lv-meta {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+    .tq-lv-stars {
+      font-size: 0.68rem;
+      color: #d97706;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tq-custom-details {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0;
+    }
+    .tq-custom-details summary {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .tq-custom-details summary:hover {
+      color: var(--ink-primary);
+    }
+    .tq-custom-details .tq-controls {
+      border: none;
+      border-top: 1px solid var(--line);
+      border-radius: 0 0 6px 6px;
+      padding: 10px 12px;
     }
     .tq-controls {
       display: flex;
@@ -386,6 +488,7 @@
 
     @media (max-width: 640px) {
       .tq-panel { padding: 12px; }
+      .tq-level-list { grid-template-columns: 1fr; }
       .tq-start-area { flex-direction: column; align-items: stretch; text-align: center; }
       .tq-start-btn { width: 100%; }
       .tq-answer-row { flex-direction: column; align-items: stretch; gap: 3px; }
@@ -427,59 +530,60 @@
       <div class="tq-panel">
         <!-- 1. 設定・スタート画面 -->
         <div class="tq-setup-view" id="tq-setup-view">
-          <div class="tq-controls">
-            <div class="tq-ctrl-row">
-              <div class="tq-ctrl-group" role="group" aria-label="出題範囲">
-                <span class="tq-ctrl-label">範囲：</span>
-                <button type="button" class="tq-chip" data-range="beginner">入門（ド〜ソ）</button>
-                <button type="button" class="tq-chip" data-range="staff">五線内（ミ〜ファ）</button>
-                <button type="button" class="tq-chip active" data-range="basic">基本（C4〜G5）</button>
-                <button type="button" class="tq-chip" data-range="ledger">加線あり（A3〜C6）</button>
-              </div>
-              <div class="tq-ctrl-group" role="group" aria-label="表記スタイル">
-                <span class="tq-ctrl-label">表記：</span>
-                <button type="button" class="tq-chip active" data-label="both">両方</button>
-                <button type="button" class="tq-chip" data-label="doremi">ドレミ</button>
-                <button type="button" class="tq-chip" data-label="alpha">CDEFG</button>
-              </div>
-            </div>
+          <p class="tq-level-section-title">難易度レベルを選択（Lv1〜Lv10）</p>
+          <div class="tq-level-list" id="tq-level-list" role="radiogroup" aria-label="難易度レベル選択"></div>
 
-            <div class="tq-ctrl-row">
-              <div class="tq-ctrl-group" role="group" aria-label="半音階モード">
-                <span class="tq-ctrl-label">臨時記号：</span>
-                <button type="button" class="tq-chip active" data-acc="natural">白鍵のみ</button>
-                <button type="button" class="tq-chip" data-acc="sharp">♯あり</button>
-                <button type="button" class="tq-chip" data-acc="flat">♭あり</button>
-                <button type="button" class="tq-chip" data-acc="both">♯・♭両方</button>
+          <details class="tq-custom-details" id="tq-custom-details">
+            <summary>カスタム設定（範囲・表記・臨時記号・制限時間を細かく調整）</summary>
+            <div class="tq-controls">
+              <div class="tq-ctrl-row">
+                <div class="tq-ctrl-group" role="group" aria-label="出題範囲">
+                  <span class="tq-ctrl-label">範囲：</span>
+                  <button type="button" class="tq-chip" data-range="beginner">入門（ド〜ソ）</button>
+                  <button type="button" class="tq-chip" data-range="staff">五線内（ミ〜ファ）</button>
+                  <button type="button" class="tq-chip active" data-range="basic">基本（C4〜G5）</button>
+                  <button type="button" class="tq-chip" data-range="ledger">加線あり（A3〜C6）</button>
+                </div>
+                <div class="tq-ctrl-group" role="group" aria-label="表記スタイル">
+                  <span class="tq-ctrl-label">表記：</span>
+                  <button type="button" class="tq-chip active" data-label="both">両方</button>
+                  <button type="button" class="tq-chip" data-label="doremi">ドレミ</button>
+                  <button type="button" class="tq-chip" data-label="alpha">CDEFG</button>
+                </div>
               </div>
-              <div class="tq-ctrl-group" role="group" aria-label="時間制限">
-                <span class="tq-ctrl-label">制限時間：</span>
-                <button type="button" class="tq-chip active" data-time="0">なし</button>
-                <button type="button" class="tq-chip" data-time="5">5秒</button>
-                <button type="button" class="tq-chip" data-time="3">3秒</button>
-                <button type="button" class="tq-chip" data-time="2">2秒</button>
-              </div>
-            </div>
 
-            <div class="tq-ctrl-row">
-              <label class="tq-toggle-label">
-                <input type="checkbox" id="tq-auto-next" checked>
-                正解したら自動で次の問題へ進む（OFFにすると毎回「次へ」で確認）
-              </label>
+              <div class="tq-ctrl-row">
+                <div class="tq-ctrl-group" role="group" aria-label="半音階モード">
+                  <span class="tq-ctrl-label">臨時記号：</span>
+                  <button type="button" class="tq-chip active" data-acc="natural">白鍵のみ</button>
+                  <button type="button" class="tq-chip" data-acc="sharp">♯あり</button>
+                  <button type="button" class="tq-chip" data-acc="flat">♭あり</button>
+                  <button type="button" class="tq-chip" data-acc="both">♯・♭両方</button>
+                </div>
+                <div class="tq-ctrl-group" role="group" aria-label="時間制限">
+                  <span class="tq-ctrl-label">制限時間：</span>
+                  <button type="button" class="tq-chip active" data-time="0">なし</button>
+                  <button type="button" class="tq-chip" data-time="5">5秒</button>
+                  <button type="button" class="tq-chip" data-time="3">3秒</button>
+                  <button type="button" class="tq-chip" data-time="2">2秒</button>
+                </div>
+              </div>
+
+              <div class="tq-ctrl-row">
+                <label class="tq-toggle-label">
+                  <input type="checkbox" id="tq-auto-next" checked>
+                  正解したら自動で次の問題へ進む（OFFにすると毎回「次へ」で確認）
+                </label>
+              </div>
             </div>
-          </div>
+          </details>
 
           <div class="tq-start-area">
             <div class="tq-start-meta">
-              現在の設定：<strong id="tq-setup-summary">C4〜G5 ／ 白鍵のみ ／ 制限なし</strong><br>
+              選択中：<strong id="tq-setup-summary">Lv 1 はじめてのド〜ソ</strong><br>
               これまでの最高連続正解：<strong id="tq-setup-best">0</strong> 回
             </div>
             <button type="button" class="tq-start-btn" id="tq-start-btn">▶ スタート</button>
-          </div>
-
-          <div class="tq-tips">
-            <strong>覚え方のコツ：</strong>
-            ト音記号の中心は<strong>第2線（ソ / G4）</strong>。線は下から<strong>ミ・ソ・シ・レ・ファ</strong>、間は<strong>ファ・ラ・ド・ミ（FACE）</strong>。
           </div>
         </div>
 
@@ -681,7 +785,21 @@
         return pool;
       }
 
-      let rangeKey = 'basic';
+      const LEVELS = [
+        { lv: 1,  name: 'はじめてのド〜ソ',     range: 'beginner', acc: 'natural', time: 0, label: 'both',  stars: 1, meta: 'C4〜G4・白鍵・制限なし' },
+        { lv: 2,  name: '五線内（ミ〜ファ）',   range: 'staff',    acc: 'natural', time: 0, label: 'both',  stars: 1, meta: 'E4〜F5・白鍵・制限なし' },
+        { lv: 3,  name: '基本（C4〜G5）',       range: 'basic',    acc: 'natural', time: 0, label: 'both',  stars: 2, meta: 'C4〜G5・白鍵・制限なし' },
+        { lv: 4,  name: '基本・スピード 5秒',   range: 'basic',    acc: 'natural', time: 5, label: 'both',  stars: 2, meta: 'C4〜G5・白鍵・5秒制限' },
+        { lv: 5,  name: '加線あり（A3〜C6）',   range: 'ledger',   acc: 'natural', time: 0, label: 'both',  stars: 3, meta: 'A3〜C6・白鍵・制限なし' },
+        { lv: 6,  name: '♯（シャープ）入門',    range: 'basic',    acc: 'sharp',   time: 0, label: 'both',  stars: 3, meta: 'C4〜G5・♯あり・制限なし' },
+        { lv: 7,  name: '♭（フラット）入門',    range: 'basic',    acc: 'flat',    time: 0, label: 'both',  stars: 3, meta: 'C4〜G5・♭あり・制限なし' },
+        { lv: 8,  name: '英語音名 CDEFG・5秒',  range: 'basic',    acc: 'natural', time: 5, label: 'alpha', stars: 4, meta: 'C4〜G5・CDEFG・5秒制限' },
+        { lv: 9,  name: '♯・♭両方 × 加線',      range: 'ledger',   acc: 'both',    time: 5, label: 'both',  stars: 5, meta: 'A3〜C6・♯/♭・5秒制限' },
+        { lv: 10, name: '達人チャレンジ（3秒）', range: 'ledger',   acc: 'both',    time: 3, label: 'alpha', stars: 5, meta: 'A3〜C6・♯/♭・CDEFG・3秒' }
+      ];
+
+      let activeLevel = 1;
+      let rangeKey = 'beginner';
       let labelMode = 'both';
       let accMode = 'natural';
       let timeLimitSec = 0;
@@ -699,6 +817,7 @@
 
       const setupView = document.getElementById('tq-setup-view');
       const playView = document.getElementById('tq-play-view');
+      const levelListEl = document.getElementById('tq-level-list');
       const feedbackEl = document.getElementById('tq-feedback');
       const fbTitleEl = document.getElementById('tq-fb-title');
       const fbDetailEl = document.getElementById('tq-fb-detail');
@@ -708,10 +827,56 @@
         bestStreak = Number(localStorage.getItem(BEST_KEY) || 0) || 0;
       } catch (e) {}
 
+      function syncChips() {
+        document.querySelectorAll('.tq-chip[data-range]').forEach(c => c.classList.toggle('active', c.dataset.range === rangeKey));
+        document.querySelectorAll('.tq-chip[data-label]').forEach(c => c.classList.toggle('active', c.dataset.label === labelMode));
+        document.querySelectorAll('.tq-chip[data-acc]').forEach(c => c.classList.toggle('active', c.dataset.acc === accMode));
+        document.querySelectorAll('.tq-chip[data-time]').forEach(c => c.classList.toggle('active', Number(c.dataset.time) === timeLimitSec));
+      }
+
+      function renderLevelList() {
+        levelListEl.innerHTML = '';
+        LEVELS.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tq-level-item' + (activeLevel === item.lv ? ' active' : '');
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(activeLevel === item.lv));
+          const stars = '★'.repeat(item.stars) + '☆'.repeat(5 - item.stars);
+          btn.innerHTML = `
+            <div class="tq-lv-left">
+              <span class="tq-lv-badge">Lv ${item.lv}</span>
+              <span class="tq-lv-item-text">
+                <span class="tq-lv-name">${item.name}</span>
+                <span class="tq-lv-meta">${item.meta}</span>
+              </span>
+            </div>
+            <span class="tq-lv-stars" aria-label="難易度${item.stars}">${stars}</span>
+          `;
+          btn.addEventListener('click', () => applyLevel(item.lv));
+          levelListEl.appendChild(btn);
+        });
+      }
+
+      function applyLevel(lv) {
+        const preset = LEVELS.find(x => x.lv === lv);
+        if (!preset) return;
+        activeLevel = preset.lv;
+        rangeKey = preset.range;
+        accMode = preset.acc;
+        timeLimitSec = preset.time;
+        labelMode = preset.label;
+        syncChips();
+        renderLevelList();
+        updateSetupSummary();
+      }
+
       function updateSetupSummary() {
         const accLabel = accMode === 'natural' ? '白鍵のみ' : accMode === 'sharp' ? '♯あり' : accMode === 'flat' ? '♭あり' : '♯・♭両方';
         const timeLabel = timeLimitSec > 0 ? `制限 ${timeLimitSec}秒` : '制限なし';
-        document.getElementById('tq-setup-summary').textContent = `${RANGES[rangeKey].label} ／ ${accLabel} ／ ${timeLabel}`;
+        const lvObj = activeLevel ? LEVELS.find(x => x.lv === activeLevel) : null;
+        const prefix = lvObj ? `Lv ${lvObj.lv} ${lvObj.name}（` : 'カスタム（';
+        document.getElementById('tq-setup-summary').textContent = `${prefix}${RANGES[rangeKey].label} ／ ${accLabel} ／ ${timeLabel}）`;
         document.getElementById('tq-setup-best').textContent = String(bestStreak);
       }
 
@@ -1015,7 +1180,9 @@
         chip.addEventListener('click', () => {
           document.querySelectorAll('.tq-chip[data-range]').forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
+          activeLevel = 0;
           rangeKey = chip.dataset.range;
+          renderLevelList();
           updateSetupSummary();
           if (isPlaying) pickQuestion();
         });
@@ -1025,7 +1192,10 @@
         chip.addEventListener('click', () => {
           document.querySelectorAll('.tq-chip[data-label]').forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
+          activeLevel = 0;
           labelMode = chip.dataset.label;
+          renderLevelList();
+          updateSetupSummary();
           if (isPlaying) refreshButtonLabels();
         });
       });
@@ -1034,7 +1204,9 @@
         chip.addEventListener('click', () => {
           document.querySelectorAll('.tq-chip[data-acc]').forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
+          activeLevel = 0;
           accMode = chip.dataset.acc;
+          renderLevelList();
           updateSetupSummary();
           if (isPlaying) pickQuestion();
         });
@@ -1044,7 +1216,9 @@
         chip.addEventListener('click', () => {
           document.querySelectorAll('.tq-chip[data-time]').forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
+          activeLevel = 0;
           timeLimitSec = Number(chip.dataset.time) || 0;
+          renderLevelList();
           updateSetupSummary();
           if (isPlaying) pickQuestion();
         });
@@ -1080,7 +1254,7 @@
         }
       });
 
-      updateSetupSummary();
+      applyLevel(1);
       updateStats();
     })();
   </script>
