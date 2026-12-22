@@ -9,7 +9,7 @@
     <creator type="lyricist">文部省唱歌</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter</software>
+      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
     </encoding>
   </identification>
   <defaults>
@@ -53,7 +53,7 @@
       <attributes>
         <divisions>24</divisions>
         <key>
-          <fifths>0</fifths>
+          <fifths>1</fifths>
           <mode>major</mode>
         </key>
         <time>
@@ -120,6 +120,12 @@
         <duration>24</duration>
         <type>quarter</type>
       </note>
+      <harmony print-frame="no">
+        <root>
+          <root-step>C</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>E</step>
@@ -150,7 +156,7 @@
         <root>
           <root-step>D</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -170,7 +176,7 @@
       </note>
       <harmony print-frame="no">
         <root>
-          <root-step>C</root-step>
+          <root-step>G</root-step>
         </root>
         <kind text="">major</kind>
       </harmony>
@@ -193,12 +199,6 @@
       </note>
     </measure>
     <measure number="4">
-      <harmony print-frame="no">
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
       <note>
         <pitch>
           <step>B</step>
@@ -242,9 +242,9 @@
       <print new-system="yes"/>
       <harmony print-frame="no">
         <root>
-          <root-step>E</root-step>
+          <root-step>D</root-step>
         </root>
-        <kind text="m">minor</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -284,7 +284,6 @@
         </pitch>
         <duration>12</duration>
         <type>eighth</type>
-        <accidental>sharp</accidental>
       </note>
       <note>
         <pitch>
@@ -341,7 +340,7 @@
         <root>
           <root-step>D</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -351,7 +350,6 @@
         </pitch>
         <duration>12</duration>
         <type>eighth</type>
-        <accidental>sharp</accidental>
       </note>
       <note>
         <pitch>
@@ -375,7 +373,7 @@
       </note>
       <harmony print-frame="no">
         <root>
-          <root-step>C</root-step>
+          <root-step>G</root-step>
         </root>
         <kind text="">major</kind>
       </harmony>
@@ -514,7 +512,7 @@
         <root>
           <root-step>D</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -618,6 +616,12 @@
       </note>
     </measure>
     <measure number="12">
+      <harmony print-frame="no">
+        <root>
+          <root-step>D</root-step>
+        </root>
+        <kind text="7">dominant</kind>
+      </harmony>
       <note>
         <pitch>
           <step>D</step>
@@ -634,12 +638,6 @@
         <duration>24</duration>
         <type>quarter</type>
       </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -687,30 +685,9 @@
           <step>G</step>
           <octave>4</octave>
         </pitch>
-        <duration>24</duration>
-        <tie type="start"/>
+        <duration>36</duration>
         <type>quarter</type>
-        <notations>
-          <tied type="start"/>
-        </notations>
-      </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>B</root-step>
-        </root>
-        <kind text="m7">minor-seventh</kind>
-      </harmony>
-      <note>
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>12</duration>
-        <tie type="stop"/>
-        <type>eighth</type>
-        <notations>
-          <tied type="stop"/>
-        </notations>
+        <dot/>
       </note>
       <note>
         <rest/>

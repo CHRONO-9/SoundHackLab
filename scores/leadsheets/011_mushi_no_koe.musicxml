@@ -9,7 +9,7 @@
     <creator type="lyricist">文部省唱歌</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter</software>
+      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
     </encoding>
   </identification>
   <defaults>
@@ -76,7 +76,7 @@
       </direction>
       <harmony print-frame="no">
         <root>
-          <root-step>F</root-step>
+          <root-step>C</root-step>
         </root>
         <kind text="">major</kind>
       </harmony>
@@ -112,12 +112,6 @@
         <duration>12</duration>
         <type>eighth</type>
       </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
       <note>
         <pitch>
           <step>G</step>
@@ -212,7 +206,7 @@
         <root>
           <root-step>G</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -422,7 +416,7 @@
         <root>
           <root-step>G</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -493,12 +487,6 @@
       </note>
     </measure>
     <measure number="7">
-      <harmony print-frame="no">
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind text="m">minor</kind>
-      </harmony>
       <note>
         <pitch>
           <step>G</step>
@@ -523,12 +511,6 @@
         <duration>12</duration>
         <type>eighth</type>
       </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
       <note>
         <pitch>
           <step>G</step>
@@ -567,7 +549,7 @@
         <root>
           <root-step>D</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="m7">minor-seventh</kind>
       </harmony>
       <note>
         <pitch>
@@ -605,7 +587,7 @@
         <root>
           <root-step>G</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -625,7 +607,7 @@
       <print new-system="yes"/>
       <harmony print-frame="no">
         <root>
-          <root-step>F</root-step>
+          <root-step>C</root-step>
         </root>
         <kind text="">major</kind>
       </harmony>
@@ -653,12 +635,6 @@
         <duration>12</duration>
         <type>eighth</type>
       </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
       <note>
         <pitch>
           <step>G</step>

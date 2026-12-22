@@ -9,7 +9,7 @@
     <creator type="lyricist">野口雨情 (1882-1945)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter</software>
+      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
     </encoding>
   </identification>
   <defaults>
@@ -53,8 +53,8 @@
       <attributes>
         <divisions>24</divisions>
         <key>
-          <fifths>0</fifths>
-          <mode>major</mode>
+          <fifths>-3</fifths>
+          <mode>minor</mode>
         </key>
         <time>
           <beats>4</beats>
@@ -98,13 +98,12 @@
       </note>
       <note>
         <pitch>
-          <step>D</step>
-          <alter>1</alter>
+          <step>E</step>
+          <alter>-1</alter>
           <octave>4</octave>
         </pitch>
         <duration>12</duration>
         <type>eighth</type>
-        <accidental>sharp</accidental>
       </note>
       <note>
         <pitch>
@@ -140,13 +139,12 @@
       </note>
       <note>
         <pitch>
-          <step>G</step>
-          <alter>1</alter>
+          <step>A</step>
+          <alter>-1</alter>
           <octave>4</octave>
         </pitch>
         <duration>12</duration>
         <type>eighth</type>
-        <accidental>sharp</accidental>
       </note>
       <note>
         <pitch>
@@ -169,7 +167,6 @@
         </pitch>
         <duration>48</duration>
         <type>half</type>
-        <accidental>natural</accidental>
       </note>
     </measure>
     <measure number="3">
@@ -191,20 +188,19 @@
       </note>
       <harmony print-frame="no">
         <root>
-          <root-step>G</root-step>
-          <root-alter>1</root-alter>
+          <root-step>A</root-step>
+          <root-alter>-1</root-alter>
         </root>
         <kind text="">major</kind>
       </harmony>
       <note>
         <pitch>
-          <step>D</step>
-          <alter>1</alter>
+          <step>E</step>
+          <alter>-1</alter>
           <octave>5</octave>
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <accidental>sharp</accidental>
       </note>
       <note>
         <pitch>
@@ -220,7 +216,7 @@
         <root>
           <root-step>G</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -241,7 +237,7 @@
       <print new-system="yes"/>
       <harmony print-frame="no">
         <root>
-          <root-step>F</root-step>
+          <root-step>C</root-step>
         </root>
         <kind text="m">minor</kind>
       </harmony>
@@ -263,24 +259,23 @@
       </note>
       <harmony print-frame="no">
         <root>
-          <root-step>D</root-step>
+          <root-step>F</root-step>
         </root>
-        <kind text="dim">diminished</kind>
+        <kind text="m">minor</kind>
       </harmony>
       <note>
         <pitch>
-          <step>G</step>
-          <alter>1</alter>
+          <step>A</step>
+          <alter>-1</alter>
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <accidental>sharp</accidental>
       </note>
       <note>
         <pitch>
-          <step>G</step>
-          <alter>1</alter>
+          <step>A</step>
+          <alter>-1</alter>
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
@@ -326,13 +321,12 @@
       </note>
       <note>
         <pitch>
-          <step>G</step>
-          <alter>1</alter>
+          <step>A</step>
+          <alter>-1</alter>
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <accidental>sharp</accidental>
       </note>
     </measure>
     <measure number="7">
@@ -352,19 +346,18 @@
       </note>
       <note>
         <pitch>
-          <step>G</step>
-          <alter>1</alter>
+          <step>A</step>
+          <alter>-1</alter>
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <accidental>sharp</accidental>
       </note>
       <harmony print-frame="no">
         <root>
           <root-step>G</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -373,7 +366,6 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <accidental>natural</accidental>
       </note>
       <note>
         <pitch>

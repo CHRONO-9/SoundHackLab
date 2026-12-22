@@ -9,7 +9,7 @@
     <creator type="lyricist">日本古謡</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter</software>
+      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
     </encoding>
   </identification>
   <defaults>
@@ -54,7 +54,7 @@
         <divisions>24</divisions>
         <key>
           <fifths>0</fifths>
-          <mode>major</mode>
+          <mode>minor</mode>
         </key>
         <time>
           <beats>4</beats>
@@ -108,7 +108,7 @@
         <root>
           <root-step>E</root-step>
         </root>
-        <kind text="m">minor</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -183,7 +183,7 @@
         <root>
           <root-step>E</root-step>
         </root>
-        <kind text="m">minor</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -258,7 +258,7 @@
         <root>
           <root-step>E</root-step>
         </root>
-        <kind text="m">minor</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>

@@ -9,7 +9,7 @@
     <creator type="lyricist">清水かつら (1898-1951)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter</software>
+      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
     </encoding>
   </identification>
   <defaults>
@@ -54,7 +54,7 @@
         <divisions>24</divisions>
         <key>
           <fifths>-4</fifths>
-          <mode>major</mode>
+          <mode>minor</mode>
         </key>
         <time>
           <beats>4</beats>
@@ -76,21 +76,26 @@
       </direction>
       <harmony print-frame="no">
         <root>
-          <root-step>A</root-step>
-          <root-alter>-1</root-alter>
+          <root-step>C</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <rest/>
-        <duration>72</duration>
+        <duration>48</duration>
         <type>half</type>
-        <dot/>
       </note>
+      <harmony print-frame="no">
+        <root>
+          <root-step>F</root-step>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note>
         <rest/>
-        <duration>12</duration>
-        <type>eighth</type>
+        <duration>36</duration>
+        <type>quarter</type>
+        <dot/>
       </note>
       <note>
         <pitch>
@@ -102,6 +107,13 @@
       </note>
     </measure>
     <measure number="2">
+      <harmony print-frame="no">
+        <root>
+          <root-step>A</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>E</step>
@@ -252,32 +264,9 @@
           <alter>-1</alter>
           <octave>4</octave>
         </pitch>
-        <duration>48</duration>
-        <tie type="start"/>
+        <duration>72</duration>
         <type>half</type>
-        <notations>
-          <tied type="start"/>
-        </notations>
-      </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>B</root-step>
-          <root-alter>-1</root-alter>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
-      <note>
-        <pitch>
-          <step>B</step>
-          <alter>-1</alter>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <tie type="stop"/>
-        <type>quarter</type>
-        <notations>
-          <tied type="stop"/>
-        </notations>
+        <dot/>
       </note>
       <note>
         <rest/>
@@ -311,10 +300,9 @@
       </note>
       <harmony print-frame="no">
         <root>
-          <root-step>E</root-step>
-          <root-alter>-1</root-alter>
+          <root-step>C</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -337,10 +325,9 @@
     <measure number="7">
       <harmony print-frame="no">
         <root>
-          <root-step>A</root-step>
-          <root-alter>-1</root-alter>
+          <root-step>F</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="m">minor</kind>
       </harmony>
       <note>
         <pitch>
@@ -379,6 +366,13 @@
       </note>
     </measure>
     <measure number="8">
+      <harmony print-frame="no">
+        <root>
+          <root-step>A</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>E</step>
@@ -475,13 +469,6 @@
         <duration>48</duration>
         <type>half</type>
       </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>E</root-step>
-          <root-alter>-1</root-alter>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
       <note>
         <pitch>
           <step>C</step>
@@ -507,7 +494,7 @@
     <measure number="11">
       <harmony print-frame="no">
         <root>
-          <root-step>A</root-step>
+          <root-step>D</root-step>
           <root-alter>-1</root-alter>
         </root>
         <kind text="">major</kind>
@@ -552,6 +539,13 @@
         <duration>12</duration>
         <type>eighth</type>
       </note>
+      <harmony print-frame="no">
+        <root>
+          <root-step>A</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -627,6 +621,25 @@
       <print new-system="yes"/>
       <harmony print-frame="no">
         <root>
+          <root-step>B</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>48</duration>
+        <tie type="start"/>
+        <type>half</type>
+        <notations>
+          <tied type="start"/>
+        </notations>
+      </note>
+      <harmony print-frame="no">
+        <root>
           <root-step>F</root-step>
         </root>
         <kind text="m">minor</kind>
@@ -636,9 +649,12 @@
           <step>F</step>
           <octave>4</octave>
         </pitch>
-        <duration>72</duration>
-        <type>half</type>
-        <dot/>
+        <duration>24</duration>
+        <tie type="stop"/>
+        <type>quarter</type>
+        <notations>
+          <tied type="stop"/>
+        </notations>
       </note>
       <note>
         <rest/>
@@ -655,6 +671,13 @@
       </note>
     </measure>
     <measure number="14">
+      <harmony print-frame="no">
+        <root>
+          <root-step>B</root-step>
+          <root-alter>-1</root-alter>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -663,6 +686,12 @@
         <duration>48</duration>
         <type>half</type>
       </note>
+      <harmony print-frame="no">
+        <root>
+          <root-step>F</root-step>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
       <note>
         <pitch>
           <step>F</step>
@@ -713,7 +742,7 @@
           <root-step>E</root-step>
           <root-alter>-1</root-alter>
         </root>
-        <kind text="m">minor</kind>
+        <kind text="">major</kind>
       </harmony>
       <note>
         <pitch>
@@ -813,7 +842,7 @@
           <root-step>E</root-step>
           <root-alter>-1</root-alter>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -999,15 +1028,43 @@
       </note>
     </measure>
     <measure number="22">
+      <harmony print-frame="no">
+        <root>
+          <root-step>C</root-step>
+        </root>
+        <kind text="7">dominant</kind>
+      </harmony>
       <note>
         <pitch>
           <step>B</step>
           <alter>-1</alter>
           <octave>4</octave>
         </pitch>
-        <duration>72</duration>
+        <duration>48</duration>
+        <tie type="start"/>
         <type>half</type>
-        <dot/>
+        <notations>
+          <tied type="start"/>
+        </notations>
+      </note>
+      <harmony print-frame="no">
+        <root>
+          <root-step>F</root-step>
+        </root>
+        <kind text="m">minor</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <tie type="stop"/>
+        <type>quarter</type>
+        <notations>
+          <tied type="stop"/>
+        </notations>
       </note>
       <note>
         <rest/>

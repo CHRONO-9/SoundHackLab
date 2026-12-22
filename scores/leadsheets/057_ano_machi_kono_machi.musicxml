@@ -9,7 +9,7 @@
     <creator type="lyricist">野口雨情 (1882-1945)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter</software>
+      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
     </encoding>
   </identification>
   <defaults>
@@ -116,7 +116,7 @@
         <root>
           <root-step>G</root-step>
         </root>
-        <kind text="7">dominant</kind>
+        <kind text="m">minor</kind>
       </harmony>
       <note>
         <pitch>
@@ -156,7 +156,7 @@
         <root>
           <root-step>A</root-step>
         </root>
-        <kind text="m7">minor-seventh</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -216,7 +216,7 @@
         <root>
           <root-step>A</root-step>
         </root>
-        <kind text="m">minor</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -276,7 +276,7 @@
         <root>
           <root-step>A</root-step>
         </root>
-        <kind text="m">minor</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -310,12 +310,6 @@
         <duration>12</duration>
         <type>eighth</type>
       </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>A</root-step>
-        </root>
-        <kind text="m7">minor-seventh</kind>
-      </harmony>
       <note>
         <pitch>
           <step>G</step>
@@ -351,6 +345,12 @@
     </measure>
     <measure number="5">
       <print new-system="yes"/>
+      <harmony print-frame="no">
+        <root>
+          <root-step>A</root-step>
+        </root>
+        <kind text="7">dominant</kind>
+      </harmony>
       <note>
         <pitch>
           <step>G</step>
@@ -420,7 +420,7 @@
         <root>
           <root-step>G</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="m">minor</kind>
       </harmony>
       <note>
         <pitch>
@@ -520,7 +520,7 @@
         <root>
           <root-step>G</root-step>
         </root>
-        <kind text="7">dominant</kind>
+        <kind text="m">minor</kind>
       </harmony>
       <note>
         <pitch>
@@ -560,7 +560,7 @@
         <root>
           <root-step>A</root-step>
         </root>
-        <kind text="m7">minor-seventh</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>

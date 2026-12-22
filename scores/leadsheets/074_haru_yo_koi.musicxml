@@ -9,7 +9,7 @@
     <creator type="lyricist">相馬御風 (1883-1950)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab MIDI-to-Leadsheet Converter</software>
+      <software>SoundHackLab MIDI-to-Leadsheet Converter v2</software>
     </encoding>
   </identification>
   <defaults>
@@ -53,7 +53,7 @@
       <attributes>
         <divisions>24</divisions>
         <key>
-          <fifths>0</fifths>
+          <fifths>3</fifths>
           <mode>major</mode>
         </key>
         <time>
@@ -88,7 +88,6 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <accidental>sharp</accidental>
       </note>
       <note>
         <pitch>
@@ -127,7 +126,7 @@
         <root>
           <root-step>E</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -220,7 +219,6 @@
         </pitch>
         <duration>12</duration>
         <type>eighth</type>
-        <accidental>sharp</accidental>
       </note>
       <note>
         <pitch>
@@ -251,13 +249,6 @@
       </note>
     </measure>
     <measure number="4">
-      <harmony print-frame="no">
-        <root>
-          <root-step>D</root-step>
-          <root-alter>1</root-alter>
-        </root>
-        <kind text="dim">diminished</kind>
-      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -282,7 +273,6 @@
         </pitch>
         <duration>12</duration>
         <type>eighth</type>
-        <accidental>sharp</accidental>
       </note>
       <note>
         <pitch>
@@ -295,7 +285,7 @@
       </note>
       <harmony print-frame="no">
         <root>
-          <root-step>E</root-step>
+          <root-step>A</root-step>
         </root>
         <kind text="">major</kind>
       </harmony>
@@ -329,7 +319,6 @@
         </pitch>
         <duration>12</duration>
         <type>eighth</type>
-        <accidental>sharp</accidental>
       </note>
       <note>
         <pitch>
@@ -401,7 +390,7 @@
         <root>
           <root-step>E</root-step>
         </root>
-        <kind text="">major</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -411,7 +400,6 @@
         </pitch>
         <duration>12</duration>
         <type>eighth</type>
-        <accidental>sharp</accidental>
       </note>
       <note>
         <pitch>
@@ -452,7 +440,6 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <accidental>sharp</accidental>
       </note>
       <note>
         <rest/>
@@ -508,7 +495,6 @@
         </pitch>
         <duration>12</duration>
         <type>eighth</type>
-        <accidental>sharp</accidental>
       </note>
       <note>
         <pitch>
@@ -539,9 +525,9 @@
     <measure number="8">
       <harmony print-frame="no">
         <root>
-          <root-step>D</root-step>
+          <root-step>E</root-step>
         </root>
-        <kind text="dim">diminished</kind>
+        <kind text="7">dominant</kind>
       </harmony>
       <note>
         <pitch>
@@ -567,7 +553,6 @@
         </pitch>
         <duration>12</duration>
         <type>eighth</type>
-        <accidental>sharp</accidental>
       </note>
       <harmony print-frame="no">
         <root>

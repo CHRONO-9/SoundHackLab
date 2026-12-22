@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 """
-High-Accuracy MIDI to MusicXML 4.0 Leadsheet Converter
-Extracts exact melody, rhythm, time/key signatures, tempo, and accompaniment chords
-from verified Public Domain Japanese song MIDI files.
+High-Accuracy MIDI to MusicXML 4.0 Leadsheet Converter (v2)
+- Automatic key signature detection (24 major/minor keys + Japanese scales)
+  so scores use proper key signatures instead of excessive accidentals.
+- Functional harmony reharmonization via Viterbi DP (diatonic + secondary
+  dominants + smooth voice-leading / standard cadences, zero missing chords).
+- Clean 16th-note quantization, pickup/lead-in alignment, 1-chorus trimming.
 """
 
 import json
-import math
 import os
 import struct
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
 
-DIVISIONS = 24  # quarter note = 24 divisions (16th=6, 8th-triplet=8, 8th=12, quarter=24)
+DIVISIONS = 24  # quarter note = 24 divisions
 
-# Pitch spelling tables by key signature (fifths >= 0 uses sharps, fifths < 0 uses flats)
 SHARP_SPELLING = [
     ("C", 0), ("C", 1), ("D", 0), ("D", 1), ("E", 0), ("F", 0),
     ("F", 1), ("G", 0), ("G", 1), ("A", 0), ("A", 1), ("B", 0),
@@ -27,6 +28,16 @@ FLAT_SPELLING = [
 SHARP_ORDER = ["F", "C", "G", "D", "A", "E", "B"]
 FLAT_ORDER = ["B", "E", "A", "D", "G", "C", "F"]
 
+# Map pitch-class tonic -> fifths (prefer simpler key signatures: -5..+5, Gb=-6)
+MAJOR_ROOT_TO_FIFTHS = {
+    0: 0, 7: 1, 2: 2, 9: 3, 4: 4, 11: 5,
+    5: -1, 10: -2, 3: -3, 8: -4, 1: -5, 6: -6,
+}
+MINOR_ROOT_TO_FIFTHS = {
+    9: 0, 4: 1, 11: 2, 6: 3, 1: 4, 8: 5,
+    2: -1, 7: -2, 0: -3, 5: -4, 10: -5, 3: -6,
+}
+
 KEY_NAMES_MAJOR = {
     -6: "Gb", -5: "Db", -4: "Ab", -3: "Eb", -2: "Bb", -1: "F",
     0: "C", 1: "G", 2: "D", 3: "A", 4: "E", 5: "B", 6: "F#",
@@ -36,28 +47,17 @@ KEY_NAMES_MINOR = {
     0: "Am", 1: "Em", 2: "Bm", 3: "F#m", 4: "C#m", 5: "G#m", 6: "D#m",
 }
 
-# Standard MusicXML durations in divisions (24 = quarter)
 VALID_DURS = [
-    (96, "whole", False, False),
-    (72, "half", True, False),
-    (48, "half", False, False),
-    (36, "quarter", True, False),
-    (24, "quarter", False, False),
-    (18, "eighth", True, False),
-    (12, "eighth", False, False),
-    (6, "16th", False, False),
+    (96, "whole", False),
+    (72, "half", True),
+    (48, "half", False),
+    (36, "quarter", True),
+    (24, "quarter", False),
+    (18, "eighth", True),
+    (12, "eighth", False),
+    (6, "16th", False),
 ]
 VALID_DUR_MAP = {d[0]: d for d in VALID_DURS}
-
-# Chord templates (intervals from root, musicxml kind, display text)
-# Clean leadsheet vocabulary: triads + dominant 7th + minor 7th + dim
-CHORD_TEMPLATES = [
-    ({0, 4, 7}, "major", ""),
-    ({0, 3, 7}, "minor", "m"),
-    ({0, 4, 7, 10}, "dominant", "7"),
-    ({0, 3, 7, 10}, "minor-seventh", "m7"),
-    ({0, 3, 6}, "diminished", "dim"),
-]
 
 
 def read_vlq(buf: bytes, pos: int) -> tuple[int, int]:
@@ -167,16 +167,13 @@ def select_melody_channel(ch_notes: dict[int, list[tuple[int, int, int]]], tpq: 
 
 
 def quantize_time(ticks: int, tpq: int) -> int:
-    """Snap MIDI tick to clean 16th-note (6 div) grid for MusicXML/MuseScore stability."""
     exact = ticks * DIVISIONS / tpq
     return round(exact / 6) * 6
 
 
 def extract_monophonic_melody(notes: list[tuple[int, int, int]], tpq: int) -> list[tuple[int, int, int]]:
-    """Convert raw channel notes to clean monophonic quantized (start_div, end_div, pitch)."""
     if not notes:
         return []
-    # Quantize and deduplicate simultaneous notes (keep highest pitch)
     by_start: dict[int, tuple[int, int]] = {}
     for st, dur, pitch in sorted(notes):
         qs = quantize_time(st, tpq)
@@ -188,7 +185,6 @@ def extract_monophonic_melody(notes: list[tuple[int, int, int]], tpq: int) -> li
 
     seq = [(qs, qe, p) for qs, (qe, p) in sorted(by_start.items())]
 
-    # Normalize octave if too high or too low for treble leadsheet
     avg_p = sum(p for _, _, p in seq) / len(seq)
     shift = 0
     while avg_p + shift > 76:
@@ -198,7 +194,6 @@ def extract_monophonic_melody(notes: list[tuple[int, int, int]], tpq: int) -> li
     if shift != 0:
         seq = [(s, e, p + shift) for s, e, p in seq]
 
-    # Resolve overlaps and close tiny staccato gaps (< 12 div if original dur was close to next onset)
     cleaned = []
     for i, (s, e, p) in enumerate(seq):
         if i + 1 < len(seq):
@@ -206,38 +201,26 @@ def extract_monophonic_melody(notes: list[tuple[int, int, int]], tpq: int) -> li
             if e > next_s:
                 e = next_s
             elif 0 < next_s - e <= 6:
-                # Close tiny 16th staccato gap for clean sheet music readability
                 e = next_s
         if e > s:
             cleaned.append((s, e, p))
     return cleaned
 
 
-def detect_chorus_bounds(
-    melody: list[tuple[int, int, int]], bar_div: int
-) -> tuple[int, int]:
-    """
-    Find start_bar (skip leading empty bars) and end_bar (trim repeated verses to 1 chorus).
-    """
+def detect_chorus_bounds(melody: list[tuple[int, int, int]], bar_div: int) -> tuple[int, int]:
     if not melody:
         return 0, 1
     first_bar = melody[0][0] // bar_div
     last_bar = (melody[-1][1] - 1) // bar_div + 1
 
-    # Build per-bar melody signature (pitch classes and relative starts)
     bar_sigs: list[tuple] = []
     for b in range(first_bar, last_bar):
         b_start = b * bar_div
         b_end = b_start + bar_div
-        items = []
-        for s, e, p in melody:
-            if s >= b_start and s < b_end:
-                items.append((s - b_start, p))
+        items = [(s - b_start, p) for s, e, p in melody if b_start <= s < b_end]
         bar_sigs.append(tuple(items))
 
     n_bars = len(bar_sigs)
-    # Search for repeating chorus length L (between 8 and n_bars // 2)
-    # Allow 1-2 bars of slight pickup/cadence difference
     for L in range(8, n_bars // 2 + 1):
         matches = 0
         non_empty = 0
@@ -250,13 +233,11 @@ def detect_chorus_bounds(
                 if bar_sigs[k] == bar_sigs[k + L]:
                     matches += 1
         if non_empty >= 6 and matches / non_empty >= 0.72:
-            # Trim trailing empty bars inside this chorus
             end_b = first_bar + L
             while end_b > first_bar + 4 and not bar_sigs[end_b - first_bar - 1]:
                 end_b -= 1
             return first_bar, end_b
 
-    # Also check if there's an interlude of 1-4 bars between verse 1 and verse 2
     for L in range(8, n_bars - 6):
         for gap in range(1, 5):
             if L + gap + 6 > n_bars:
@@ -274,97 +255,372 @@ def detect_chorus_bounds(
                     end_b -= 1
                 return first_bar, end_b
 
-    # Trim trailing empty bars
     end_b = last_bar
     while end_b > first_bar + 1 and not bar_sigs[end_b - first_bar - 1]:
         end_b -= 1
     return first_bar, end_b
 
 
-def detect_chord_for_window(
-    accompaniment: list[tuple[int, int, int]],
-    w_start: int,
-    w_end: int,
-    fifths: int,
-) -> tuple[str, int, str, str] | None:
+def detect_key_signature(
+    chorus_mel: list[tuple[int, int, int]],
+    chorus_acc: list[tuple[int, int, int]],
+) -> tuple[int, str, int]:
     """
-    Estimate best chord (root_step, root_alter, kind_val, kind_text) for [w_start, w_end).
+    Detect true (tonic_pc, mode, fifths) from melody & accompaniment pitch-class
+    distributions and final cadence, supporting Western major/minor and Japanese
+    pentatonic (Yonanuki / Miyakobushi) scales.
     """
-    pc_weights = [0.0] * 12
-    bass_weights = [0.0] * 12
-    lowest_pitch = 999
-    lowest_pc = None
+    mel_hist = [0.0] * 12
+    acc_hist = [0.0] * 12
+    bass_hist = [0.0] * 12
 
-    for s, e, p in accompaniment:
-        ov = min(e, w_end) - max(s, w_start)
-        if ov <= 0:
-            continue
-        pc = p % 12
-        w = ov / DIVISIONS
-        pc_weights[pc] += w
+    for s, e, p in chorus_mel:
+        mel_hist[p % 12] += (e - s) / DIVISIONS
+    for s, e, p in chorus_acc:
+        w = (e - s) / DIVISIONS
+        acc_hist[p % 12] += w
         if p < 55:
-            bass_weights[pc] += w * 2.5
-        if p < lowest_pitch:
-            lowest_pitch = p
-            lowest_pc = pc
+            bass_hist[p % 12] += w
 
-    total_w = sum(pc_weights)
-    if total_w < 0.25:
-        return None
+    total_mel = sum(mel_hist) or 1.0
+    total_acc = sum(acc_hist) or 1.0
+    total_bass = sum(bass_hist) or 1.0
 
-    best = None
+    # Last melody pitch and last bass pitch (cadence anchor)
+    last_mel_pc = chorus_mel[-1][2] % 12 if chorus_mel else 0
+    last_bass_notes = [p for s, e, p in chorus_acc if p < 55 and e >= (chorus_mel[-1][0] if chorus_mel else 0)]
+    last_bass_pc = last_bass_notes[-1] % 12 if last_bass_notes else None
+
+    # Profiles (intervals from tonic)
+    major_diatonic = {0: 2.2, 2: 1.2, 4: 1.8, 5: 1.0, 7: 2.0, 9: 1.3, 11: 0.9}
+    minor_diatonic = {0: 2.2, 2: 1.1, 3: 1.8, 5: 1.3, 7: 2.0, 8: 1.2, 10: 1.0, 11: 0.9}
+    # Miyakobushi / In-sen scale also uses b2 (interval 1) in minor context
+    minor_insen_b2 = 0.6
+
     best_score = -1e9
-    for root in range(12):
-        for intervals, kind_val, kind_text in CHORD_TEMPLATES:
-            chord_pcs = {(root + iv) % 12 for iv in intervals}
-            in_w = sum(pc_weights[pc] for pc in chord_pcs)
-            out_w = total_w - in_w
-            # Bonus if root is in bass
-            bass_bonus = bass_weights[root] * 1.1
-            if lowest_pc == root:
-                bass_bonus += total_w * 0.45
-            # Prefer triads unless 7th is clearly present in accompaniment
-            simplicity_bonus = 0.16 * total_w if len(intervals) == 3 else 0.0
-            if len(intervals) == 4:
-                extra_iv = max(intervals)
-                if pc_weights[(root + extra_iv) % 12] < total_w * 0.18:
-                    continue
-            score = in_w - out_w * 1.2 + bass_bonus + simplicity_bonus
-            if score > best_score:
-                best_score = score
-                best = (root, kind_val, kind_text)
+    best_key = (0, "major", 0)
 
-    if best is None:
-        return None
-    root_pc, kind_val, kind_text = best
+    for tonic in range(12):
+        # Major score
+        m_score = 0.0
+        for pc in range(12):
+            iv = (pc - tonic) % 12
+            mw = mel_hist[pc] / total_mel
+            aw = acc_hist[pc] / total_acc
+            bw = bass_hist[pc] / total_bass
+            if iv in major_diatonic:
+                m_score += (mw * 2.2 + aw * 1.2 + bw * 0.8) * major_diatonic[iv]
+            else:
+                m_score -= (mw * 3.8 + aw * 1.8)
+        if last_mel_pc == tonic:
+            m_score += 2.2
+        if last_bass_pc == tonic:
+            m_score += 2.0
+        # Penalize major if minor 3rd is stronger than major 3rd in melody
+        if mel_hist[(tonic + 3) % 12] > mel_hist[(tonic + 4) % 12] * 1.2:
+            m_score -= 1.8
+        # Slight preference for simpler key signatures
+        fifths_maj = MAJOR_ROOT_TO_FIFTHS[tonic]
+        m_score -= abs(fifths_maj) * 0.04
+        if m_score > best_score:
+            best_score = m_score
+            best_key = (tonic, "major", fifths_maj)
+
+        # Minor score
+        n_score = 0.0
+        for pc in range(12):
+            iv = (pc - tonic) % 12
+            mw = mel_hist[pc] / total_mel
+            aw = acc_hist[pc] / total_acc
+            bw = bass_hist[pc] / total_bass
+            if iv in minor_diatonic:
+                n_score += (mw * 2.2 + aw * 1.2 + bw * 0.8) * minor_diatonic[iv]
+            elif iv == 1:
+                # Japanese In-sen / Miyakobushi (e.g. Sakura, Kojo no Tsuki, Edo Komoriuta)
+                n_score += (mw * 1.0 + aw * 0.4) * minor_insen_b2
+            else:
+                n_score -= (mw * 3.8 + aw * 1.8)
+        if last_mel_pc == tonic:
+            n_score += 2.2
+        if last_bass_pc == tonic:
+            n_score += 2.0
+        # Penalize minor if major 3rd is clearly present in melody
+        if mel_hist[(tonic + 4) % 12] > mel_hist[(tonic + 3) % 12] * 1.2 and mel_hist[(tonic + 4) % 12] / total_mel > 0.06:
+            n_score -= 2.2
+        fifths_min = MINOR_ROOT_TO_FIFTHS[tonic]
+        n_score -= abs(fifths_min) * 0.04
+        if n_score > best_score:
+            best_score = n_score
+            best_key = (tonic, "minor", fifths_min)
+
+    return best_key
+
+
+def build_chord_palette(tonic: int, mode: str, fifths: int) -> list[dict]:
+    """
+    Build standard functional harmony chord vocabulary for the detected key.
+    Each entry: {label, root_pc, intervals, kind_val, kind_text, role, prior}
+    """
     spelling = SHARP_SPELLING if fifths >= 0 else FLAT_SPELLING
-    r_step, r_alter = spelling[root_pc]
-    return (r_step, r_alter, kind_val, kind_text)
+
+    def mk(label: str, offset: int, intervals: tuple[int, ...], kind_val: str, kind_text: str, prior: float):
+        rpc = (tonic + offset) % 12
+        r_step, r_alter = spelling[rpc]
+        return {
+            "label": label,
+            "root_pc": rpc,
+            "root_step": r_step,
+            "root_alter": r_alter,
+            "intervals": intervals,
+            "pcs": {(rpc + iv) % 12 for iv in intervals},
+            "kind_val": kind_val,
+            "kind_text": kind_text,
+            "prior": prior,
+        }
+
+    if mode == "major":
+        return [
+            mk("I", 0, (0, 4, 7), "major", "", 0.8),
+            mk("ii", 2, (0, 3, 7), "minor", "m", 0.2),
+            mk("iim7", 2, (0, 3, 7, 10), "minor-seventh", "m7", 0.25),
+            mk("iii", 4, (0, 3, 7), "minor", "m", 0.1),
+            mk("IV", 5, (0, 4, 7), "major", "", 0.65),
+            mk("V", 7, (0, 4, 7), "major", "", 0.45),
+            mk("V7", 7, (0, 4, 7, 10), "dominant", "7", 0.65),
+            mk("vi", 9, (0, 3, 7), "minor", "m", 0.4),
+            mk("V7/V", 2, (0, 4, 7, 10), "dominant", "7", -0.35),
+            mk("V7/vi", 4, (0, 4, 7, 10), "dominant", "7", -0.4),
+            mk("V7/ii", 9, (0, 4, 7, 10), "dominant", "7", -0.45),
+            mk("V7/IV", 0, (0, 4, 7, 10), "dominant", "7", -0.45),
+            mk("iv", 5, (0, 3, 7), "minor", "m", -0.5),
+        ]
+    else:
+        return [
+            mk("i", 0, (0, 3, 7), "minor", "m", 0.85),
+            mk("iv", 5, (0, 3, 7), "minor", "m", 0.65),
+            mk("V", 7, (0, 4, 7), "major", "", 0.45),
+            mk("V7", 7, (0, 4, 7, 10), "dominant", "7", 0.65),
+            mk("III", 3, (0, 4, 7), "major", "", 0.4),
+            mk("VI", 8, (0, 4, 7), "major", "", 0.45),
+            mk("VII", 10, (0, 4, 7), "major", "", 0.35),
+            mk("VII7", 10, (0, 4, 7, 10), "dominant", "7", 0.25),
+            mk("v", 7, (0, 3, 7), "minor", "m", 0.15),
+            mk("V7/iv", 0, (0, 4, 7, 10), "dominant", "7", -0.4),
+            mk("V7/V", 2, (0, 4, 7, 10), "dominant", "7", -0.4),
+        ]
 
 
-def split_duration(dur: int, offset_in_bar: int, bar_div: int) -> list[int]:
-    """Split a duration into valid MusicXML note durations respecting beat boundaries."""
+def transition_score(prev_lbl: str, curr_lbl: str, same_bar: bool) -> float:
+    """Functional harmony progression transition weights."""
+    if prev_lbl == curr_lbl:
+        return 1.35 if same_bar else 0.45
+
+    # Strong functional progressions
+    strong = {
+        ("V7", "I"): 2.4, ("V", "I"): 2.2,
+        ("IV", "I"): 1.4, ("iv", "I"): 1.8,
+        ("ii", "V7"): 2.1, ("iim7", "V7"): 2.3, ("ii", "V"): 1.8, ("iim7", "V"): 1.8,
+        ("IV", "V7"): 2.0, ("IV", "V"): 1.8,
+        ("vi", "ii"): 1.7, ("vi", "iim7"): 1.8, ("vi", "IV"): 1.5, ("vi", "V7"): 1.1,
+        ("iii", "vi"): 1.8, ("iii", "IV"): 1.4,
+        ("I", "IV"): 1.4, ("I", "vi"): 1.2, ("I", "V7"): 1.2, ("I", "V"): 1.1,
+        ("I", "ii"): 1.0, ("I", "iim7"): 1.1, ("I", "iii"): 0.8,
+        ("IV", "iv"): 1.2,
+        # Secondary dominants MUST resolve cleanly
+        ("V7/V", "V7"): 2.6, ("V7/V", "V"): 2.4, ("V7/V", "I"): 0.5,
+        ("V7/vi", "vi"): 2.6,
+        ("V7/ii", "ii"): 2.5, ("V7/ii", "iim7"): 2.6,
+        ("V7/IV", "IV"): 2.6,
+        # Minor key progressions
+        ("V7", "i"): 2.5, ("V", "i"): 2.2, ("v", "i"): 1.2,
+        ("iv", "V7"): 2.1, ("iv", "V"): 1.9, ("iv", "i"): 1.5,
+        ("VI", "V7"): 1.9, ("VI", "V"): 1.7, ("VI", "iv"): 1.4, ("VI", "III"): 1.3,
+        ("i", "iv"): 1.6, ("i", "VI"): 1.4, ("i", "V7"): 1.3, ("i", "III"): 1.1, ("i", "VII"): 1.2,
+        ("VII", "III"): 2.0, ("VII7", "III"): 2.2, ("VII", "i"): 1.2,
+        ("III", "VI"): 1.6, ("III", "iv"): 1.3, ("III", "V7"): 1.2,
+        ("V7/iv", "iv"): 2.6,
+    }
+    if (prev_lbl, curr_lbl) in strong:
+        return strong[(prev_lbl, curr_lbl)]
+
+    # Penalize unresolved secondary dominants
+    if prev_lbl.startswith("V7/"):
+        return -3.2
+
+    # Discourage weak retrogressions (V -> IV, etc.)
+    weak = {
+        ("V7", "IV"): -1.6, ("V", "IV"): -1.2,
+        ("V7", "ii"): -1.4, ("V7", "iim7"): -1.4,
+        ("V7", "iv"): -1.6, ("V", "iv"): -1.4,
+    }
+    if (prev_lbl, curr_lbl) in weak:
+        return weak[(prev_lbl, curr_lbl)]
+
+    return -0.2
+
+
+def reharmonize_viterbi(
+    chorus_mel: list[tuple[int, int, int]],
+    chorus_acc: list[tuple[int, int, int]],
+    n_bars: int,
+    bar_div: int,
+    chord_step: int,
+    tonic: int,
+    mode: str,
+    fifths: int,
+) -> list[dict]:
+    """
+    Compute a clean, musical functional chord progression for every slot across the song
+    using Viterbi DP combining melody chord-tone fit, accompaniment support, and standard
+    functional transitions.
+    """
+    palette = build_chord_palette(tonic, mode, fifths)
+    slots_per_bar = bar_div // chord_step
+    n_slots = n_bars * slots_per_bar
+    if n_slots == 0:
+        return []
+
+    # Precompute emission score [slot][chord_idx]
+    em = [[0.0] * len(palette) for _ in range(n_slots)]
+    slot_has_mel = [False] * n_slots
+
+    for sl in range(n_slots):
+        w_s = sl * chord_step
+        w_e = w_s + chord_step
+
+        # Gather melody notes in this slot with beat-strength weights
+        mel_pcs = [0.0] * 12
+        for s, e, p in chorus_mel:
+            ov = min(e, w_e) - max(s, w_s)
+            if ov <= 0:
+                continue
+            slot_has_mel[sl] = True
+            # On-beat notes weigh more than off-beat passing tones
+            pos_in_bar = max(s, w_s) % bar_div
+            beat_w = 2.0 if (pos_in_bar % 48 == 0) else (1.4 if (pos_in_bar % 24 == 0) else 0.75)
+            mel_pcs[p % 12] += (ov / DIVISIONS) * beat_w
+
+        # Gather accompaniment notes (especially bass) as secondary evidence
+        acc_pcs = [0.0] * 12
+        bass_pcs = [0.0] * 12
+        for s, e, p in chorus_acc:
+            ov = min(e, w_e) - max(s, w_s)
+            if ov <= 0:
+                continue
+            w = ov / DIVISIONS
+            acc_pcs[p % 12] += w
+            if p < 55:
+                bass_pcs[p % 12] += w
+
+        m_tot = sum(mel_pcs)
+        a_tot = sum(acc_pcs)
+        b_tot = sum(bass_pcs)
+
+        for ci, ch in enumerate(palette):
+            score = ch["prior"]
+            rpc = ch["root_pc"]
+            pcs = ch["pcs"]
+            is_maj = ch["kind_val"] in ("major", "dominant")
+
+            if m_tot > 0:
+                for pc in range(12):
+                    if mel_pcs[pc] <= 0:
+                        continue
+                    w = mel_pcs[pc] / m_tot
+                    iv = (pc - rpc) % 12
+                    if pc in pcs:
+                        # 1, 3, 5 strong; 7th solid
+                        score += w * (3.6 if iv in (0, 3, 4, 7) else 2.6)
+                    elif iv == 2:
+                        # 9th tension: pleasant passing/color tone
+                        score += w * 0.6
+                    elif iv == 9 and is_maj:
+                        # 6th/13th on major chord (very common in Japanese pentatonic)
+                        score += w * 0.9
+                    elif (iv == 5 and is_maj) or iv == 1 or (iv == 6 and ch["kind_val"] != "diminished"):
+                        # Avoid note / harsh half-step clash (e.g. F over C major)
+                        score -= w * 3.8
+                    else:
+                        score -= w * 1.2
+
+            if a_tot > 0:
+                in_acc = sum(acc_pcs[pc] for pc in pcs) / a_tot
+                score += (in_acc - 0.5) * 1.6
+            if b_tot > 0:
+                root_bass = bass_pcs[rpc] / b_tot
+                score += root_bass * 1.6
+
+            em[sl][ci] = score
+
+    # Find first and last melody-active slots for tonic/cadence anchors
+    active_slots = [i for i, has in enumerate(slot_has_mel) if has]
+    first_act = active_slots[0] if active_slots else 0
+    last_act = active_slots[-1] if active_slots else n_slots - 1
+
+    tonic_lbl = "I" if mode == "major" else "i"
+    dom_lbls = {"V7", "V"}
+
+    for ci, ch in enumerate(palette):
+        if ch["label"] == tonic_lbl:
+            em[first_act][ci] += 2.4
+            em[last_act][ci] += 4.5
+            if last_act < n_slots - 1:
+                em[n_slots - 1][ci] += 4.5
+        if last_act > first_act and ch["label"] in dom_lbls:
+            em[last_act - 1][ci] += 1.2
+
+    # Viterbi DP
+    dp = [[-1e9] * len(palette) for _ in range(n_slots)]
+    back = [[0] * len(palette) for _ in range(n_slots)]
+
+    for ci in range(len(palette)):
+        dp[0][ci] = em[0][ci]
+
+    for sl in range(1, n_slots):
+        same_bar = (sl % slots_per_bar) != 0
+        for ci, curr_ch in enumerate(palette):
+            best_v = -1e9
+            best_p = 0
+            for pi, prev_ch in enumerate(palette):
+                # If no melody in this slot, strongly prefer holding the previous chord
+                if not slot_has_mel[sl]:
+                    t_sc = 3.5 if pi == ci else -2.0
+                else:
+                    t_sc = transition_score(prev_ch["label"], curr_ch["label"], same_bar)
+                v = dp[sl - 1][pi] + t_sc + em[sl][ci]
+                if v > best_v:
+                    best_v = v
+                    best_p = pi
+            dp[sl][ci] = best_v
+            back[sl][ci] = best_p
+
+    # Backtrack
+    best_last = max(range(len(palette)), key=lambda ci: dp[n_slots - 1][ci])
+    path = [0] * n_slots
+    path[n_slots - 1] = best_last
+    for sl in range(n_slots - 2, -1, -1):
+        path[sl] = back[sl + 1][path[sl + 1]]
+
+    return [palette[ci] for ci in path]
+
+
+def split_duration(dur: int, offset_in_bar: int) -> list[int]:
     res = []
     rem = dur
     pos = offset_in_bar
     while rem > 0:
-        # Prefer largest valid duration that fits nicely
         chosen = None
-        for d_val, _, _, _ in VALID_DURS:
+        for d_val, _, _ in VALID_DURS:
             if d_val <= rem:
-                # Avoid awkward cross-beat dotted/half notes on off-beats
                 if d_val >= 48 and (pos % 24 != 0):
                     continue
                 if d_val == 36 and (pos % 12 != 0):
                     continue
                 if d_val == 24 and (pos % 12 != 0):
                     continue
-                if d_val == 18 and (pos % 6 != 0):
-                    continue
                 chosen = d_val
                 break
         if chosen is None:
-            # Fallback to 6 (16th) or exact remainder
             chosen = min(rem, 6)
         res.append(chosen)
         rem -= chosen
@@ -390,27 +646,23 @@ def midi_pitch_to_spelling(midi_p: int, fifths: int) -> tuple[str, int, int]:
     return step, alter, octave
 
 
-def build_harmony_elem(chord: tuple[str, int, str, str]) -> ET.Element:
-    r_step, r_alter, kind_val, kind_text = chord
+def build_harmony_elem(ch: dict) -> ET.Element:
     harm = ET.Element("harmony", {"print-frame": "no"})
     root = ET.SubElement(harm, "root")
-    ET.SubElement(root, "root-step").text = r_step
-    if r_alter != 0:
-        ET.SubElement(root, "root-alter").text = str(r_alter)
-    kind = ET.SubElement(harm, "kind", {"text": kind_text})
-    kind.text = kind_val
+    ET.SubElement(root, "root-step").text = ch["root_step"]
+    if ch["root_alter"] != 0:
+        ET.SubElement(root, "root-alter").text = str(ch["root_alter"])
+    kind = ET.SubElement(harm, "kind", {"text": ch["kind_text"]})
+    kind.text = ch["kind_val"]
     return harm
 
 
 def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
-    tpq, (beats, beat_type), (fifths, mode_int), tempo, ch_notes = parse_midi(meta["midi_path"])
-    mode = "minor" if mode_int == 1 else "major"
-    key_name = (KEY_NAMES_MINOR if mode == "minor" else KEY_NAMES_MAJOR).get(fifths, "C")
+    tpq, (beats, beat_type), _midi_ks, tempo, ch_notes = parse_midi(meta["midi_path"])
 
     mel_ch = select_melody_channel(ch_notes, tpq)
     melody = extract_monophonic_melody(ch_notes[mel_ch], tpq)
 
-    # Accompaniment notes (all non-drum, non-melody channels; fallback to all non-drum if solo)
     acc_raw = []
     for ch, ns in ch_notes.items():
         if ch == 9 or ch == mel_ch:
@@ -424,9 +676,7 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
 
     bar_div = int(beats * (DIVISIONS * 4 / beat_type))
 
-    # Detect 1-beat (24 div) MIDI lead-in shift common in mu-tech.org MIDIs:
-    # If the very first melody note starts at beat 1 (24 div into a bar) AND
-    # the accompaniment bass also starts at that same beat (not beat 0), shift -24 div.
+    # Detect 1-beat MIDI lead-in shift
     if melody:
         first_mel_s = melody[0][0]
         first_acc_s = min((s for s, _, _ in acc_raw), default=first_mel_s)
@@ -435,10 +685,9 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
             acc_raw = [(max(0, s - 24), max(6, e - 24), p) for s, e, p in acc_raw]
 
     start_bar, end_bar = detect_chorus_bounds(melody, bar_div)
-
-    # Filter melody to [start_bar * bar_div, end_bar * bar_div)
     t0 = start_bar * bar_div
     t1 = end_bar * bar_div
+
     chorus_mel = []
     for s, e, p in melody:
         if e <= t0 or s >= t1:
@@ -448,8 +697,32 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
         if ce > cs:
             chorus_mel.append((cs, ce, p))
 
+    chorus_acc = []
+    for s, e, p in acc_raw:
+        if e <= t0 or s >= t1:
+            continue
+        cs = max(s, t0) - t0
+        ce = min(e, t1) - t0
+        if ce > cs:
+            chorus_acc.append((cs, ce, p))
+
+    # Automatic accurate key signature detection
+    tonic_pc, mode, fifths = detect_key_signature(chorus_mel, chorus_acc)
+    key_name = (KEY_NAMES_MINOR if mode == "minor" else KEY_NAMES_MAJOR).get(fifths, "C")
+
     n_bars = end_bar - start_bar
-    # Build XML
+    # Chord harmonic rhythm: half-bar for 4/4 (every 2 beats), full bar for 2/4 or 3/4, half-bar for 6/8
+    if (beats == 4 and beat_type == 4) or (beats == 6 and beat_type == 8):
+        chord_step = bar_div // 2
+    else:
+        chord_step = bar_div
+    slots_per_bar = bar_div // chord_step
+
+    chord_seq = reharmonize_viterbi(
+        chorus_mel, chorus_acc, n_bars, bar_div, chord_step, tonic_pc, mode, fifths
+    )
+
+    # Build MusicXML 4.0
     root = ET.Element("score-partwise", {"version": "4.0"})
 
     work = ET.SubElement(root, "work")
@@ -460,7 +733,7 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
     ET.SubElement(ident, "creator", {"type": "lyricist"}).text = meta["lyricist"]
     ET.SubElement(ident, "rights").text = "Public Domain (PD)"
     enc = ET.SubElement(ident, "encoding")
-    ET.SubElement(enc, "software").text = "SoundHackLab MIDI-to-Leadsheet Converter"
+    ET.SubElement(enc, "software").text = "SoundHackLab MIDI-to-Leadsheet Converter v2"
 
     defaults = ET.SubElement(root, "defaults")
     scaling = ET.SubElement(defaults, "scaling")
@@ -510,9 +783,7 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
     part = ET.SubElement(root, "part", {"id": "P1"})
     base_key_alters = get_key_alter_map(fifths)
 
-    # Chord window size: half-bar for 4/4 (48 div), full bar for 2/4 or 3/4
-    chord_step = bar_div // 2 if (beats == 4 and beat_type == 4) else bar_div
-    last_chord = None
+    last_chord_sig = None
 
     for b_idx in range(n_bars):
         b_start = b_idx * bar_div
@@ -542,15 +813,19 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
             ET.SubElement(met, "per-minute").text = str(tempo)
             ET.SubElement(direction, "sound", {"tempo": str(tempo)})
 
-        # Compute chords for this measure
-        chords_at: dict[int, tuple[str, int, str, str]] = {}
-        for off in range(0, bar_div, chord_step):
-            c = detect_chord_for_window(acc_raw, t0 + b_start + off, t0 + b_start + off + chord_step, fifths)
-            if c is not None and c != last_chord:
-                chords_at[off] = c
-                last_chord = c
+        # Chords scheduled in this measure (always print chord at new system or when changed)
+        chords_at: dict[int, dict] = {}
+        for sub in range(slots_per_bar):
+            sl_idx = b_idx * slots_per_bar + sub
+            ch = chord_seq[sl_idx]
+            sig = (ch["root_step"], ch["root_alter"], ch["kind_val"])
+            off = sub * chord_step
+            is_new_sys = (b_idx % 4 == 0 and sub == 0)
+            if sig != last_chord_sig or is_new_sys:
+                chords_at[off] = ch
+                last_chord_sig = sig
 
-        # Collect events (notes & rests) covering [b_start, b_end)
+        # Build melody events for [b_start, b_end)
         bar_events = []
         cursor = b_start
         for s, e, p in chorus_mel:
@@ -560,9 +835,7 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
             ce = min(e, b_end)
             if cs > cursor:
                 bar_events.append((cursor, cs, None, False, False))
-            tie_from_prev = s < b_start
-            tie_to_next = e > b_end
-            bar_events.append((cs, ce, p, tie_from_prev, tie_to_next))
+            bar_events.append((cs, ce, p, s < b_start, e > b_end))
             cursor = ce
         if cursor < b_end:
             bar_events.append((cursor, b_end, None, False, False))
@@ -572,7 +845,6 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
         measure_div_sum = 0
 
         for ev_s, ev_e, pitch, tie_prev, tie_next in bar_events:
-            # Split at chord change boundaries inside this event if needed
             sub_points = [ev_s]
             for c_off in sorted(chords_at):
                 c_pos = b_start + c_off
@@ -585,13 +857,12 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
                 seg_e = sub_points[seg_i + 1]
                 seg_off = seg_s - b_start
 
-                # Emit harmony if due at or before seg_off
                 for c_off in sorted(chords_at):
                     if c_off not in emitted_chords and c_off <= seg_off:
                         m_elem.append(build_harmony_elem(chords_at[c_off]))
                         emitted_chords.add(c_off)
 
-                parts = split_duration(seg_e - seg_s, seg_off, bar_div)
+                parts = split_duration(seg_e - seg_s, seg_off)
                 for p_i, d_val in enumerate(parts):
                     measure_div_sum += d_val
                     is_first = (seg_i == 0 and p_i == 0)
@@ -599,7 +870,7 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
                     t_stop = (pitch is not None) and (tie_prev if is_first else True)
                     t_start = (pitch is not None) and (tie_next if is_last else True)
 
-                    _, n_type, has_dot, is_trip = VALID_DUR_MAP.get(d_val, (d_val, "16th", False, False))
+                    _, n_type, has_dot = VALID_DUR_MAP.get(d_val, (d_val, "16th", False))
                     note_el = ET.SubElement(m_elem, "note")
                     if pitch is None:
                         ET.SubElement(note_el, "rest")
@@ -627,11 +898,6 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
                                 acc_name = {1: "sharp", -1: "flat", 0: "natural"}[alter]
                                 ET.SubElement(note_el, "accidental").text = acc_name
                             measure_alters[step] = alter
-
-                    if is_trip:
-                        tm = ET.SubElement(note_el, "time-modification")
-                        ET.SubElement(tm, "actual-notes").text = "3"
-                        ET.SubElement(tm, "normal-notes").text = "2"
 
                     if t_stop or t_start:
                         notations = ET.SubElement(note_el, "notations")
@@ -664,6 +930,7 @@ def convert_song_to_musicxml(meta: dict) -> tuple[str, dict]:
         "lyricist": meta["lyricist"],
         "pd_basis": meta["pd_basis"],
         "key": key_name,
+        "fifths": fifths,
         "time": f"{beats}/{beat_type}",
         "tempo": tempo,
         "measures": n_bars,
@@ -678,7 +945,6 @@ def main():
     out_dir = os.path.join(base_dir, "scores", "leadsheets")
     os.makedirs(out_dir, exist_ok=True)
 
-    # Remove old musicxml files so no stale IDs remain
     for fn in os.listdir(out_dir):
         if fn.endswith(".musicxml"):
             os.remove(os.path.join(out_dir, fn))
@@ -701,14 +967,14 @@ def main():
     readme_lines = [
         "# パブリックドメイン 日本唱歌・童謡・民謡 リードシート集（全100曲）",
         "",
-        "日本の著作権法に基づき保護期間が満了しているパブリックドメイン楽曲（明治〜昭和初期の文部省唱歌、1967年以前没の作詞・作曲者作品、日本古謡・伝統民謡・わらべうた）100曲について、公開MIDIデータから正確なメロディ・拍子・調号・コード進行を抽出して作成した MusicXML 4.0 リードシート集です。",
+        "日本の著作権法に基づき保護期間が満了しているパブリックドメイン楽曲（明治〜昭和初期の文部省唱歌、1967年以前没の作詞・作曲者作品、日本古謡・伝統民謡・わらべうた）100曲について、公開MIDIデータから正確なメロディ・調号・拍子を抽出し、機能和声に基づきリハモナイズした MusicXML 4.0 リードシート集です。PDFは MuseScore 4 の Jazz Font (`MuseJazz` / `MuseJazz Text`) で清書しています。",
         "",
         "## ファイル構成",
-        "- `scores/leadsheets/*.musicxml`: 全100曲の MusicXML 4.0 リードシート",
-        "- `scores/leadsheets/pdf/*.pdf`: MuseScore 4 による清書済み PDF",
+        "- `scores/leadsheets/*.musicxml`: 全100曲の MusicXML 4.0 リードシート（適切な調号＋機能和声リハモナイズ済み）",
+        "- `scores/leadsheets/pdf/*.pdf`: MuseScore 4 + Jazz Font (`MuseJazz`) による清書済み PDF",
         "- `scores/leadsheets/catalog.json`: 100曲メタデータ（JSON）",
-        "- `scripts/midi_to_leadsheet.py`: MIDI → MusicXML 4.0 リードシート変換スクリプト",
-        "- `scripts/export_leadsheets_pdf.ps1`: MuseScore 4 一括 PDF 清書スクリプト",
+        "- `scripts/midi_to_leadsheet.py`: MIDI → 調性推定・機能和声リハモナイズ・MusicXML 4.0 変換スクリプト",
+        "- `scripts/export_leadsheets_pdf.ps1`: MuseScore 4 (Jazz Font) 一括 PDF 清書スクリプト",
         "",
         "## 収録曲一覧（100曲）",
         "",
@@ -723,7 +989,7 @@ def main():
     with open(os.path.join(out_dir, "README.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(readme_lines) + "\n")
 
-    print(f"Successfully converted {len(catalog)} verified MIDIs to MusicXML 4.0 leadsheets!")
+    print(f"Successfully converted {len(catalog)} songs with key detection & functional reharmonization!")
 
 
 if __name__ == "__main__":
