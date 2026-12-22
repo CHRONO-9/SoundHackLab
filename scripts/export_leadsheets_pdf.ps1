@@ -1,11 +1,12 @@
 ﻿<#
 .SYNOPSIS
 MuseScore 4 と Jazz Font スタイル (MuseJazz / MuseJazz Text) を使って
-scores/leadsheets/*.musicxml をすべて PDF に一括清書します。
+指定ディレクトリ内の *.musicxml をすべて PDF に一括清書します。
 #>
 param(
     [string]$MuseScorePath = "C:\Program Files\MuseScore 4\bin\MuseScore4.exe",
-    [string]$StylePath = "C:\Program Files\MuseScore 4\templates\05-Jazz\01-Jazz_Lead_Sheet\score_style.mss"
+    [string]$StylePath = "C:\Program Files\MuseScore 4\templates\05-Jazz\01-Jazz_Lead_Sheet\score_style.mss",
+    [string]$SubDir = "scores\leadsheets"
 )
 
 $ErrorActionPreference = "Stop"
@@ -18,7 +19,7 @@ if (-not (Test-Path $StylePath)) {
 }
 
 $root = Split-Path -Parent $PSScriptRoot
-$inDir = Join-Path $root "scores\leadsheets"
+$inDir = Join-Path $root $SubDir
 $outDir = Join-Path $inDir "pdf"
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
@@ -35,7 +36,7 @@ foreach ($f in $files) {
 $jobFile = Join-Path $env:TEMP "musescore_leadsheets_job.json"
 $jobs | ConvertTo-Json -Depth 3 | Set-Content -Path $jobFile -Encoding UTF8
 
-Write-Host "MuseScore 4 (Jazz Font: MuseJazz) で $($jobs.Count) 曲の PDF 清書を開始します..."
+Write-Host "MuseScore 4 (Jazz Font: MuseJazz) で $SubDir の $($jobs.Count) 曲の PDF 清書を開始します..."
 $proc = Start-Process -FilePath $MuseScorePath -ArgumentList "-S", "`"$StylePath`"", "-j", "`"$jobFile`"" -Wait -PassThru
 if ($proc.ExitCode -ne 0) {
     Write-Error "MuseScore 4 バッチ処理がエラー終了しました (ExitCode: $($proc.ExitCode))"

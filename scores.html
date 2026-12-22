@@ -228,6 +228,14 @@
       opacity: 0.9;
       color: #fff;
     }
+    .score-btn-solfege {
+      background: #2f855a;
+      color: #fff;
+    }
+    .score-btn-solfege:hover {
+      opacity: 0.9;
+      color: #fff;
+    }
     .score-btn-xml {
       background: #fff;
       color: var(--accent-primary, #2c5282);
@@ -293,6 +301,9 @@
       </p>
       <p>
         ヨナ抜き長音階（長五音音階）や六音音階から、七音のメジャースケール、和声的短音階・都節音階（陰旋法）まで幅広く網羅されているため、<strong>譜読み・聴音・コード進行の仕組み・リハーモナイズ（伴奏アレンジ）</strong>を段階的に身につける実践教材として非常に優れています。各曲のリードシートは適切な調号と一般的な機能和声で整理し、歌本スタイルの歌詞付き Jazz Font PDF および編集可能な MusicXML 4.0 として無料公開しています。
+      </p>
+      <p>
+        <strong>学習用「移動ド付き」スコアについて：</strong>すべての曲に、音符の下へ移動ド（階名）を添えた学習用PDF・MusicXMLも用意しています。<strong>長調は主音＝「ド」、短調は平行長調の主音＝「ド」（短調の主音＝「ラ」／日本の学校教育で標準的なラ基準）</strong>で統一しているため、どのキーでも音程の役割やコードとの関係を直感的に体感できます。
       </p>
     </section>
 
@@ -434,8 +445,10 @@
               </div>
             </div>
             <div class="score-actions">
-              <a class="score-btn score-btn-pdf" href="${escHtml(item.pdf)}" target="_blank" rel="noopener">PDF を開く (Jazz Font)</a>
-              <a class="score-btn score-btn-xml" href="${escHtml(item.xml)}" download>MusicXML</a>
+              <a class="score-btn score-btn-pdf" href="${escHtml(item.pdf)}" target="_blank" rel="noopener">PDF (通常)</a>
+              <a class="score-btn score-btn-solfege" href="${escHtml(item.solfege_pdf)}" target="_blank" rel="noopener">PDF (移動ド)</a>
+              <a class="score-btn score-btn-xml" href="${escHtml(item.xml)}" download>XML</a>
+              <a class="score-btn score-btn-xml" href="${escHtml(item.solfege_xml)}" download title="移動ド付き MusicXML">XML(移動ド)</a>
               <button type="button" class="score-btn score-btn-play" onclick="previewTonic('${escHtml(item.key)}', '${escHtml(item.title)}')">主音 (${escHtml(item.key)})</button>
             </div>
           </article>
