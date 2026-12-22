@@ -9,7 +9,7 @@
     <creator type="lyricist">高野辰之 (1876-1947)</creator>
     <rights>Public Domain (PD)</rights>
     <encoding>
-      <software>SoundHackLab Leadsheet Builder</software>
+      <software>SoundHackLab MIDI-to-Leadsheet Converter</software>
     </encoding>
   </identification>
   <defaults>
@@ -32,7 +32,7 @@
     <credit-words default-x="595" default-y="1610" justify="center" valign="top" font-size="22" font-weight="bold">春の小川</credit-words>
   </credit>
   <credit page="1">
-    <credit-words default-x="595" default-y="1565" justify="center" valign="top" font-size="11">尋常小学唱歌（大正元年）</credit-words>
+    <credit-words default-x="595" default-y="1568" justify="center" valign="top" font-size="11">文部省唱歌</credit-words>
   </credit>
   <credit page="1">
     <credit-words default-x="1120" default-y="1535" justify="right" valign="top" font-size="10">作曲: 岡野貞一 (1878-1941)</credit-words>
@@ -69,10 +69,10 @@
         <direction-type>
           <metronome>
             <beat-unit>quarter</beat-unit>
-            <per-minute>104</per-minute>
+            <per-minute>120</per-minute>
           </metronome>
         </direction-type>
-        <sound tempo="104"/>
+        <sound tempo="120"/>
       </direction>
       <harmony print-frame="no">
         <root>
@@ -87,41 +87,15 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>は</text>
-        </lyric>
       </note>
       <note>
         <pitch>
           <step>G</step>
           <octave>4</octave>
         </pitch>
-        <duration>12</duration>
-        <type>eighth</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>る</text>
-        </lyric>
+        <duration>24</duration>
+        <type>quarter</type>
       </note>
-      <note>
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>12</duration>
-        <type>eighth</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>の</text>
-        </lyric>
-      </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>F</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -129,55 +103,17 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>お</text>
-        </lyric>
       </note>
       <note>
         <pitch>
-          <step>A</step>
+          <step>G</step>
           <octave>4</octave>
         </pitch>
-        <duration>12</duration>
-        <type>eighth</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>が</text>
-        </lyric>
-      </note>
-      <note>
-        <pitch>
-          <step>A</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>12</duration>
-        <type>eighth</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>わ</text>
-        </lyric>
+        <duration>24</duration>
+        <type>quarter</type>
       </note>
     </measure>
     <measure number="2">
-      <harmony print-frame="no">
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
-      <note>
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>は</text>
-        </lyric>
-      </note>
       <note>
         <pitch>
           <step>E</step>
@@ -185,72 +121,6 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>さ</text>
-        </lyric>
-      </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind text="7">dominant</kind>
-      </harmony>
-      <note>
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>48</duration>
-        <type>half</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>ら</text>
-        </lyric>
-      </note>
-    </measure>
-    <measure number="3">
-      <harmony print-frame="no">
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
-      <note>
-        <pitch>
-          <step>C</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>さ</text>
-        </lyric>
-      </note>
-      <note>
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>ら</text>
-        </lyric>
-      </note>
-      <note>
-        <pitch>
-          <step>E</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>い</text>
-        </lyric>
       </note>
       <note>
         <pitch>
@@ -259,131 +129,47 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>く</text>
-        </lyric>
-      </note>
-    </measure>
-    <measure number="4">
-      <harmony print-frame="no">
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind text="7">dominant</kind>
-      </harmony>
-      <note>
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>36</duration>
-        <type>quarter</type>
-        <dot/>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>よ</text>
-        </lyric>
-      </note>
-      <note>
-        <rest/>
-        <duration>12</duration>
-        <type>eighth</type>
-      </note>
-      <note>
-        <rest/>
-        <duration>48</duration>
-        <type>half</type>
-      </note>
-    </measure>
-    <measure number="5">
-      <print new-system="yes"/>
-      <harmony print-frame="no">
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
-      <note>
-        <pitch>
-          <step>E</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>き</text>
-        </lyric>
-      </note>
-      <note>
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>12</duration>
-        <type>eighth</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>し</text>
-        </lyric>
-      </note>
-      <note>
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>12</duration>
-        <type>eighth</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>の</text>
-        </lyric>
-      </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>F</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
-      <note>
-        <pitch>
-          <step>A</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>す</text>
-        </lyric>
       </note>
       <note>
         <pitch>
           <step>C</step>
           <octave>5</octave>
         </pitch>
-        <duration>12</duration>
-        <type>eighth</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>み</text>
-        </lyric>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="3">
+      <harmony print-frame="no">
+        <root>
+          <root-step>F</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
       </note>
       <note>
         <pitch>
           <step>A</step>
           <octave>4</octave>
         </pitch>
-        <duration>12</duration>
-        <type>eighth</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>れ</text>
-        </lyric>
+        <duration>24</duration>
+        <type>quarter</type>
       </note>
-    </measure>
-    <measure number="6">
       <harmony print-frame="no">
         <root>
           <root-step>C</root-step>
@@ -397,10 +183,6 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>や</text>
-        </lyric>
       </note>
       <note>
         <pitch>
@@ -409,60 +191,156 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>れ</text>
-        </lyric>
       </note>
+    </measure>
+    <measure number="4">
       <harmony print-frame="no">
         <root>
-          <root-step>G</root-step>
+          <root-step>E</root-step>
         </root>
-        <kind text="7">dominant</kind>
+        <kind text="m">minor</kind>
       </harmony>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
       <note>
         <pitch>
           <step>D</step>
           <octave>4</octave>
         </pitch>
-        <duration>48</duration>
-        <type>half</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>ん</text>
-        </lyric>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <harmony print-frame="no">
+        <root>
+          <root-step>C</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <rest/>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="5">
+      <print new-system="yes"/>
+      <note>
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="6">
+      <note>
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
       </note>
     </measure>
     <measure number="7">
       <harmony print-frame="no">
         <root>
+          <root-step>F</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <harmony print-frame="no">
+        <root>
           <root-step>C</root-step>
         </root>
         <kind text="">major</kind>
       </harmony>
       <note>
         <pitch>
-          <step>C</step>
+          <step>G</step>
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>げ</text>
-        </lyric>
-      </note>
-      <note>
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>の</text>
-        </lyric>
       </note>
       <note>
         <pitch>
@@ -471,25 +349,31 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>は</text>
-        </lyric>
       </note>
+    </measure>
+    <measure number="8">
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
-          <step>G</step>
+          <step>D</step>
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>な</text>
-        </lyric>
       </note>
-    </measure>
-    <measure number="8">
+      <note>
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
       <harmony print-frame="no">
         <root>
           <root-step>C</root-step>
@@ -501,13 +385,8 @@
           <step>C</step>
           <octave>4</octave>
         </pitch>
-        <duration>72</duration>
-        <type>half</type>
-        <dot/>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>に</text>
-        </lyric>
+        <duration>24</duration>
+        <type>quarter</type>
       </note>
       <note>
         <rest/>
@@ -517,42 +396,30 @@
     </measure>
     <measure number="9">
       <print new-system="yes"/>
-      <harmony print-frame="no">
-        <root>
-          <root-step>F</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
       <note>
         <pitch>
-          <step>A</step>
+          <step>D</step>
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>さ</text>
-        </lyric>
       </note>
       <note>
         <pitch>
-          <step>A</step>
+          <step>E</step>
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>い</text>
-        </lyric>
       </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
+      <note>
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
       <note>
         <pitch>
           <step>G</step>
@@ -560,81 +427,9 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>て</text>
-        </lyric>
-      </note>
-      <note>
-        <pitch>
-          <step>E</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>る</text>
-        </lyric>
       </note>
     </measure>
     <measure number="10">
-      <harmony print-frame="no">
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind text="7">dominant</kind>
-      </harmony>
-      <note>
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>か</text>
-        </lyric>
-      </note>
-      <note>
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>わ</text>
-        </lyric>
-      </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
-      <note>
-        <pitch>
-          <step>E</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>48</duration>
-        <type>half</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>を</text>
-        </lyric>
-      </note>
-    </measure>
-    <measure number="11">
-      <harmony print-frame="no">
-        <root>
-          <root-step>F</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -642,10 +437,40 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>や</text>
-        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="11">
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
       </note>
       <note>
         <pitch>
@@ -654,17 +479,25 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>さ</text>
-        </lyric>
       </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
+      <note>
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="12">
       <note>
         <pitch>
           <step>G</step>
@@ -672,10 +505,14 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>し</text>
-        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
       </note>
       <note>
         <pitch>
@@ -684,51 +521,15 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>く</text>
-        </lyric>
       </note>
-    </measure>
-    <measure number="12">
-      <harmony print-frame="no">
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind text="7">dominant</kind>
-      </harmony>
       <note>
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>36</duration>
+        <rest/>
+        <duration>24</duration>
         <type>quarter</type>
-        <dot/>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>う</text>
-        </lyric>
-      </note>
-      <note>
-        <rest/>
-        <duration>12</duration>
-        <type>eighth</type>
-      </note>
-      <note>
-        <rest/>
-        <duration>48</duration>
-        <type>half</type>
       </note>
     </measure>
     <measure number="13">
       <print new-system="yes"/>
-      <harmony print-frame="no">
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
       <note>
         <pitch>
           <step>E</step>
@@ -736,41 +537,15 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>か</text>
-        </lyric>
       </note>
       <note>
         <pitch>
           <step>G</step>
           <octave>4</octave>
         </pitch>
-        <duration>12</duration>
-        <type>eighth</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>べ</text>
-        </lyric>
+        <duration>24</duration>
+        <type>quarter</type>
       </note>
-      <note>
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>12</duration>
-        <type>eighth</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>て</text>
-        </lyric>
-      </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>F</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
       <note>
         <pitch>
           <step>A</step>
@@ -778,123 +553,87 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>い</text>
-        </lyric>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="14">
+      <note>
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
       </note>
       <note>
         <pitch>
           <step>C</step>
           <octave>5</octave>
         </pitch>
-        <duration>12</duration>
-        <type>eighth</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>く</text>
-        </lyric>
+        <duration>24</duration>
+        <type>quarter</type>
       </note>
       <note>
         <pitch>
-          <step>A</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>12</duration>
-        <type>eighth</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>よ</text>
-        </lyric>
-      </note>
-    </measure>
-    <measure number="14">
-      <harmony print-frame="no">
-        <root>
-          <root-step>C</root-step>
-        </root>
-        <kind text="">major</kind>
-      </harmony>
-      <note>
-        <pitch>
-          <step>G</step>
-          <octave>4</octave>
+          <step>C</step>
+          <octave>5</octave>
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>は</text>
-        </lyric>
-      </note>
-      <note>
-        <pitch>
-          <step>E</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>る</text>
-        </lyric>
-      </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind text="7">dominant</kind>
-      </harmony>
-      <note>
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>48</duration>
-        <type>half</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>の</text>
-        </lyric>
       </note>
     </measure>
     <measure number="15">
       <harmony print-frame="no">
         <root>
+          <root-step>F</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
+      <harmony print-frame="no">
+        <root>
           <root-step>C</root-step>
         </root>
         <kind text="">major</kind>
       </harmony>
       <note>
         <pitch>
-          <step>C</step>
+          <step>G</step>
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>お</text>
-        </lyric>
       </note>
-      <note>
-        <pitch>
-          <step>D</step>
-          <octave>4</octave>
-        </pitch>
-        <duration>24</duration>
-        <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>が</text>
-        </lyric>
-      </note>
-      <harmony print-frame="no">
-        <root>
-          <root-step>G</root-step>
-        </root>
-        <kind text="7">dominant</kind>
-      </harmony>
       <note>
         <pitch>
           <step>E</step>
@@ -902,11 +641,15 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>わ</text>
-        </lyric>
       </note>
+    </measure>
+    <measure number="16">
+      <harmony print-frame="no">
+        <root>
+          <root-step>G</root-step>
+        </root>
+        <kind text="">major</kind>
+      </harmony>
       <note>
         <pitch>
           <step>D</step>
@@ -914,13 +657,15 @@
         </pitch>
         <duration>24</duration>
         <type>quarter</type>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>は</text>
-        </lyric>
       </note>
-    </measure>
-    <measure number="16">
+      <note>
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>24</duration>
+        <type>quarter</type>
+      </note>
       <harmony print-frame="no">
         <root>
           <root-step>C</root-step>
@@ -932,13 +677,8 @@
           <step>C</step>
           <octave>4</octave>
         </pitch>
-        <duration>72</duration>
-        <type>half</type>
-        <dot/>
-        <lyric number="1">
-          <syllabic>single</syllabic>
-          <text>よ</text>
-        </lyric>
+        <duration>24</duration>
+        <type>quarter</type>
       </note>
       <note>
         <rest/>
