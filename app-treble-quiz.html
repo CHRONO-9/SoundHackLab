@@ -7,7 +7,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
        crossorigin="anonymous"></script>
   <title>ト音記号 音符フラッシュカード | オトトキ</title>
-  <meta name="description" content="ト音記号の五線譜と加線の音符をゲーム感覚で読めるようになる無料フラッシュカードアプリ。出題範囲や音名表記（ドレミ／CDEFG）を切り替えながら、正解音と読み方ヒントで譜読みを身につけられます。">
+  <meta name="description" content="ト音記号の五線譜と加線・半音階（♯/♭）の音符を時間制限付きで答える無料フラッシュカードアプリ。反射神経を鍛えながら、正解音と読み方ヒントで譜読みを身につけられます。">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css?v=20261221j">
   <style>
@@ -20,11 +20,16 @@
     }
     .tq-controls {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tq-ctrl-row {
+      display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px 16px;
-      margin-bottom: 14px;
     }
     .tq-ctrl-group {
       display: flex;
@@ -37,6 +42,7 @@
       font-weight: 700;
       color: var(--ink-muted);
       margin-right: 4px;
+      white-space: nowrap;
     }
     .tq-chip {
       background: #ffffff;
@@ -59,6 +65,15 @@
       color: #ffffff;
       font-weight: 700;
     }
+    .tq-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
     .tq-stats-bar {
       display: flex;
       justify-content: space-between;
@@ -69,45 +84,105 @@
       color: #f4f4f5;
       padding: 12px 18px;
       border-radius: 4px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-size: 0.88rem;
     }
     .tq-stats-bar strong { color: #fbbf24; font-size: 1.05rem; }
+    .tq-timer-wrap {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .tq-timer-wrap.active { display: flex; }
+    .tq-timer-track {
+      flex: 1;
+      height: 8px;
+      background: #e4e4e7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .tq-timer-bar {
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.08s linear, background-color 0.2s;
+    }
+    .tq-timer-bar.danger {
+      background: #ef4444;
+    }
+    .tq-timer-text {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 44px;
+      text-align: right;
+    }
+    .tq-timer-text.danger { color: #b91c1c; }
     .tq-staff-box {
       background: #ffffff;
       border: 1px solid var(--line);
       border-radius: 4px;
-      padding: 18px 12px;
+      padding: 16px 12px 14px;
       text-align: center;
       margin-bottom: 16px;
-      position: relative;
     }
     .tq-staff-actions {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 10px;
       margin-top: 6px;
+    }
+    .tq-answer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tq-answer-row-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 2px;
     }
     .tq-answer-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 8px;
     }
+    .tq-answer-grid.cols-6 {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .tq-answer-grid.cols-5 {
+      grid-template-columns: repeat(5, 1fr);
+    }
     @media (max-width: 640px) {
       .tq-panel { padding: 16px 14px; }
       .tq-answer-grid {
         grid-template-columns: repeat(4, 1fr);
+      }
+      .tq-answer-grid.cols-6 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .tq-answer-grid.cols-5 {
+        grid-template-columns: repeat(3, 1fr);
       }
     }
     .tq-note-btn {
       background: #ffffff;
       border: 1px solid #d4d4d8;
       border-radius: 4px;
-      padding: 14px 6px;
+      padding: 12px 4px;
       text-align: center;
       cursor: pointer;
       font-family: inherit;
-      transition: all 0.15s;
+      transition: all 0.12s;
+    }
+    .tq-note-btn.is-acc {
+      background: #f4f4f5;
+      border-color: #a1a1aa;
     }
     .tq-note-btn:hover:not(:disabled) {
       border-color: var(--accent);
@@ -116,18 +191,18 @@
     }
     .tq-note-btn:disabled {
       cursor: default;
-      opacity: 0.88;
+      opacity: 0.86;
     }
     .tq-note-main {
       display: block;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--ink-primary);
       line-height: 1.25;
     }
     .tq-note-sub {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--ink-muted);
       margin-top: 2px;
     }
@@ -202,23 +277,49 @@
       <h1>ト音記号 音符フラッシュカード</h1>
 
       <p>
-        五線譜に現れるト音記号の音符をパッと答える譜読みトレーニングアプリです。出題範囲を「入門」「五線内」「基本全体」「加線ふくむ」から選べるので、楽譜が初めての方でも毎日少しずつステップアップできます。回答すると正しい音程が鳴り、位置の覚え方ヒントも表示されます。
+        五線譜に現れるト音記号の音符をパッと答える譜読みトレーニングアプリです。<strong>時間制限（5秒／3秒／2秒）</strong>で反射神経を鍛えられるほか、<strong>半音階（♯・♭）</strong>の臨時記号や加線も含めて実践的に練習できます。
       </p>
 
       <div class="tq-panel">
         <div class="tq-controls">
-          <div class="tq-ctrl-group" role="group" aria-label="出題範囲">
-            <span class="tq-ctrl-label">範囲：</span>
-            <button type="button" class="tq-chip" data-range="beginner">入門（ド〜ソ）</button>
-            <button type="button" class="tq-chip" data-range="staff">五線内（ミ〜ファ）</button>
-            <button type="button" class="tq-chip active" data-range="basic">基本（C4〜G5）</button>
-            <button type="button" class="tq-chip" data-range="ledger">加線あり（A3〜C6）</button>
+          <div class="tq-ctrl-row">
+            <div class="tq-ctrl-group" role="group" aria-label="出題範囲">
+              <span class="tq-ctrl-label">範囲：</span>
+              <button type="button" class="tq-chip" data-range="beginner">入門（ド〜ソ）</button>
+              <button type="button" class="tq-chip" data-range="staff">五線内（ミ〜ファ）</button>
+              <button type="button" class="tq-chip active" data-range="basic">基本（C4〜G5）</button>
+              <button type="button" class="tq-chip" data-range="ledger">加線あり（A3〜C6）</button>
+            </div>
+            <div class="tq-ctrl-group" role="group" aria-label="表記スタイル">
+              <span class="tq-ctrl-label">表記：</span>
+              <button type="button" class="tq-chip active" data-label="both">両方</button>
+              <button type="button" class="tq-chip" data-label="doremi">ドレミ</button>
+              <button type="button" class="tq-chip" data-label="alpha">CDEFG</button>
+            </div>
           </div>
-          <div class="tq-ctrl-group" role="group" aria-label="表記スタイル">
-            <span class="tq-ctrl-label">表記：</span>
-            <button type="button" class="tq-chip active" data-label="both">両方</button>
-            <button type="button" class="tq-chip" data-label="doremi">ドレミ</button>
-            <button type="button" class="tq-chip" data-label="alpha">CDEFG</button>
+
+          <div class="tq-ctrl-row">
+            <div class="tq-ctrl-group" role="group" aria-label="半音階モード">
+              <span class="tq-ctrl-label">臨時記号：</span>
+              <button type="button" class="tq-chip active" data-acc="natural">白鍵のみ</button>
+              <button type="button" class="tq-chip" data-acc="sharp">♯あり</button>
+              <button type="button" class="tq-chip" data-acc="flat">♭あり</button>
+              <button type="button" class="tq-chip" data-acc="both">♯・♭両方</button>
+            </div>
+            <div class="tq-ctrl-group" role="group" aria-label="時間制限">
+              <span class="tq-ctrl-label">制限時間：</span>
+              <button type="button" class="tq-chip active" data-time="0">なし</button>
+              <button type="button" class="tq-chip" data-time="5">5秒</button>
+              <button type="button" class="tq-chip" data-time="3">3秒</button>
+              <button type="button" class="tq-chip" data-time="2">2秒</button>
+            </div>
+          </div>
+
+          <div class="tq-ctrl-row">
+            <label class="tq-toggle-label">
+              <input type="checkbox" id="tq-auto-next">
+              正解したら自動で次の問題へ（連続反射トレ）
+            </label>
           </div>
         </div>
 
@@ -226,6 +327,13 @@
           <div>連続正解：<strong id="tq-streak">0</strong> 回（最高 <span id="tq-best">0</span> 回）</div>
           <div>正答率：<strong id="tq-rate">— %</strong>（<span id="tq-counts">0 / 0</span>）</div>
           <div>範囲：<strong id="tq-range-label">C4〜G5</strong></div>
+        </div>
+
+        <div class="tq-timer-wrap" id="tq-timer-wrap" aria-live="polite">
+          <div class="tq-timer-track">
+            <div class="tq-timer-bar" id="tq-timer-bar"></div>
+          </div>
+          <span class="tq-timer-text" id="tq-timer-text">5.0s</span>
         </div>
 
         <div class="tq-staff-box">
@@ -236,7 +344,7 @@
           </div>
         </div>
 
-        <div class="tq-answer-grid" id="tq-choices"></div>
+        <div class="tq-answer-section" id="tq-choices"></div>
 
         <div class="tq-feedback" id="tq-feedback">
           <div class="tq-feedback-text">
@@ -250,9 +358,9 @@
         </div>
 
         <div class="tq-tips">
-          <strong>覚え方のコツ：</strong>
-          ト音記号の渦巻きの中心は<strong>第2線（ソ / G4）</strong>です。
-          線の上の音は下から <strong>ミ・ソ・シ・レ・ファ</strong>、間（線と線のすき間）の音は <strong>ファ・ラ・ド・ミ</strong>（英語で <strong>FACE</strong>）を基準にすると一気に読みやすくなります。
+          <strong>覚え方・反射トレのコツ：</strong>
+          ト音記号の中心は<strong>第2線（ソ / G4）</strong>。線は下から <strong>ミ・ソ・シ・レ・ファ</strong>、間は <strong>ファ・ラ・ド・ミ（FACE）</strong>。
+          まずは「制限なし」で位置をつかみ、慣れてきたら <strong>5秒 → 3秒 → 2秒 ＋ 自動次問</strong> へ進むと譜読みの反応が一気に速くなります。
         </div>
       </div>
 
@@ -299,54 +407,124 @@
   <script src="js/piano-dock.js?v=20261221j"></script>
   <script>
     (function () {
-      // Staff geometry: lineSpacing = 14px, step = 7px
-      // 5th line (F5) = y 68, 4th line (D5) = 82, 3rd line (B4) = 96, 2nd line (G4) = 110, 1st line (E4) = 124
-      // stepsFromE4: E4=0, F4=1, G4=2, A4=3, B4=4, C5=5, D5=6, E5=7, F5=8
       const STEP = 7;
       const E4_Y = 124;
       const F5_Y = E4_Y - 8 * STEP; // 68
       const G4_Y = E4_Y - 2 * STEP; // 110
       const BEST_KEY = 'ototoki_treble_quiz_best';
 
-      const ALL_NOTES = [
-        { id: 'A3', pitch: 'A', doremi: 'ラ',   freq: 220.00, steps: -4, ledgers: [-2, -4], pos: '下第2線（下加線2本）' },
-        { id: 'B3', pitch: 'B', doremi: 'シ',   freq: 246.94, steps: -3, ledgers: [-2],     pos: '下第1線の下' },
-        { id: 'C4', pitch: 'C', doremi: 'ド',   freq: 261.63, steps: -2, ledgers: [-2],     pos: '下第1線（真ん中のド）' },
-        { id: 'D4', pitch: 'D', doremi: 'レ',   freq: 293.66, steps: -1, ledgers: [],       pos: '第1線の下' },
-        { id: 'E4', pitch: 'E', doremi: 'ミ',   freq: 329.63, steps: 0,  ledgers: [],       pos: '第1線' },
-        { id: 'F4', pitch: 'F', doremi: 'ファ', freq: 349.23, steps: 1,  ledgers: [],       pos: '第1間' },
-        { id: 'G4', pitch: 'G', doremi: 'ソ',   freq: 392.00, steps: 2,  ledgers: [],       pos: '第2線（ト音記号の中心）' },
-        { id: 'A4', pitch: 'A', doremi: 'ラ',   freq: 440.00, steps: 3,  ledgers: [],       pos: '第2間' },
-        { id: 'B4', pitch: 'B', doremi: 'シ',   freq: 493.88, steps: 4,  ledgers: [],       pos: '第3線' },
-        { id: 'C5', pitch: 'C', doremi: 'ド',   freq: 523.25, steps: 5,  ledgers: [],       pos: '第3間' },
-        { id: 'D5', pitch: 'D', doremi: 'レ',   freq: 587.33, steps: 6,  ledgers: [],       pos: '第4線' },
-        { id: 'E5', pitch: 'E', doremi: 'ミ',   freq: 659.25, steps: 7,  ledgers: [],       pos: '第4間' },
-        { id: 'F5', pitch: 'F', doremi: 'ファ', freq: 698.46, steps: 8,  ledgers: [],       pos: '第5線' },
-        { id: 'G5', pitch: 'G', doremi: 'ソ',   freq: 783.99, steps: 9,  ledgers: [],       pos: '第5線の上' },
-        { id: 'A5', pitch: 'A', doremi: 'ラ',   freq: 880.00, steps: 10, ledgers: [10],     pos: '上第1線' },
-        { id: 'B5', pitch: 'B', doremi: 'シ',   freq: 987.77, steps: 11, ledgers: [10],     pos: '上第1線の上' },
-        { id: 'C6', pitch: 'C', doremi: 'ド',   freq: 1046.50, steps: 12, ledgers: [10, 12], pos: '上第2線（高いド）' }
+      const BASE_NOTES = [
+        { letter: 'A', doremi: 'ラ',   oct: 3, midi: 57, steps: -4, ledgers: [-2, -4], pos: '下第2線（下加線2本）' },
+        { letter: 'B', doremi: 'シ',   oct: 3, midi: 59, steps: -3, ledgers: [-2],     pos: '下第1線の下' },
+        { letter: 'C', doremi: 'ド',   oct: 4, midi: 60, steps: -2, ledgers: [-2],     pos: '下第1線（真ん中のド）' },
+        { letter: 'D', doremi: 'レ',   oct: 4, midi: 62, steps: -1, ledgers: [],       pos: '第1線の下' },
+        { letter: 'E', doremi: 'ミ',   oct: 4, midi: 64, steps: 0,  ledgers: [],       pos: '第1線' },
+        { letter: 'F', doremi: 'ファ', oct: 4, midi: 65, steps: 1,  ledgers: [],       pos: '第1間' },
+        { letter: 'G', doremi: 'ソ',   oct: 4, midi: 67, steps: 2,  ledgers: [],       pos: '第2線（ト音記号の中心）' },
+        { letter: 'A', doremi: 'ラ',   oct: 4, midi: 69, steps: 3,  ledgers: [],       pos: '第2間' },
+        { letter: 'B', doremi: 'シ',   oct: 4, midi: 71, steps: 4,  ledgers: [],       pos: '第3線' },
+        { letter: 'C', doremi: 'ド',   oct: 5, midi: 72, steps: 5,  ledgers: [],       pos: '第3間' },
+        { letter: 'D', doremi: 'レ',   oct: 5, midi: 74, steps: 6,  ledgers: [],       pos: '第4線' },
+        { letter: 'E', doremi: 'ミ',   oct: 5, midi: 76, steps: 7,  ledgers: [],       pos: '第4間' },
+        { letter: 'F', doremi: 'ファ', oct: 5, midi: 77, steps: 8,  ledgers: [],       pos: '第5線' },
+        { letter: 'G', doremi: 'ソ',   oct: 5, midi: 79, steps: 9,  ledgers: [],       pos: '第5線の上' },
+        { letter: 'A', doremi: 'ラ',   oct: 5, midi: 81, steps: 10, ledgers: [10],     pos: '上第1線' },
+        { letter: 'B', doremi: 'シ',   oct: 5, midi: 83, steps: 11, ledgers: [10],     pos: '上第1線の上' },
+        { letter: 'C', doremi: 'ド',   oct: 6, midi: 84, steps: 12, ledgers: [10, 12], pos: '上第2線（高いド）' }
       ];
 
       const RANGES = {
-        beginner: { label: 'C4〜G4（5音）',  notes: ALL_NOTES.filter(n => n.steps >= -2 && n.steps <= 2) },
-        staff:    { label: 'E4〜F5（9音）',  notes: ALL_NOTES.filter(n => n.steps >= 0 && n.steps <= 8) },
-        basic:    { label: 'C4〜G5（12音）', notes: ALL_NOTES.filter(n => n.steps >= -2 && n.steps <= 9) },
-        ledger:   { label: 'A3〜C6（17音）', notes: ALL_NOTES }
+        beginner: { label: 'C4〜G4', min: -2, max: 2 },
+        staff:    { label: 'E4〜F5', min: 0,  max: 8 },
+        basic:    { label: 'C4〜G5', min: -2, max: 9 },
+        ledger:   { label: 'A3〜C6', min: -4, max: 12 }
       };
 
-      const ANSWER_KEYS = [
-        { pitch: 'C', doremi: 'ド' },
-        { pitch: 'D', doremi: 'レ' },
-        { pitch: 'E', doremi: 'ミ' },
-        { pitch: 'F', doremi: 'ファ' },
-        { pitch: 'G', doremi: 'ソ' },
-        { pitch: 'A', doremi: 'ラ' },
-        { pitch: 'B', doremi: 'シ' }
+      // Standard chromatic accidentals (exclude E#, B#, Cb, Fb for practical reading)
+      const SHARP_LETTERS = new Set(['C', 'D', 'F', 'G', 'A']);
+      const FLAT_LETTERS = new Set(['D', 'E', 'G', 'A', 'B']);
+
+      const NATURALS = [
+        { key: 'C',  doremi: 'ド',   alpha: 'C' },
+        { key: 'D',  doremi: 'レ',   alpha: 'D' },
+        { key: 'E',  doremi: 'ミ',   alpha: 'E' },
+        { key: 'F',  doremi: 'ファ', alpha: 'F' },
+        { key: 'G',  doremi: 'ソ',   alpha: 'G' },
+        { key: 'A',  doremi: 'ラ',   alpha: 'A' },
+        { key: 'B',  doremi: 'シ',   alpha: 'B' }
       ];
+      const SHARPS = [
+        { key: 'C#', doremi: 'ド♯',   alpha: 'C♯' },
+        { key: 'D#', doremi: 'レ♯',   alpha: 'D♯' },
+        { key: 'F#', doremi: 'ファ♯', alpha: 'F♯' },
+        { key: 'G#', doremi: 'ソ♯',   alpha: 'G♯' },
+        { key: 'A#', doremi: 'ラ♯',   alpha: 'A♯' }
+      ];
+      const FLATS = [
+        { key: 'Db', doremi: 'レ♭',   alpha: 'D♭' },
+        { key: 'Eb', doremi: 'ミ♭',   alpha: 'E♭' },
+        { key: 'Gb', doremi: 'ソ♭',   alpha: 'G♭' },
+        { key: 'Ab', doremi: 'ラ♭',   alpha: 'A♭' },
+        { key: 'Bb', doremi: 'シ♭',   alpha: 'B♭' }
+      ];
+
+      function midiToFreq(midi) {
+        return 440 * Math.pow(2, (midi - 69) / 12);
+      }
+
+      function buildPool() {
+        const r = RANGES[rangeKey];
+        const bases = BASE_NOTES.filter(n => n.steps >= r.min && n.steps <= r.max);
+        const pool = [];
+        bases.forEach(n => {
+          pool.push({
+            id: `${n.letter}${n.oct}`,
+            answerKey: n.letter,
+            doremi: n.doremi,
+            alpha: n.letter,
+            oct: n.oct,
+            acc: '',
+            freq: midiToFreq(n.midi),
+            steps: n.steps,
+            ledgers: n.ledgers,
+            pos: n.pos
+          });
+          if ((accMode === 'sharp' || accMode === 'both') && SHARP_LETTERS.has(n.letter)) {
+            pool.push({
+              id: `${n.letter}#${n.oct}`,
+              answerKey: `${n.letter}#`,
+              doremi: `${n.doremi}♯`,
+              alpha: `${n.letter}♯`,
+              oct: n.oct,
+              acc: '♯',
+              freq: midiToFreq(n.midi + 1),
+              steps: n.steps,
+              ledgers: n.ledgers,
+              pos: `${n.pos} ＋ 半音上（♯）`
+            });
+          }
+          if ((accMode === 'flat' || accMode === 'both') && FLAT_LETTERS.has(n.letter)) {
+            pool.push({
+              id: `${n.letter}b${n.oct}`,
+              answerKey: `${n.letter}b`,
+              doremi: `${n.doremi}♭`,
+              alpha: `${n.letter}♭`,
+              oct: n.oct,
+              acc: '♭',
+              freq: midiToFreq(n.midi - 1),
+              steps: n.steps,
+              ledgers: n.ledgers,
+              pos: `${n.pos} ＋ 半音下（♭）`
+            });
+          }
+        });
+        return pool;
+      }
 
       let rangeKey = 'basic';
       let labelMode = 'both';
+      let accMode = 'natural';
+      let timeLimitSec = 0;
       let currentNote = null;
       let lastNoteId = null;
       let answered = false;
@@ -354,42 +532,93 @@
       let correctCount = 0;
       let streak = 0;
       let bestStreak = 0;
+      let timerHandle = null;
+      let autoNextHandle = null;
+      let deadlineMs = 0;
 
       try {
         bestStreak = Number(localStorage.getItem(BEST_KEY) || 0) || 0;
       } catch (e) {}
 
+      function clearTimers() {
+        if (timerHandle) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+        }
+        if (autoNextHandle) {
+          clearTimeout(autoNextHandle);
+          autoNextHandle = null;
+        }
+      }
+
+      function startTimer() {
+        clearTimers();
+        const wrap = document.getElementById('tq-timer-wrap');
+        const bar = document.getElementById('tq-timer-bar');
+        const text = document.getElementById('tq-timer-text');
+
+        if (!timeLimitSec || timeLimitSec <= 0) {
+          wrap.classList.remove('active');
+          return;
+        }
+
+        wrap.classList.add('active');
+        bar.style.width = '100%';
+        bar.classList.remove('danger');
+        text.classList.remove('danger');
+        text.textContent = `${timeLimitSec.toFixed(1)}s`;
+
+        deadlineMs = performance.now() + timeLimitSec * 1000;
+        timerHandle = setInterval(() => {
+          const remainMs = Math.max(0, deadlineMs - performance.now());
+          const ratio = remainMs / (timeLimitSec * 1000);
+          bar.style.width = `${(ratio * 100).toFixed(1)}%`;
+          text.textContent = `${(remainMs / 1000).toFixed(1)}s`;
+          const isDanger = remainMs <= Math.min(1300, timeLimitSec * 350);
+          bar.classList.toggle('danger', isDanger);
+          text.classList.toggle('danger', isDanger);
+
+          if (remainMs <= 0) {
+            clearInterval(timerHandle);
+            timerHandle = null;
+            handleTimeout();
+          }
+        }, 50);
+      }
+
       function playPianoTone(freq) {
-        const c = window.getSharedAudioCtx();
-        const now = c.currentTime;
-        const master = c.createGain();
-        master.gain.setValueAtTime(0.001, now);
-        master.gain.exponentialRampToValueAtTime(0.28, now + 0.015);
-        master.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+        try {
+          const c = window.getSharedAudioCtx();
+          const now = c.currentTime;
+          const master = c.createGain();
+          master.gain.setValueAtTime(0.001, now);
+          master.gain.exponentialRampToValueAtTime(0.28, now + 0.015);
+          master.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
 
-        const o1 = c.createOscillator();
-        o1.type = 'triangle';
-        o1.frequency.setValueAtTime(freq, now);
+          const o1 = c.createOscillator();
+          o1.type = 'triangle';
+          o1.frequency.setValueAtTime(freq, now);
 
-        const o2 = c.createOscillator();
-        o2.type = 'sine';
-        o2.frequency.setValueAtTime(freq * 2, now);
-        const g2 = c.createGain();
-        g2.gain.setValueAtTime(0.14, now);
+          const o2 = c.createOscillator();
+          o2.type = 'sine';
+          o2.frequency.setValueAtTime(freq * 2, now);
+          const g2 = c.createGain();
+          g2.gain.setValueAtTime(0.14, now);
 
-        o1.connect(master);
-        o2.connect(g2);
-        g2.connect(master);
-        master.connect(c.destination);
+          o1.connect(master);
+          o2.connect(g2);
+          g2.connect(master);
+          master.connect(c.destination);
 
-        o1.start(now); o2.start(now);
-        o1.stop(now + 1.0); o2.stop(now + 1.0);
+          o1.start(now); o2.start(now);
+          o1.stop(now + 0.95); o2.stop(now + 0.95);
+        } catch (e) {}
       }
 
       function drawStaff(note) {
         const svg = document.getElementById('tq-staff-svg');
         const noteY = E4_Y - note.steps * STEP;
-        const noteX = 212;
+        const noteX = 216;
 
         let html = '';
         for (let i = 0; i < 5; i++) {
@@ -413,6 +642,12 @@
           html += `<line x1="${noteX - 18}" y1="${ly}" x2="${noteX + 18}" y2="${ly}" stroke="#18181b" stroke-width="1.6" />`;
         });
 
+        // Accidental symbol (♯ / ♭)
+        if (note.acc) {
+          const accY = note.acc === '♭' ? noteY + 6 : noteY + 8;
+          html += `<text x="${noteX - 24}" y="${accY}" font-size="${note.acc === '♭' ? 28 : 25}" font-weight="700" fill="#b45309" text-anchor="middle" font-family="serif">${note.acc}</text>`;
+        }
+
         // Stem direction: B4 (steps >= 4) down, below B4 up
         const stemDown = note.steps >= 4;
         const stemHtml = stemDown
@@ -427,23 +662,67 @@
         svg.innerHTML = html;
       }
 
+      function formatBtnHtml(item) {
+        if (labelMode === 'doremi') {
+          return `<span class="tq-note-main">${item.doremi}</span>`;
+        }
+        if (labelMode === 'alpha') {
+          return `<span class="tq-note-main">${item.alpha}</span>`;
+        }
+        return `<span class="tq-note-main">${item.doremi}</span><span class="tq-note-sub">${item.alpha}</span>`;
+      }
+
+      function makeBtn(item, isAcc) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tq-note-btn' + (isAcc ? ' is-acc' : '');
+        btn.dataset.key = item.key;
+        btn.innerHTML = formatBtnHtml(item);
+        btn.addEventListener('click', () => handleAnswer(item.key, btn));
+        return btn;
+      }
+
       function renderAnswerButtons() {
         const container = document.getElementById('tq-choices');
         container.innerHTML = '';
-        ANSWER_KEYS.forEach(k => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'tq-note-btn';
-          btn.dataset.pitch = k.pitch;
-          if (labelMode === 'doremi') {
-            btn.innerHTML = `<span class="tq-note-main">${k.doremi}</span>`;
-          } else if (labelMode === 'alpha') {
-            btn.innerHTML = `<span class="tq-note-main">${k.pitch}</span>`;
-          } else {
-            btn.innerHTML = `<span class="tq-note-main">${k.doremi}</span><span class="tq-note-sub">${k.pitch}</span>`;
+
+        if (accMode === 'sharp' || accMode === 'both') {
+          if (accMode === 'both') {
+            const lbl = document.createElement('div');
+            lbl.className = 'tq-answer-row-label';
+            lbl.textContent = '♯（シャープ）';
+            container.appendChild(lbl);
           }
-          btn.addEventListener('click', () => handleAnswer(k.pitch, btn));
-          container.appendChild(btn);
+          const gSharp = document.createElement('div');
+          gSharp.className = 'tq-answer-grid cols-5';
+          SHARPS.forEach(s => gSharp.appendChild(makeBtn(s, true)));
+          container.appendChild(gSharp);
+        }
+
+        if (accMode === 'flat' || accMode === 'both') {
+          if (accMode === 'both') {
+            const lbl = document.createElement('div');
+            lbl.className = 'tq-answer-row-label';
+            lbl.textContent = '♭（フラット）';
+            container.appendChild(lbl);
+          }
+          const gFlat = document.createElement('div');
+          gFlat.className = 'tq-answer-grid cols-5';
+          FLATS.forEach(f => gFlat.appendChild(makeBtn(f, true)));
+          container.appendChild(gFlat);
+        }
+
+        const gNat = document.createElement('div');
+        gNat.className = 'tq-answer-grid';
+        NATURALS.forEach(n => gNat.appendChild(makeBtn(n, false)));
+        container.appendChild(gNat);
+      }
+
+      function refreshButtonLabels() {
+        const allItems = [...NATURALS, ...SHARPS, ...FLATS];
+        document.querySelectorAll('#tq-choices .tq-note-btn').forEach(btn => {
+          const item = allItems.find(x => x.key === btn.dataset.key);
+          if (item) btn.innerHTML = formatBtnHtml(item);
         });
       }
 
@@ -454,38 +733,18 @@
         document.getElementById('tq-rate').textContent = totalCount > 0
           ? `${Math.round((correctCount / totalCount) * 100)} %`
           : '— %';
-        document.getElementById('tq-range-label').textContent = RANGES[rangeKey].label;
+        const accSuffix = accMode === 'natural' ? '' : accMode === 'sharp' ? '・♯' : accMode === 'flat' ? '・♭' : '・♯/♭';
+        document.getElementById('tq-range-label').textContent = RANGES[rangeKey].label + accSuffix;
       }
 
-      function pickQuestion() {
-        answered = false;
-        document.getElementById('tq-feedback').classList.remove('show');
-        const pool = RANGES[rangeKey].notes;
-        let next = pool[Math.floor(Math.random() * pool.length)];
-        if (pool.length > 1) {
-          let guard = 0;
-          while (next.id === lastNoteId && guard < 10) {
-            next = pool[Math.floor(Math.random() * pool.length)];
-            guard++;
-          }
-        }
-        currentNote = next;
-        lastNoteId = next.id;
-        drawStaff(currentNote);
-        renderAnswerButtons();
-        updateStats();
-      }
-
-      function handleAnswer(selectedPitch, clickedBtn) {
-        if (answered || !currentNote) return;
+      function revealResult(isCorrect, isTimeout, clickedBtn) {
         answered = true;
+        clearTimers();
         totalCount++;
-        const isCorrect = selectedPitch === currentNote.pitch;
 
-        const allBtns = document.querySelectorAll('#tq-choices .tq-note-btn');
-        allBtns.forEach(b => {
+        document.querySelectorAll('#tq-choices .tq-note-btn').forEach(b => {
           b.disabled = true;
-          if (b.dataset.pitch === currentNote.pitch) {
+          if (b.dataset.key === currentNote.answerKey) {
             b.classList.add('is-correct');
           }
         });
@@ -507,15 +766,55 @@
 
         const fbTitle = document.getElementById('tq-fb-title');
         const fbDetail = document.getElementById('tq-fb-detail');
-        fbTitle.textContent = isCorrect
-          ? `正解！ ${currentNote.doremi}（${currentNote.id}）`
-          : `おしい！ 正解は「${currentNote.doremi}（${currentNote.id}）」です`;
-        fbTitle.style.color = isCorrect ? '#047857' : '#b91c1c';
+        if (isTimeout) {
+          fbTitle.textContent = `タイムアップ！ 正解は「${currentNote.doremi}（${currentNote.alpha}${currentNote.oct}）」`;
+          fbTitle.style.color = '#b91c1c';
+        } else if (isCorrect) {
+          fbTitle.textContent = `正解！ ${currentNote.doremi}（${currentNote.alpha}${currentNote.oct}）`;
+          fbTitle.style.color = '#047857';
+        } else {
+          fbTitle.textContent = `おしい！ 正解は「${currentNote.doremi}（${currentNote.alpha}${currentNote.oct}）」`;
+          fbTitle.style.color = '#b91c1c';
+        }
         fbDetail.textContent = `位置：${currentNote.pos}`;
         document.getElementById('tq-feedback').classList.add('show');
+
+        if (isCorrect && document.getElementById('tq-auto-next').checked) {
+          autoNextHandle = setTimeout(pickQuestion, 520);
+        }
       }
 
-      // Range chips
+      function handleAnswer(selectedKey, clickedBtn) {
+        if (answered || !currentNote) return;
+        revealResult(selectedKey === currentNote.answerKey, false, clickedBtn);
+      }
+
+      function handleTimeout() {
+        if (answered || !currentNote) return;
+        revealResult(false, true, null);
+      }
+
+      function pickQuestion() {
+        clearTimers();
+        answered = false;
+        document.getElementById('tq-feedback').classList.remove('show');
+        const pool = buildPool();
+        let next = pool[Math.floor(Math.random() * pool.length)];
+        if (pool.length > 1) {
+          let guard = 0;
+          while (next.id === lastNoteId && guard < 12) {
+            next = pool[Math.floor(Math.random() * pool.length)];
+            guard++;
+          }
+        }
+        currentNote = next;
+        lastNoteId = next.id;
+        drawStaff(currentNote);
+        renderAnswerButtons();
+        updateStats();
+        startTimer();
+      }
+
       document.querySelectorAll('.tq-chip[data-range]').forEach(chip => {
         chip.addEventListener('click', () => {
           document.querySelectorAll('.tq-chip[data-range]').forEach(c => c.classList.remove('active'));
@@ -525,25 +824,30 @@
         });
       });
 
-      // Label mode chips
       document.querySelectorAll('.tq-chip[data-label]').forEach(chip => {
         chip.addEventListener('click', () => {
           document.querySelectorAll('.tq-chip[data-label]').forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
           labelMode = chip.dataset.label;
-          if (!answered) {
-            renderAnswerButtons();
-          } else {
-            document.querySelectorAll('#tq-choices .tq-note-btn').forEach(btn => {
-              const k = ANSWER_KEYS.find(x => x.pitch === btn.dataset.pitch);
-              if (!k) return;
-              btn.innerHTML = labelMode === 'doremi'
-                ? `<span class="tq-note-main">${k.doremi}</span>`
-                : labelMode === 'alpha'
-                  ? `<span class="tq-note-main">${k.pitch}</span>`
-                  : `<span class="tq-note-main">${k.doremi}</span><span class="tq-note-sub">${k.pitch}</span>`;
-            });
-          }
+          refreshButtonLabels();
+        });
+      });
+
+      document.querySelectorAll('.tq-chip[data-acc]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.tq-chip[data-acc]').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          accMode = chip.dataset.acc;
+          pickQuestion();
+        });
+      });
+
+      document.querySelectorAll('.tq-chip[data-time]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.tq-chip[data-time]').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          timeLimitSec = Number(chip.dataset.time) || 0;
+          pickQuestion();
         });
       });
 
@@ -559,6 +863,7 @@
         correctCount = 0;
         streak = 0;
         updateStats();
+        pickQuestion();
       });
 
       pickQuestion();
