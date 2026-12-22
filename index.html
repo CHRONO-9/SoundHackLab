@@ -256,6 +256,10 @@
       if (!container) return;
 
       const courses = window.SOUNDHACK_COURSES || [];
+      const renderStars = (level) => {
+        const n = Math.max(1, Math.min(5, Number(level) || 3));
+        return `<span class="course-difficulty" aria-label="難易度 ${n} / 5">難易度 <span class="course-stars">${'★'.repeat(n)}${n < 5 ? `<span class="star-empty">${'☆'.repeat(5 - n)}</span>` : ''}</span></span>`;
+      };
       container.innerHTML = courses.map(c => {
         const totalArticles = (c.phases || []).reduce((sum, p) => sum + (p.articleIds || []).length, 0);
         const phaseTags = (c.phases || []).map(p => `<span class="level-tile-cat-tag">${p.title.split('：')[0]}</span>`).join('');
@@ -264,7 +268,10 @@
             <div>
               <div class="course-tile-top">
                 <span class="course-tile-badge">${c.badge}</span>
-                <span class="level-tile-count">${totalArticles}記事</span>
+                <div class="course-tile-meta">
+                  ${renderStars(c.difficulty)}
+                  <span class="level-tile-count">${totalArticles}記事</span>
+                </div>
               </div>
               <a href="${c.url}" class="course-tile-title">${c.title}</a>
               <p class="level-tile-desc">${c.description}</p>

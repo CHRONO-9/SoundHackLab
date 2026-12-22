@@ -1044,6 +1044,7 @@ window.SOUNDHACK_COURSES = [
   {
     id: "flute-band",
     badge: "COURSE 01",
+    difficulty: 4,
     title: "大人からのフルート × 吹奏楽デビュー",
     url: "course-flute.html",
     startUrl: "article-30.html",
@@ -1094,6 +1095,7 @@ window.SOUNDHACK_COURSES = [
   {
     id: "zero-compose",
     badge: "COURSE 02",
+    difficulty: 3,
     title: "音楽知識ゼロ・楽器経験ゼロから作曲コース",
     url: "course-compose.html",
     startUrl: "article-54.html",
@@ -1145,6 +1147,7 @@ window.SOUNDHACK_COURSES = [
   {
     id: "rhythm-groove",
     badge: "COURSE 03",
+    difficulty: 2,
     title: "リズム感・グルーヴ徹底克服コース",
     url: "course-rhythm.html",
     startUrl: "article-10.html",
@@ -1174,6 +1177,7 @@ window.SOUNDHACK_COURSES = [
   {
     id: "adult-restart",
     badge: "COURSE 04",
+    difficulty: 2,
     title: "「丸暗記から卒業」大人の音楽やり直しコース",
     url: "course-restart.html",
     startUrl: "article-2.html",
@@ -1207,6 +1211,7 @@ window.SOUNDHACK_COURSES = [
   {
     id: "adlib-improv",
     badge: "COURSE 05",
+    difficulty: 4,
     title: "アドリブ・即興演奏デビューコース",
     url: "course-adlib.html",
     startUrl: "article-26.html",
@@ -1236,6 +1241,7 @@ window.SOUNDHACK_COURSES = [
   {
     id: "earcopy-chords",
     badge: "COURSE 06",
+    difficulty: 3,
     title: "耳コピ＆コード伴奏（弾き語り・アレンジ）コース",
     url: "course-earcopy.html",
     startUrl: "article-3.html",

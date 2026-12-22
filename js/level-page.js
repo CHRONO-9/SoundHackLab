@@ -139,9 +139,11 @@
     const actionsRoot = document.getElementById('course-hero-actions');
     if (actionsRoot && course.startUrl) {
       const totalArticles = (course.phases || []).reduce((sum, p) => sum + (p.articleIds || []).length, 0);
+      const diff = Math.max(1, Math.min(5, Number(course.difficulty) || 3));
+      const starsHtml = `<span class="course-stars">${'★'.repeat(diff)}${diff < 5 ? `<span class="star-empty">${'☆'.repeat(5 - diff)}</span>` : ''}</span>`;
       actionsRoot.innerHTML = `
         <a href="${course.startUrl}" class="next-step-cta">${course.startLabel || '第1回から始める'} →</a>
-        <span class="course-meta-pill">全 ${(course.phases || []).length} フェーズ · ${totalArticles} 記事</span>
+        <span class="course-meta-pill">難易度 ${starsHtml} · 全 ${(course.phases || []).length} フェーズ · ${totalArticles} 記事</span>
       `;
     }
 

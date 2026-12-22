@@ -1759,6 +1759,33 @@ a.column-strip .column-strip-badge {
   padding: 2px 8px;
 }
 
+.course-tile-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.course-difficulty {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.course-stars {
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.course-stars .star-empty {
+  color: #d4d4d8;
+}
+
 .course-tile-title {
   margin: 8px 0 6px;
   font-size: 1.12rem;
