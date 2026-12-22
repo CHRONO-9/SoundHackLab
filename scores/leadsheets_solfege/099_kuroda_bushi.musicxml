@@ -107,7 +107,7 @@
         <dot/>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -120,7 +120,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ファ</text>
+          <text>ラ</text>
         </lyric>
       </note>
       <harmony print-frame="no">
@@ -138,7 +138,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -150,7 +150,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -163,7 +163,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ファ</text>
+          <text>ラ</text>
         </lyric>
       </note>
     </measure>
@@ -183,7 +183,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -196,7 +196,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ファ</text>
+          <text>ラ</text>
         </lyric>
       </note>
       <note>
@@ -208,7 +208,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <harmony print-frame="no">
@@ -226,7 +226,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>レ</text>
+          <text>ファ</text>
         </lyric>
       </note>
       <note>
@@ -239,7 +239,7 @@
         <dot/>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -251,7 +251,7 @@
         <type>16th</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ソ</text>
+          <text>テ</text>
         </lyric>
       </note>
     </measure>
@@ -271,7 +271,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -283,7 +283,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -297,7 +297,7 @@
         <accidental>flat</accidental>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>シ♭</text>
+          <text>レ♭</text>
         </lyric>
       </note>
       <note>
@@ -310,7 +310,7 @@
         <dot/>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -322,7 +322,7 @@
         <type>16th</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ソ</text>
+          <text>テ</text>
         </lyric>
       </note>
       <note>
@@ -334,7 +334,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -346,7 +346,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ソ</text>
+          <text>テ</text>
         </lyric>
       </note>
     </measure>
@@ -367,7 +367,7 @@
         <dot/>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -379,7 +379,7 @@
         <type>16th</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -393,7 +393,7 @@
         <accidental>flat</accidental>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>シ♭</text>
+          <text>レ♭</text>
         </lyric>
       </note>
       <harmony print-frame="no">
@@ -411,7 +411,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -437,7 +437,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ソ</text>
+          <text>テ</text>
         </lyric>
       </note>
       <note>
@@ -449,7 +449,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ソ</text>
+          <text>テ</text>
         </lyric>
       </note>
       <note>
@@ -461,7 +461,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -473,7 +473,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -485,7 +485,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ソ</text>
+          <text>テ</text>
         </lyric>
       </note>
       <note>
@@ -497,7 +497,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
     </measure>
@@ -514,7 +514,7 @@
         <accidental>flat</accidental>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>シ♭</text>
+          <text>レ♭</text>
         </lyric>
       </note>
       <note>
@@ -526,7 +526,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -538,7 +538,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>レ</text>
+          <text>ファ</text>
         </lyric>
       </note>
       <note>
@@ -551,7 +551,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>シ♭</text>
+          <text>レ♭</text>
         </lyric>
       </note>
       <note>
@@ -563,7 +563,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>レ</text>
+          <text>ファ</text>
         </lyric>
       </note>
     </measure>
@@ -583,7 +583,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -595,7 +595,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -609,7 +609,7 @@
         <accidental>flat</accidental>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>シ♭</text>
+          <text>レ♭</text>
         </lyric>
       </note>
       <note>
@@ -622,7 +622,7 @@
         <dot/>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -634,7 +634,7 @@
         <type>16th</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ソ</text>
+          <text>テ</text>
         </lyric>
       </note>
       <note>
@@ -646,7 +646,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -658,7 +658,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ソ</text>
+          <text>テ</text>
         </lyric>
       </note>
     </measure>
@@ -679,7 +679,7 @@
         <dot/>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -691,7 +691,7 @@
         <type>16th</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -705,7 +705,7 @@
         <accidental>flat</accidental>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>シ♭</text>
+          <text>レ♭</text>
         </lyric>
       </note>
       <harmony print-frame="no">
@@ -723,7 +723,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -749,7 +749,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -761,7 +761,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -774,7 +774,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ファ</text>
+          <text>ラ</text>
         </lyric>
       </note>
       <harmony print-frame="no">
@@ -792,7 +792,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -804,7 +804,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -817,7 +817,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ファ</text>
+          <text>ラ</text>
         </lyric>
       </note>
     </measure>
@@ -831,7 +831,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -844,7 +844,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ファ</text>
+          <text>ラ</text>
         </lyric>
       </note>
       <note>
@@ -856,7 +856,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <harmony print-frame="no">
@@ -874,7 +874,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>レ</text>
+          <text>ファ</text>
         </lyric>
       </note>
       <note>
@@ -886,7 +886,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
     </measure>
@@ -906,7 +906,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -919,7 +919,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ファ</text>
+          <text>ラ</text>
         </lyric>
       </note>
       <note>
@@ -931,7 +931,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <harmony print-frame="no">
@@ -949,7 +949,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>レ</text>
+          <text>ファ</text>
         </lyric>
       </note>
       <note>
@@ -961,7 +961,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -973,7 +973,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ソ</text>
+          <text>テ</text>
         </lyric>
       </note>
     </measure>
@@ -994,7 +994,7 @@
         <dot/>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -1007,7 +1007,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ファ</text>
+          <text>ラ</text>
         </lyric>
       </note>
       <harmony print-frame="no">
@@ -1025,7 +1025,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -1037,7 +1037,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>レ</text>
+          <text>ファ</text>
         </lyric>
       </note>
     </measure>
@@ -1061,7 +1061,7 @@
         <accidental>flat</accidental>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>シ♭</text>
+          <text>レ♭</text>
         </lyric>
       </note>
       <note>
@@ -1073,7 +1073,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>レ</text>
+          <text>ファ</text>
         </lyric>
       </note>
       <harmony print-frame="no">
@@ -1092,7 +1092,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>シ♭</text>
+          <text>レ♭</text>
         </lyric>
       </note>
       <note>
@@ -1104,7 +1104,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -1129,7 +1129,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -1142,7 +1142,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ファ</text>
+          <text>ラ</text>
         </lyric>
       </note>
       <note>
@@ -1154,7 +1154,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <harmony print-frame="no">
@@ -1172,7 +1172,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>レ</text>
+          <text>ファ</text>
         </lyric>
       </note>
       <note>
@@ -1186,7 +1186,7 @@
         <accidental>flat</accidental>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>シ♭</text>
+          <text>レ♭</text>
         </lyric>
       </note>
       <note>
@@ -1198,7 +1198,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>レ</text>
+          <text>ファ</text>
         </lyric>
       </note>
     </measure>
@@ -1218,7 +1218,7 @@
         <type>quarter</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -1230,7 +1230,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -1244,7 +1244,7 @@
         <accidental>flat</accidental>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>シ♭</text>
+          <text>レ♭</text>
         </lyric>
       </note>
       <note>
@@ -1257,7 +1257,7 @@
         <dot/>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <note>
@@ -1269,7 +1269,7 @@
         <type>16th</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ソ</text>
+          <text>テ</text>
         </lyric>
       </note>
       <note>
@@ -1281,7 +1281,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ミ</text>
+          <text>ソ</text>
         </lyric>
       </note>
       <note>
@@ -1293,7 +1293,7 @@
         <type>eighth</type>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ソ</text>
+          <text>テ</text>
         </lyric>
       </note>
     </measure>
@@ -1317,7 +1317,7 @@
         </notations>
         <lyric number="1" placement="below">
           <syllabic>single</syllabic>
-          <text>ラ</text>
+          <text>ド</text>
         </lyric>
       </note>
       <harmony print-frame="no">

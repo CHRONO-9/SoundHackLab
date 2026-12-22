@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Generate movable-Do (移動ド) learning editions from scores/leadsheets/*.musicxml.
-- Major keys: tonic = ド (Do-based major)
-- Minor keys: relative major tonic = ド, tonic = ラ (La-based minor, standard in Japan)
+- Major keys: tonic = ド (Do-based major: ド・レ・ミ・ファ・ソ・ラ・シ・ド)
+- Minor keys: tonic = ド (Do-based minor: ド・レ・メ・ファ・ソ・ラ・テ・ド)
 - Tied continuation notes (<tie type="stop"/>) omit duplicate syllables.
 - Preserves songbook lyrics below the staff, key signatures, chords, and no SoundHackLab branding.
 """
@@ -23,9 +23,9 @@ SOLFEGE_MAJOR = [
     "ド", "ド♯", "レ", "ミ♭", "ミ", "ファ",
     "ファ♯", "ソ", "ラ♭", "ラ", "シ♭", "シ",
 ]
-SOLFEGE_MINOR_REL = [
-    "ド", "ド♯", "レ", "ミ♭", "ミ", "ファ",
-    "ファ♯", "ソ", "ソ♯", "ラ", "シ♭", "シ",
+SOLFEGE_MINOR_DO = [
+    "ド", "レ♭", "レ", "メ", "ミ", "ファ",
+    "ファ♯", "ソ", "ラ", "ラ♮", "テ", "シ",
 ]
 
 
@@ -37,9 +37,13 @@ def add_solfege_to_xml(in_path: str, out_path: str) -> dict:
     mode = (root.findtext(".//key/mode") or "major").lower()
     maj_tonic = FIFTHS_TO_MAJOR_TONIC.get(fifths, 0)
 
-    # La-based minor uses relative major tonic as Do (so minor tonic = ラ)
-    do_pc = maj_tonic
-    table = SOLFEGE_MINOR_REL if mode == "minor" else SOLFEGE_MAJOR
+    # Always Do-based (tonic = ド for both major and minor)
+    if mode == "minor":
+        do_pc = (maj_tonic - 3) % 12
+        table = SOLFEGE_MINOR_DO
+    else:
+        do_pc = maj_tonic
+        table = SOLFEGE_MAJOR
 
     # Update subtitle credit to indicate movable-Do edition
     credits = root.findall("credit")
