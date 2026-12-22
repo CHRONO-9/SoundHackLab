@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtd/partwise.dtd">
-<score-partwise version="4.0">
+<score-partwise version="3.1">
   <work>
     <work-title>雀の学校</work-title>
   </work>
@@ -65,8 +65,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -77,8 +78,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -89,8 +91,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -101,8 +104,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -115,8 +119,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -127,8 +132,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -139,8 +145,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -148,6 +155,7 @@
       <note>
         <rest/>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
       </note>
     </measure>
@@ -158,9 +166,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -171,8 +180,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -183,9 +193,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -196,8 +207,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -208,8 +220,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -220,9 +233,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -233,8 +247,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -247,8 +262,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -259,8 +275,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -271,8 +288,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -280,6 +298,7 @@
       <note>
         <rest/>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
       </note>
     </measure>
@@ -290,8 +309,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -302,9 +322,10 @@
           <octave>5</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -315,8 +336,9 @@
           <octave>5</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -327,9 +349,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -340,8 +363,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -352,9 +376,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -365,8 +390,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -379,8 +405,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -391,8 +418,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -403,8 +431,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -412,6 +441,7 @@
       <note>
         <rest/>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
       </note>
     </measure>
@@ -422,9 +452,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -435,8 +466,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -447,9 +479,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -460,8 +493,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -472,9 +506,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -485,8 +520,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -497,9 +533,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -510,8 +547,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -524,9 +562,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -537,8 +576,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -549,8 +589,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -561,8 +602,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -570,6 +612,7 @@
       <note>
         <rest/>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
       </note>
     </measure>
@@ -580,9 +623,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -593,8 +637,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -605,9 +650,10 @@
           <octave>5</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -618,8 +664,9 @@
           <octave>5</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -630,9 +677,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -643,8 +691,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -655,9 +704,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -668,8 +718,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -682,8 +733,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -694,8 +746,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -706,8 +759,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -715,6 +769,7 @@
       <note>
         <rest/>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
       </note>
     </measure>
@@ -725,9 +780,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -738,8 +794,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -750,9 +807,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -763,8 +821,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -775,9 +834,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -788,8 +848,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -800,9 +861,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -813,8 +875,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -827,8 +890,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -839,8 +903,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -851,8 +916,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -860,6 +926,7 @@
       <note>
         <rest/>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
       </note>
     </measure>
@@ -870,9 +937,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -883,8 +951,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -895,9 +964,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -908,8 +978,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -920,8 +991,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ら</text>
         </lyric>
@@ -932,9 +1004,10 @@
           <octave>4</octave>
         </pitch>
         <duration>18</duration>
+        <voice>1</voice>
         <type>eighth</type>
         <dot/>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -945,8 +1018,9 @@
           <octave>4</octave>
         </pitch>
         <duration>6</duration>
+        <voice>1</voice>
         <type>16th</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>そ</text>
         </lyric>
@@ -959,8 +1033,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -971,8 +1046,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -983,8 +1059,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -992,6 +1069,7 @@
       <note>
         <rest/>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
       </note>
     </measure>
@@ -1002,8 +1080,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -1014,8 +1093,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -1026,8 +1106,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -1038,8 +1119,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -1052,8 +1134,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ふぁ</text>
         </lyric>
@@ -1064,8 +1147,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -1076,8 +1160,9 @@
           <octave>4</octave>
         </pitch>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
-        <lyric number="1" placement="below">
+        <lyric number="1">
           <syllabic>single</syllabic>
           <text>ど</text>
         </lyric>
@@ -1085,6 +1170,7 @@
       <note>
         <rest/>
         <duration>24</duration>
+        <voice>1</voice>
         <type>quarter</type>
       </note>
       <barline location="right">

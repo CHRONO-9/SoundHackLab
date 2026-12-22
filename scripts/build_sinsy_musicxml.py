@@ -35,7 +35,10 @@ def build_sinsy_xml(in_path: str, out_path: str) -> int:
     tree = ET.parse(in_path)
     root = tree.getroot()
 
-    # Remove <credit> blocks and <harmony> tags (Sinsy only needs notes + lyrics + tempo/key/time)
+    # Force MusicXML version 3.1 to match DOCTYPE (required by Sinsy/NEUTRINO parsers)
+    root.attrib["version"] = "3.1"
+
+    # Remove <credit> blocks and <harmony> tags (Sinsy/NEUTRINO only need notes + lyrics + tempo/key/time)
     for cr in list(root.findall("credit")):
         root.remove(cr)
     for measure in root.findall(".//measure"):
@@ -56,11 +59,25 @@ def build_sinsy_xml(in_path: str, out_path: str) -> int:
 
     count = 0
     for note in root.findall(".//note"):
+        # Ensure <voice>1</voice> exists right after <duration> (required by MusicXML 3.1 / NEUTRINO)
+        if note.find("voice") is None:
+            children = list(note)
+            insert_idx = 0
+            for idx, ch in enumerate(children):
+                if ch.tag == "duration":
+                    insert_idx = idx + 1
+                    break
+            voice_el = ET.Element("voice")
+            voice_el.text = "1"
+            note.insert(insert_idx, voice_el)
+
         if note.find("rest") is not None:
             continue
         lyr = note.find("lyric")
         if lyr is None:
             continue
+        # Remove placement attribute for maximum parser compatibility
+        lyr.attrib.pop("placement", None)
         t_el = lyr.find("text")
         if t_el is None or not t_el.text:
             continue
