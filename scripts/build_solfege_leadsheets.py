@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """
 Generate movable-Do (移動ド) learning editions from scores/leadsheets/*.musicxml.
-- Major keys: tonic = ド (Do-based major: ド・レ・ミ・ファ・ソ・ラ・シ・ド)
-- Minor keys: tonic = ド (Do-based minor: ド・レ・メ・ファ・ソ・ラ・テ・ド)
+Notation follows standard international Do-based movable-Do (Tissimo guide):
+- Major keys: do, re, mi, fa, sol, la, ti, do
+  (raised: di, ri, fi, si, li / lowered: ra, me, se, le, te)
+- Minor keys (Do-based minor): do, re, me, fa, sol, le, te, do
+  (chromatic alterations: ra=b2, mi=n3, fi=#4, la=n6, ti=n7)
 - Tied continuation notes (<tie type="stop"/>) omit duplicate syllables.
 - Preserves songbook lyrics below the staff, key signatures, chords, and no SoundHackLab branding.
 """
@@ -20,12 +23,16 @@ FIFTHS_TO_MAJOR_TONIC = {
 }
 
 SOLFEGE_MAJOR = [
-    "ド", "ド♯", "レ", "ミ♭", "ミ", "ファ",
-    "ファ♯", "ソ", "ラ♭", "ラ", "シ♭", "シ",
+    "do", "di", "re", "ri", "mi", "fa",
+    "fi", "sol", "si", "la", "li", "ti",
+]
+SOLFEGE_MAJOR_FLAT = [
+    "do", "ra", "re", "me", "mi", "fa",
+    "se", "sol", "le", "la", "te", "ti",
 ]
 SOLFEGE_MINOR_DO = [
-    "ド", "レ♭", "レ", "メ", "ミ", "ファ",
-    "ファ♯", "ソ", "ラ", "ラ♮", "テ", "シ",
+    "do", "ra", "re", "me", "mi", "fa",
+    "fi", "sol", "le", "la", "te", "ti",
 ]
 
 
@@ -37,7 +44,7 @@ def add_solfege_to_xml(in_path: str, out_path: str) -> dict:
     mode = (root.findtext(".//key/mode") or "major").lower()
     maj_tonic = FIFTHS_TO_MAJOR_TONIC.get(fifths, 0)
 
-    # Always Do-based (tonic = ド for both major and minor)
+    # Always Do-based (tonic = do for both major and minor)
     if mode == "minor":
         do_pc = (maj_tonic - 3) % 12
         table = SOLFEGE_MINOR_DO
@@ -75,7 +82,10 @@ def add_solfege_to_xml(in_path: str, out_path: str) -> dict:
             continue
         pc = (STEP_PC[step] + alter) % 12
         rel_pc = (pc - do_pc) % 12
-        syllable = table[rel_pc]
+        if mode == "major" and alter < 0:
+            syllable = SOLFEGE_MAJOR_FLAT[rel_pc]
+        else:
+            syllable = table[rel_pc]
 
         # Remove existing lyric element if any
         for old_l in list(note.findall("lyric")):
