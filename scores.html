@@ -564,7 +564,7 @@
       <div class="solfege-demo-row">
         <button type="button" class="score-btn score-btn-solfege" onclick="playSolfegeScale('major')">長調を試聴 (do re mi fa sol la ti do)</button>
         <button type="button" class="score-btn score-btn-xml" onclick="playSolfegeScale('minor')">短調を試聴 (do re me fa sol le te do)</button>
-        <span>※タイで繋がった2音目以降には階名を重複表記していません。参考：<a href="https://tissimo.co/ja/articles/solfege-explained-movable-do-fixed-do-sight-singing" target="_blank" rel="noopener">Tissimo ソルフェージュ解説</a> ／ Sinsy歌唱用XMLは <code>scores/leadsheets_sinsy/</code> に収録（<a href="https://www.sinsy.jp/" target="_blank" rel="noopener">Sinsy</a> で生成した WAV/MP3 を <code>audio/solfege/</code> に置くと自動優先再生されます）。</span>
+        <span>※タイで繋がった2音目以降には階名を重複表記していません。参考：<a href="https://tissimo.co/ja/articles/solfege-explained-movable-do-fixed-do-sight-singing" target="_blank" rel="noopener">Tissimo ソルフェージュ解説</a> ／ NEUTRINO・Sinsy歌唱用XMLは <code>scores/leadsheets_sinsy/</code> に収録（生成した WAV/MP3 を <code>audio/solfege/</code> に置くと自動優先再生されます）。</span>
       </div>
     </section>
 
@@ -1004,7 +1004,7 @@
       const sinsyAudio = spVoiceOn ? await tryPlaySinsyAudio(songId, spSpeed) : null;
       if (sinsyAudio && spPlayingId === songId) {
         spAudioEl = sinsyAudio;
-        document.getElementById('sp-meta').textContent = `Key: ${meta.key} / ${meta.time} / ♪=${bpm} (Sinsy音源)`;
+        document.getElementById('sp-meta').textContent = `Key: ${meta.key} / ${meta.time} / ♪=${bpm} (歌声音源)`;
         const secPerBeat = 60 / bpm;
         pb.n.forEach((n, idx) => {
           const [onsetB, , , solf] = n;
