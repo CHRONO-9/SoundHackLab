@@ -315,6 +315,136 @@
       font-size: 0.84rem;
       color: var(--ink-secondary, #4a5568);
     }
+    .solfege-player {
+      position: fixed;
+      left: 50%;
+      bottom: 62px;
+      transform: translateX(-50%);
+      width: min(94vw, 860px);
+      background: rgba(20, 29, 47, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 12px 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      z-index: 950;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      backdrop-filter: blur(10px);
+    }
+    .solfege-player.open { display: flex; }
+    .sp-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sp-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+    .sp-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sp-meta {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .sp-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sp-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sp-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .sp-btn.active { background: #2f855a; border-color: #2f855a; }
+    .sp-btn-stop { background: #c53030; border-color: #c53030; }
+    .sp-stage {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 44px;
+    }
+    .sp-now {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .sp-now-solf {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #68d391;
+      min-width: 68px;
+      text-align: center;
+      line-height: 1;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+    .sp-now-chord {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #f6e05e;
+      background: rgba(246, 224, 94, 0.14);
+      padding: 4px 10px;
+      border-radius: 8px;
+      min-width: 52px;
+      text-align: center;
+    }
+    .sp-ribbon {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 4px 2px;
+      flex: 1;
+      scrollbar-width: none;
+    }
+    .sp-ribbon::-webkit-scrollbar { display: none; }
+    .sp-syl {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      padding: 3px 8px;
+      border-radius: 6px;
+      transition: all 0.12s ease;
+    }
+    .sp-syl.past { color: #64748b; }
+    .sp-syl.current {
+      color: #0f172a;
+      background: #68d391;
+      font-weight: 800;
+      transform: scale(1.08);
+    }
+    .score-btn-listen {
+      background: #2b6cb0;
+      color: #fff;
+    }
+    .score-btn-listen:hover {
+      opacity: 0.9;
+      color: #fff;
+    }
+    .score-btn-listen.playing {
+      background: #c53030;
+    }
     @media (max-width: 640px) {
       .scores-grid {
         grid-template-columns: 1fr;
@@ -459,6 +589,30 @@
     <p style="margin:0;"><a href="index.html">トップへ戻る</a> ｜ <a href="about.html">About</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="contact.html">お問い合わせ</a></p>
   </footer>
 
+  <!-- Floating Real-Time Solfege Player -->
+  <div class="solfege-player" id="solfege-player" role="region" aria-label="移動ド再生プレーヤー">
+    <div class="sp-top">
+      <div class="sp-title-wrap">
+        <span class="sp-title" id="sp-title">曲名</span>
+        <span class="sp-meta" id="sp-meta">Key / BPM</span>
+      </div>
+      <div class="sp-controls">
+        <button type="button" class="sp-btn" id="sp-speed-07" onclick="setPlayerSpeed(0.7)">0.7x</button>
+        <button type="button" class="sp-btn active" id="sp-speed-10" onclick="setPlayerSpeed(1.0)">1.0x</button>
+        <button type="button" class="sp-btn" id="sp-speed-125" onclick="setPlayerSpeed(1.25)">1.25x</button>
+        <button type="button" class="sp-btn active" id="sp-chord-toggle" onclick="togglePlayerChords()">伴奏 ON</button>
+        <button type="button" class="sp-btn sp-btn-stop" onclick="stopSolfegePlayback()">■ 停止</button>
+      </div>
+    </div>
+    <div class="sp-stage">
+      <div class="sp-now">
+        <span class="sp-now-solf" id="sp-now-solf">do</span>
+        <span class="sp-now-chord" id="sp-now-chord">—</span>
+      </div>
+      <div class="sp-ribbon" id="sp-ribbon"></div>
+    </div>
+  </div>
+
   <!-- Persistent Experiment Keyboard Dock -->
   <div class="piano-dock collapsed" id="piano-dock">
     <div class="piano-dock-bar">
@@ -493,6 +647,7 @@
   </div>
 
   <script src="js/leadsheets-data.js?v=20261222a"></script>
+  <script src="js/leadsheets-playback.js?v=20261222a"></script>
   <script src="js/piano-dock.js?v=20261221h"></script>
   <script>
     let currentGroup = 'all';
@@ -548,6 +703,174 @@
       });
     }
 
+    // ---- Real-Time Web Audio Solfege Player ----
+    let spCtx = null;
+    let spTimers = [];
+    let spPlayingId = null;
+    let spSpeed = 1.0;
+    let spChordsOn = true;
+
+    function midiToFreq(m) {
+      return 440 * Math.pow(2, (m - 69) / 12);
+    }
+
+    function getSpAudioCtx() {
+      if (!spCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        spCtx = new AC();
+      }
+      if (spCtx.state === 'suspended') spCtx.resume();
+      return spCtx;
+    }
+
+    function playTone(freq, startAt, durSec, type, gainVal) {
+      const ctx = getSpAudioCtx();
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startAt);
+      const atk = Math.min(0.03, durSec * 0.15);
+      const rel = Math.min(0.08, durSec * 0.25);
+      g.gain.setValueAtTime(0.0001, startAt);
+      g.gain.exponentialRampToValueAtTime(gainVal, startAt + atk);
+      g.gain.setValueAtTime(gainVal * 0.85, Math.max(startAt + atk, startAt + durSec - rel));
+      g.gain.exponentialRampToValueAtTime(0.0001, startAt + durSec);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(startAt);
+      osc.stop(startAt + durSec + 0.02);
+    }
+
+    function stopSolfegePlayback(hidePlayer = false) {
+      spTimers.forEach(t => clearTimeout(t));
+      spTimers = [];
+      if (spCtx) {
+        try { spCtx.close(); } catch (e) {}
+        spCtx = null;
+      }
+      const prevId = spPlayingId;
+      spPlayingId = null;
+      if (prevId) {
+        const btn = document.getElementById(`play-btn-${prevId}`);
+        if (btn) {
+          btn.classList.remove('playing');
+          btn.textContent = '▶ 移動ド再生';
+        }
+      }
+      if (hidePlayer) {
+        document.getElementById('solfege-player').classList.remove('open');
+      }
+    }
+
+    function setPlayerSpeed(spd) {
+      spSpeed = spd;
+      document.getElementById('sp-speed-07').classList.toggle('active', spd === 0.7);
+      document.getElementById('sp-speed-10').classList.toggle('active', spd === 1.0);
+      document.getElementById('sp-speed-125').classList.toggle('active', spd === 1.25);
+      if (spPlayingId) {
+        const cur = spPlayingId;
+        playSolfegeSong(cur, true);
+      }
+    }
+
+    function togglePlayerChords() {
+      spChordsOn = !spChordsOn;
+      const b = document.getElementById('sp-chord-toggle');
+      b.classList.toggle('active', spChordsOn);
+      b.textContent = spChordsOn ? '伴奏 ON' : '伴奏 OFF';
+      if (spPlayingId) {
+        const cur = spPlayingId;
+        playSolfegeSong(cur, true);
+      }
+    }
+
+    function playSolfegeSong(songId, forceRestart = false) {
+      if (spPlayingId === songId && !forceRestart) {
+        stopSolfegePlayback(true);
+        return;
+      }
+      stopSolfegePlayback(false);
+
+      const meta = (window.OTOTOKI_LEADSHEETS || []).find(x => x.id === songId);
+      const pb = (window.OTOTOKI_PLAYBACK || {})[songId];
+      if (!meta || !pb) return;
+
+      spPlayingId = songId;
+      const playBtn = document.getElementById(`play-btn-${songId}`);
+      if (playBtn) {
+        playBtn.classList.add('playing');
+        playBtn.textContent = '■ 停止';
+      }
+
+      const player = document.getElementById('solfege-player');
+      player.classList.add('open');
+      const bpm = Math.round((pb.t || 100) * spSpeed);
+      document.getElementById('sp-title').textContent = meta.title;
+      document.getElementById('sp-meta').textContent = `Key: ${meta.key} / ${meta.time} / ♪=${bpm}`;
+      document.getElementById('sp-now-solf').textContent = '—';
+      document.getElementById('sp-now-chord').textContent = pb.c.length ? pb.c[0][1] : '—';
+
+      const ribbon = document.getElementById('sp-ribbon');
+      ribbon.innerHTML = pb.n.map((n, i) => `<span class="sp-syl" id="sp-syl-${i}">${escHtml(n[3] || '·')}</span>`).join('');
+
+      const ctx = getSpAudioCtx();
+      const secPerBeat = 60 / bpm;
+      const baseTime = ctx.currentTime + 0.08;
+
+      // Schedule melody (warm flute-like triangle + sine blend)
+      pb.n.forEach((n, idx) => {
+        const [onsetB, durB, midi, solf] = n;
+        const t = baseTime + onsetB * secPerBeat;
+        const d = Math.max(0.08, durB * secPerBeat * 0.94);
+        const freq = midiToFreq(midi);
+        playTone(freq, t, d, 'triangle', 0.17);
+        playTone(freq, t, d, 'sine', 0.10);
+
+        const delayMs = Math.max(0, (t - ctx.currentTime) * 1000);
+        spTimers.push(setTimeout(() => {
+          document.getElementById('sp-now-solf').textContent = solf || '—';
+          const prev = ribbon.querySelector('.sp-syl.current');
+          if (prev) {
+            prev.classList.remove('current');
+            prev.classList.add('past');
+          }
+          const cur = document.getElementById(`sp-syl-${idx}`);
+          if (cur) {
+            cur.classList.add('current');
+            cur.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        }, delayMs));
+      });
+
+      // Schedule chords
+      pb.c.forEach((ch, idx) => {
+        const [onsetB, cname, rpc, ivs] = ch;
+        const nextOnset = idx + 1 < pb.c.length ? pb.c[idx + 1][0] : pb.len;
+        const durB = Math.max(0.5, nextOnset - onsetB);
+        const t = baseTime + onsetB * secPerBeat;
+        const d = Math.max(0.2, durB * secPerBeat * 0.96);
+
+        if (spChordsOn) {
+          const baseMidi = 48 + rpc;
+          ivs.forEach((iv, k) => {
+            const cMidi = baseMidi + iv + (k === 0 ? -12 : 0);
+            playTone(midiToFreq(cMidi), t, d, 'sine', k === 0 ? 0.065 : 0.038);
+          });
+        }
+        const delayMs = Math.max(0, (t - ctx.currentTime) * 1000);
+        spTimers.push(setTimeout(() => {
+          document.getElementById('sp-now-chord').textContent = cname;
+        }, delayMs));
+      });
+
+      // End timer
+      const endMs = Math.max(0, (baseTime + pb.len * secPerBeat - ctx.currentTime) * 1000 + 250);
+      spTimers.push(setTimeout(() => {
+        stopSolfegePlayback(false);
+        document.getElementById('sp-now-solf').textContent = '✓';
+      }, endMs));
+    }
+
     function escHtml(s) {
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
@@ -600,6 +923,7 @@
               </div>
             </div>
             <div class="score-actions">
+              <button type="button" class="score-btn score-btn-listen" id="play-btn-${escHtml(item.id)}" onclick="playSolfegeSong('${escHtml(item.id)}')">▶ 移動ド再生</button>
               <a class="score-btn score-btn-pdf" href="${escHtml(item.pdf)}" target="_blank" rel="noopener">PDF (通常)</a>
               <a class="score-btn score-btn-solfege" href="${escHtml(item.solfege_pdf)}" target="_blank" rel="noopener">PDF (移動ド)</a>
               <a class="score-btn score-btn-xml" href="${escHtml(item.xml)}" download>XML</a>
