@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>ト音記号 音符フラッシュカード | オトトキ</title>
+  <meta name="description" content="ト音記号の五線譜と加線の音符をゲーム感覚で読めるようになる無料フラッシュカードアプリ。出題範囲や音名表記（ドレミ／CDEFG）を切り替えながら、正解音と読み方ヒントで譜読みを身につけられます。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221j">
+  <style>
+    .tq-panel {
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin: 24px 0;
+    }
+    .tq-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 14px;
+    }
+    .tq-ctrl-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tq-ctrl-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .tq-chip {
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tq-chip:hover {
+      border-color: var(--accent);
+      color: var(--ink-primary);
+    }
+    .tq-chip.active {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .tq-stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #111827;
+      color: #f4f4f5;
+      padding: 12px 18px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+    .tq-stats-bar strong { color: #fbbf24; font-size: 1.05rem; }
+    .tq-staff-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 18px 12px;
+      text-align: center;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .tq-staff-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .tq-answer-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .tq-panel { padding: 16px 14px; }
+      .tq-answer-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .tq-note-btn {
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 4px;
+      padding: 14px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .tq-note-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #fffbeb;
+      transform: translateY(-1px);
+    }
+    .tq-note-btn:disabled {
+      cursor: default;
+      opacity: 0.88;
+    }
+    .tq-note-main {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+    .tq-note-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .tq-note-btn.is-correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+      opacity: 1;
+    }
+    .tq-note-btn.is-correct .tq-note-main { color: #047857; }
+    .tq-note-btn.is-wrong {
+      background: #fef2f2;
+      border-color: #ef4444;
+      opacity: 1;
+    }
+    .tq-note-btn.is-wrong .tq-note-main { color: #b91c1c; }
+    .tq-feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .tq-feedback.show { display: flex; }
+    .tq-feedback-text strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+    .tq-feedback-text span {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+    .tq-tips {
+      margin-top: 18px;
+      padding: 14px 18px;
+      background: #fffbeb;
+      border-left: 3px solid var(--accent);
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">オト<span>トキ</span></a>
+        <span class="brand-sub">音の仕組みを解き学ぶ、実践音楽理論ラボ</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html#courses">学びのロードマップ</a>
+        <a href="index.html#finder">カテゴリ別ガイド</a>
+        <a href="index.html#columns">コラム</a>
+        <a href="index.html#apps" style="color:var(--ink-primary); font-weight:700;">アプリ</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-body">
+      <span class="article-kicker">INTERACTIVE APP / TREBLE CLEF FLASHCARDS</span>
+      <h1>ト音記号 音符フラッシュカード</h1>
+
+      <p>
+        五線譜に現れるト音記号の音符をパッと答える譜読みトレーニングアプリです。出題範囲を「入門」「五線内」「基本全体」「加線ふくむ」から選べるので、楽譜が初めての方でも毎日少しずつステップアップできます。回答すると正しい音程が鳴り、位置の覚え方ヒントも表示されます。
+      </p>
+
+      <div class="tq-panel">
+        <div class="tq-controls">
+          <div class="tq-ctrl-group" role="group" aria-label="出題範囲">
+            <span class="tq-ctrl-label">範囲：</span>
+            <button type="button" class="tq-chip" data-range="beginner">入門（ド〜ソ）</button>
+            <button type="button" class="tq-chip" data-range="staff">五線内（ミ〜ファ）</button>
+            <button type="button" class="tq-chip active" data-range="basic">基本（C4〜G5）</button>
+            <button type="button" class="tq-chip" data-range="ledger">加線あり（A3〜C6）</button>
+          </div>
+          <div class="tq-ctrl-group" role="group" aria-label="表記スタイル">
+            <span class="tq-ctrl-label">表記：</span>
+            <button type="button" class="tq-chip active" data-label="both">両方</button>
+            <button type="button" class="tq-chip" data-label="doremi">ドレミ</button>
+            <button type="button" class="tq-chip" data-label="alpha">CDEFG</button>
+          </div>
+        </div>
+
+        <div class="tq-stats-bar">
+          <div>連続正解：<strong id="tq-streak">0</strong> 回（最高 <span id="tq-best">0</span> 回）</div>
+          <div>正答率：<strong id="tq-rate">— %</strong>（<span id="tq-counts">0 / 0</span>）</div>
+          <div>範囲：<strong id="tq-range-label">C4〜G5</strong></div>
+        </div>
+
+        <div class="tq-staff-box">
+          <svg id="tq-staff-svg" viewBox="0 0 360 190" width="100%" style="max-width:360px; height:auto;" role="img" aria-label="ト音記号の五線譜と音符"></svg>
+          <div class="tq-staff-actions">
+            <button type="button" class="minimal-btn" id="tq-hint-play-btn">♪ ヒントで音を聴く</button>
+            <button type="button" class="minimal-btn" id="tq-reset-btn">成績リセット</button>
+          </div>
+        </div>
+
+        <div class="tq-answer-grid" id="tq-choices"></div>
+
+        <div class="tq-feedback" id="tq-feedback">
+          <div class="tq-feedback-text">
+            <strong id="tq-fb-title"></strong>
+            <span id="tq-fb-detail"></span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="minimal-btn" id="tq-replay-btn">♪ もう一度聴く</button>
+            <button type="button" class="minimal-btn active" id="tq-next-btn">次の問題へ →</button>
+          </div>
+        </div>
+
+        <div class="tq-tips">
+          <strong>覚え方のコツ：</strong>
+          ト音記号の渦巻きの中心は<strong>第2線（ソ / G4）</strong>です。
+          線の上の音は下から <strong>ミ・ソ・シ・レ・ファ</strong>、間（線と線のすき間）の音は <strong>ファ・ラ・ド・ミ</strong>（英語で <strong>FACE</strong>）を基準にすると一気に読みやすくなります。
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <a href="article-2.html">← 「初心者のための譜面の読み方」へ</a>
+        <a href="course-basics.html">完全ゼロからの入門コース →</a>
+      </div>
+    </article>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜; / W,E,T,Y,U,O,P）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221j"></script>
+  <script src="js/piano-dock.js?v=20261221j"></script>
+  <script>
+    (function () {
+      // Staff geometry: lineSpacing = 14px, step = 7px
+      // 5th line (F5) = y 68, 4th line (D5) = 82, 3rd line (B4) = 96, 2nd line (G4) = 110, 1st line (E4) = 124
+      // stepsFromE4: E4=0, F4=1, G4=2, A4=3, B4=4, C5=5, D5=6, E5=7, F5=8
+      const STEP = 7;
+      const E4_Y = 124;
+      const F5_Y = E4_Y - 8 * STEP; // 68
+      const G4_Y = E4_Y - 2 * STEP; // 110
+      const BEST_KEY = 'ototoki_treble_quiz_best';
+
+      const ALL_NOTES = [
+        { id: 'A3', pitch: 'A', doremi: 'ラ',   freq: 220.00, steps: -4, ledgers: [-2, -4], pos: '下第2線（下加線2本）' },
+        { id: 'B3', pitch: 'B', doremi: 'シ',   freq: 246.94, steps: -3, ledgers: [-2],     pos: '下第1線の下' },
+        { id: 'C4', pitch: 'C', doremi: 'ド',   freq: 261.63, steps: -2, ledgers: [-2],     pos: '下第1線（真ん中のド）' },
+        { id: 'D4', pitch: 'D', doremi: 'レ',   freq: 293.66, steps: -1, ledgers: [],       pos: '第1線の下' },
+        { id: 'E4', pitch: 'E', doremi: 'ミ',   freq: 329.63, steps: 0,  ledgers: [],       pos: '第1線' },
+        { id: 'F4', pitch: 'F', doremi: 'ファ', freq: 349.23, steps: 1,  ledgers: [],       pos: '第1間' },
+        { id: 'G4', pitch: 'G', doremi: 'ソ',   freq: 392.00, steps: 2,  ledgers: [],       pos: '第2線（ト音記号の中心）' },
+        { id: 'A4', pitch: 'A', doremi: 'ラ',   freq: 440.00, steps: 3,  ledgers: [],       pos: '第2間' },
+        { id: 'B4', pitch: 'B', doremi: 'シ',   freq: 493.88, steps: 4,  ledgers: [],       pos: '第3線' },
+        { id: 'C5', pitch: 'C', doremi: 'ド',   freq: 523.25, steps: 5,  ledgers: [],       pos: '第3間' },
+        { id: 'D5', pitch: 'D', doremi: 'レ',   freq: 587.33, steps: 6,  ledgers: [],       pos: '第4線' },
+        { id: 'E5', pitch: 'E', doremi: 'ミ',   freq: 659.25, steps: 7,  ledgers: [],       pos: '第4間' },
+        { id: 'F5', pitch: 'F', doremi: 'ファ', freq: 698.46, steps: 8,  ledgers: [],       pos: '第5線' },
+        { id: 'G5', pitch: 'G', doremi: 'ソ',   freq: 783.99, steps: 9,  ledgers: [],       pos: '第5線の上' },
+        { id: 'A5', pitch: 'A', doremi: 'ラ',   freq: 880.00, steps: 10, ledgers: [10],     pos: '上第1線' },
+        { id: 'B5', pitch: 'B', doremi: 'シ',   freq: 987.77, steps: 11, ledgers: [10],     pos: '上第1線の上' },
+        { id: 'C6', pitch: 'C', doremi: 'ド',   freq: 1046.50, steps: 12, ledgers: [10, 12], pos: '上第2線（高いド）' }
+      ];
+
+      const RANGES = {
+        beginner: { label: 'C4〜G4（5音）',  notes: ALL_NOTES.filter(n => n.steps >= -2 && n.steps <= 2) },
+        staff:    { label: 'E4〜F5（9音）',  notes: ALL_NOTES.filter(n => n.steps >= 0 && n.steps <= 8) },
+        basic:    { label: 'C4〜G5（12音）', notes: ALL_NOTES.filter(n => n.steps >= -2 && n.steps <= 9) },
+        ledger:   { label: 'A3〜C6（17音）', notes: ALL_NOTES }
+      };
+
+      const ANSWER_KEYS = [
+        { pitch: 'C', doremi: 'ド' },
+        { pitch: 'D', doremi: 'レ' },
+        { pitch: 'E', doremi: 'ミ' },
+        { pitch: 'F', doremi: 'ファ' },
+        { pitch: 'G', doremi: 'ソ' },
+        { pitch: 'A', doremi: 'ラ' },
+        { pitch: 'B', doremi: 'シ' }
+      ];
+
+      let rangeKey = 'basic';
+      let labelMode = 'both';
+      let currentNote = null;
+      let lastNoteId = null;
+      let answered = false;
+      let totalCount = 0;
+      let correctCount = 0;
+      let streak = 0;
+      let bestStreak = 0;
+
+      try {
+        bestStreak = Number(localStorage.getItem(BEST_KEY) || 0) || 0;
+      } catch (e) {}
+
+      function playPianoTone(freq) {
+        const c = window.getSharedAudioCtx();
+        const now = c.currentTime;
+        const master = c.createGain();
+        master.gain.setValueAtTime(0.001, now);
+        master.gain.exponentialRampToValueAtTime(0.28, now + 0.015);
+        master.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+
+        const o1 = c.createOscillator();
+        o1.type = 'triangle';
+        o1.frequency.setValueAtTime(freq, now);
+
+        const o2 = c.createOscillator();
+        o2.type = 'sine';
+        o2.frequency.setValueAtTime(freq * 2, now);
+        const g2 = c.createGain();
+        g2.gain.setValueAtTime(0.14, now);
+
+        o1.connect(master);
+        o2.connect(g2);
+        g2.connect(master);
+        master.connect(c.destination);
+
+        o1.start(now); o2.start(now);
+        o1.stop(now + 1.0); o2.stop(now + 1.0);
+      }
+
+      function drawStaff(note) {
+        const svg = document.getElementById('tq-staff-svg');
+        const noteY = E4_Y - note.steps * STEP;
+        const noteX = 212;
+
+        let html = '';
+        for (let i = 0; i < 5; i++) {
+          const y = F5_Y + i * (STEP * 2);
+          html += `<line x1="36" y1="${y}" x2="324" y2="${y}" stroke="#27272a" stroke-width="1.4" />`;
+        }
+
+        // Accurate Treble Clef centered on 2nd line G4 (y = 110)
+        html += `
+          <g transform="translate(72, ${G4_Y}) scale(0.875) translate(-68, -168)">
+            <g fill="none" stroke="#18181b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 59 197 C 59 204, 69 204, 69 194 L 67 112 C 67 100, 76 98, 77 109 C 78 121, 55 136, 53 156 C 51 174, 62 184, 73 184 C 83 184, 88 175, 86 165 C 84 156, 75 152, 67 154 C 59 156, 56 164, 59 171 C 61 175, 65 177, 69 175" />
+            </g>
+            <circle cx="58.5" cy="196.5" r="3.4" fill="#18181b" />
+          </g>
+        `;
+
+        // Ledger lines
+        (note.ledgers || []).forEach(ls => {
+          const ly = E4_Y - ls * STEP;
+          html += `<line x1="${noteX - 18}" y1="${ly}" x2="${noteX + 18}" y2="${ly}" stroke="#18181b" stroke-width="1.6" />`;
+        });
+
+        // Stem direction: B4 (steps >= 4) down, below B4 up
+        const stemDown = note.steps >= 4;
+        const stemHtml = stemDown
+          ? `<line x1="${noteX - 8.5}" y1="${noteY + 2}" x2="${noteX - 8.5}" y2="${noteY + 42}" stroke="#18181b" stroke-width="2" />`
+          : `<line x1="${noteX + 8.5}" y1="${noteY - 2}" x2="${noteX + 8.5}" y2="${noteY - 42}" stroke="#18181b" stroke-width="2" />`;
+
+        html += `
+          <ellipse cx="${noteX}" cy="${noteY}" rx="9.5" ry="6.8" transform="rotate(-18 ${noteX} ${noteY})" fill="#18181b" />
+          ${stemHtml}
+        `;
+
+        svg.innerHTML = html;
+      }
+
+      function renderAnswerButtons() {
+        const container = document.getElementById('tq-choices');
+        container.innerHTML = '';
+        ANSWER_KEYS.forEach(k => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tq-note-btn';
+          btn.dataset.pitch = k.pitch;
+          if (labelMode === 'doremi') {
+            btn.innerHTML = `<span class="tq-note-main">${k.doremi}</span>`;
+          } else if (labelMode === 'alpha') {
+            btn.innerHTML = `<span class="tq-note-main">${k.pitch}</span>`;
+          } else {
+            btn.innerHTML = `<span class="tq-note-main">${k.doremi}</span><span class="tq-note-sub">${k.pitch}</span>`;
+          }
+          btn.addEventListener('click', () => handleAnswer(k.pitch, btn));
+          container.appendChild(btn);
+        });
+      }
+
+      function updateStats() {
+        document.getElementById('tq-streak').textContent = String(streak);
+        document.getElementById('tq-best').textContent = String(bestStreak);
+        document.getElementById('tq-counts').textContent = `${correctCount} / ${totalCount}`;
+        document.getElementById('tq-rate').textContent = totalCount > 0
+          ? `${Math.round((correctCount / totalCount) * 100)} %`
+          : '— %';
+        document.getElementById('tq-range-label').textContent = RANGES[rangeKey].label;
+      }
+
+      function pickQuestion() {
+        answered = false;
+        document.getElementById('tq-feedback').classList.remove('show');
+        const pool = RANGES[rangeKey].notes;
+        let next = pool[Math.floor(Math.random() * pool.length)];
+        if (pool.length > 1) {
+          let guard = 0;
+          while (next.id === lastNoteId && guard < 10) {
+            next = pool[Math.floor(Math.random() * pool.length)];
+            guard++;
+          }
+        }
+        currentNote = next;
+        lastNoteId = next.id;
+        drawStaff(currentNote);
+        renderAnswerButtons();
+        updateStats();
+      }
+
+      function handleAnswer(selectedPitch, clickedBtn) {
+        if (answered || !currentNote) return;
+        answered = true;
+        totalCount++;
+        const isCorrect = selectedPitch === currentNote.pitch;
+
+        const allBtns = document.querySelectorAll('#tq-choices .tq-note-btn');
+        allBtns.forEach(b => {
+          b.disabled = true;
+          if (b.dataset.pitch === currentNote.pitch) {
+            b.classList.add('is-correct');
+          }
+        });
+
+        if (isCorrect) {
+          correctCount++;
+          streak++;
+          if (streak > bestStreak) {
+            bestStreak = streak;
+            try { localStorage.setItem(BEST_KEY, String(bestStreak)); } catch (e) {}
+          }
+        } else {
+          streak = 0;
+          if (clickedBtn) clickedBtn.classList.add('is-wrong');
+        }
+
+        updateStats();
+        playPianoTone(currentNote.freq);
+
+        const fbTitle = document.getElementById('tq-fb-title');
+        const fbDetail = document.getElementById('tq-fb-detail');
+        fbTitle.textContent = isCorrect
+          ? `正解！ ${currentNote.doremi}（${currentNote.id}）`
+          : `おしい！ 正解は「${currentNote.doremi}（${currentNote.id}）」です`;
+        fbTitle.style.color = isCorrect ? '#047857' : '#b91c1c';
+        fbDetail.textContent = `位置：${currentNote.pos}`;
+        document.getElementById('tq-feedback').classList.add('show');
+      }
+
+      // Range chips
+      document.querySelectorAll('.tq-chip[data-range]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.tq-chip[data-range]').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          rangeKey = chip.dataset.range;
+          pickQuestion();
+        });
+      });
+
+      // Label mode chips
+      document.querySelectorAll('.tq-chip[data-label]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.tq-chip[data-label]').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          labelMode = chip.dataset.label;
+          if (!answered) {
+            renderAnswerButtons();
+          } else {
+            document.querySelectorAll('#tq-choices .tq-note-btn').forEach(btn => {
+              const k = ANSWER_KEYS.find(x => x.pitch === btn.dataset.pitch);
+              if (!k) return;
+              btn.innerHTML = labelMode === 'doremi'
+                ? `<span class="tq-note-main">${k.doremi}</span>`
+                : labelMode === 'alpha'
+                  ? `<span class="tq-note-main">${k.pitch}</span>`
+                  : `<span class="tq-note-main">${k.doremi}</span><span class="tq-note-sub">${k.pitch}</span>`;
+            });
+          }
+        });
+      });
+
+      document.getElementById('tq-hint-play-btn').addEventListener('click', () => {
+        if (currentNote) playPianoTone(currentNote.freq);
+      });
+      document.getElementById('tq-replay-btn').addEventListener('click', () => {
+        if (currentNote) playPianoTone(currentNote.freq);
+      });
+      document.getElementById('tq-next-btn').addEventListener('click', pickQuestion);
+      document.getElementById('tq-reset-btn').addEventListener('click', () => {
+        totalCount = 0;
+        correctCount = 0;
+        streak = 0;
+        updateStats();
+      });
+
+      pickQuestion();
+    })();
+  </script>
+</body>
+</html>
