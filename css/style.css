@@ -126,8 +126,8 @@ body {
   align-items: center;
   flex-wrap: nowrap;
   flex-shrink: 0;
-  gap: 18px;
-  font-size: 0.84rem;
+  gap: 16px;
+  font-size: 0.82rem;
 }
 
 .nav-links a {
@@ -138,6 +138,22 @@ body {
 }
 
 .nav-links a:hover { color: var(--ink-primary); }
+
+@media (max-width: 860px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .nav-links {
+    width: 100%;
+    overflow-x: auto;
+    gap: 14px;
+    font-size: 0.8rem;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+}
 
 @media (max-width: 640px) {
   .site-header { padding: 12px 16px; }
