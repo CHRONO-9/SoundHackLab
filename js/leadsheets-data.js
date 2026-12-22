@@ -29,7 +29,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1910年（明治43年）の『尋常小学読本唱歌』で発表され、翌年の『尋常小学唱歌』第三学年用にも収められた文部省唱歌の代表作です。作詞は高野辰之、作曲は岡野貞一。春の訪れを「山・里・野」へと視点を広げながら歌い、当時の児童が無理なく歌い覚えられ、音楽の美しさを自然に体感できるよう設計された名曲です。",
     "theory": "ハ長調・4/4拍子・8小節という極めて簡潔な二部形式（4小節＋4小節）で構成され、音楽学習の入門教材として理想的な完成度を備えています。メロディは第7音（シ）を省いた六音音階を基調とし、冒頭2小節で同じリズム動機を反復しつつ終止音をラからドへ引き上げることで自然な高揚感を生みます。前半はトニック（C）からサブドミナント（F）を経てドミナント（G7）の半終止へ進み、後半はAm–F–C–G7–Cと機能和声の基本構造を網羅。譜読み・コード付け・移調練習の最初の一曲として最適です。",
     "solfege_xml": "scores/leadsheets_solfege/001_haru_ga_kita.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/001_haru_ga_kita.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/001_haru_ga_kita.pdf",
+    "vocal_audio": "audio/solfege/001_haru_ga_kita.wav"
   },
   {
     "id": "002_haru_no_ogawa",
@@ -1298,7 +1299,8 @@ window.OTOTOKI_LEADSHEETS = [
     "origin": "1901年（明治34年）の『中学唱歌』で発表された、滝廉太郎作曲・土井晩翠作詞の不朽の名作です。栄華を極めた城跡に変わらぬ光を注ぐ月影を通じて無常観を歌い、日本歌曲史上最高峰の傑作として世界でも高く評価されています。",
     "theory": "ロ短調（♯2つ）・4/4拍子・16小節。西洋の短音階と日本の都節・民謡旋法の語法が奇跡的に融合した旋律で、Bm–Em–F#7–Bm（さらに後半のG＝VI）という端正な短調機能和声が深い余韻を生みます。4小節×4段の厳格な対称構造と、余白（休符と長音）の使い方は、メロディ作曲の究極の手本です。",
     "solfege_xml": "scores/leadsheets_solfege/042_kojo_no_tsuki.musicxml",
-    "solfege_pdf": "scores/leadsheets_solfege/pdf/042_kojo_no_tsuki.pdf"
+    "solfege_pdf": "scores/leadsheets_solfege/pdf/042_kojo_no_tsuki.pdf",
+    "vocal_audio": "audio/solfege/042_kojo_no_tsuki.wav"
   },
   {
     "id": "043_hakone_hachiri",

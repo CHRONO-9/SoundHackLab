@@ -237,12 +237,14 @@
       color: #fff;
     }
     .score-btn-xml {
-      background: #fff;
-      color: var(--accent-primary, #2c5282);
-      border-color: rgba(44, 82, 130, 0.35);
+      background: #eef2f6;
+      color: #1e293b;
+      border-color: #cbd5e1;
     }
     .score-btn-xml:hover {
-      background: rgba(44, 82, 130, 0.06);
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      color: #0f172a;
     }
     .score-btn-play {
       background: rgba(214, 158, 46, 0.14);
@@ -435,11 +437,11 @@
       transform: scale(1.08);
     }
     .score-btn-listen {
-      background: #2b6cb0;
+      background: #2f855a;
       color: #fff;
     }
     .score-btn-listen:hover {
-      opacity: 0.9;
+      background: #276749;
       color: #fff;
     }
     .score-btn-listen.playing {
@@ -1173,7 +1175,7 @@
             <div class="score-actions">
               <a class="score-btn score-btn-pdf" href="${escHtml(item.solfege_pdf)}" target="_blank" rel="noopener">楽譜PDF</a>
               <a class="score-btn score-btn-xml" href="${escHtml(item.solfege_xml)}" download>楽譜XML</a>
-              <button type="button" class="score-btn score-btn-listen" id="play-btn-${escHtml(item.id)}" onclick="playSolfegeSong('${escHtml(item.id)}')">▶ 移動ド歌唱</button>
+              ${item.vocal_audio ? `<button type="button" class="score-btn score-btn-listen" id="play-btn-${escHtml(item.id)}" onclick="playSolfegeSong('${escHtml(item.id)}')">▶ 移動ド歌唱</button>` : ''}
             </div>
           </article>
         `;
