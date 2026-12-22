@@ -1,5 +1,5 @@
 /**
- * SoundHack Lab — Level Page Renderer (Category Tile View)
+ * オトトキ — Level Page Renderer (Category Tile View)
  */
 (function () {
   function renderArticleTile(article, stepNum) {

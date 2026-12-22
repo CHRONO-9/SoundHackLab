@@ -1,5 +1,5 @@
 /**
- * SoundHack Lab — Rhythm Dojo Pro (20 Levels across 4/4, 3/4, 6/8 + Count-in + Lamps + Final Exam)
+ * オトトキ — Rhythm Dojo Pro (20 Levels across 4/4, 3/4, 6/8 + Count-in + Lamps + Final Exam)
  */
 (function () {
   let running = false;

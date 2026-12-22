@@ -1,5 +1,5 @@
-﻿/**
- * SoundHack Lab — Levels, Articles & Columns Master Data
+/**
+ * オトトキ — Levels, Articles & Columns Master Data
  */
 window.SOUNDHACK_LEVELS = [
   {
@@ -955,7 +955,7 @@ window.SOUNDHACK_ARTICLES = [
 ];
 
 /**
- * SoundHack Lab — Bridge & Feature Columns Master Data
+ * オトトキ — Bridge & Feature Columns Master Data
  */
 window.SOUNDHACK_COLUMNS = [
   {
@@ -1038,7 +1038,7 @@ window.SOUNDHACK_COLUMNS = [
 ];
 
 /**
- * SoundHack Lab — Goal-Oriented Model Courses
+ * オトトキ — Goal-Oriented Model Courses
  */
 window.SOUNDHACK_COURSES = [
   {

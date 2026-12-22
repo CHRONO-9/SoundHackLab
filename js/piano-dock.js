@@ -1,5 +1,5 @@
 /**
- * SoundHack Lab — Persistent Experiment Keyboard Dock & Learning Progress Helper
+ * オトトキ — Persistent Experiment Keyboard Dock & Learning Progress Helper
  */
 (function () {
   let ctx = null;
@@ -273,9 +273,9 @@
       footer.innerHTML = `
         <div class="footer-grid">
           <div class="footer-col">
-            <h4>SoundHack Lab</h4>
+            <h4>オトトキ</h4>
             <p style="margin:0; font-size:0.8rem; line-height:1.7;">
-              図解と音の実験、常設鍵盤で音の「仕組み」を解き明かす実践音楽理論メディア。
+              図解と音の実験、常設鍵盤で音の仕組みを学ぶ実践音楽理論ラボ。
             </p>
           </div>
           <div class="footer-col">
@@ -299,7 +299,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <span>&copy; 2026 SoundHack Lab 編集部. All rights reserved.</span>
+          <span>&copy; 2026 オトトキ 編集部. All rights reserved.</span>
           <span>Practical Music Theory &amp; Sound Experiments</span>
         </div>
       `;
