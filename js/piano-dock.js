@@ -275,7 +275,7 @@
           <div class="footer-col">
             <h4>オトトキ</h4>
             <p style="margin:0; font-size:0.8rem; line-height:1.7;">
-              図解と音の実験、常設鍵盤で音の仕組みを学ぶ実践音楽理論ラボ。
+              図解と音の実験、常設鍵盤で音の仕組みを解き学ぶ実践音楽理論ラボ。
             </p>
           </div>
           <div class="footer-col">
