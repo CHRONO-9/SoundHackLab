@@ -600,6 +600,7 @@
         <button type="button" class="sp-btn" id="sp-speed-07" onclick="setPlayerSpeed(0.7)">0.7x</button>
         <button type="button" class="sp-btn active" id="sp-speed-10" onclick="setPlayerSpeed(1.0)">1.0x</button>
         <button type="button" class="sp-btn" id="sp-speed-125" onclick="setPlayerSpeed(1.25)">1.25x</button>
+        <button type="button" class="sp-btn active" id="sp-voice-toggle" onclick="togglePlayerVoice()">🎤 歌声 ON</button>
         <button type="button" class="sp-btn active" id="sp-chord-toggle" onclick="togglePlayerChords()">伴奏 ON</button>
         <button type="button" class="sp-btn sp-btn-stop" onclick="stopSolfegePlayback()">■ 停止</button>
       </div>
@@ -703,12 +704,41 @@
       });
     }
 
-    // ---- Real-Time Web Audio Solfege Player ----
+    // ---- Real-Time Web Audio Solfege Player (Formant Singing Synth) ----
     let spCtx = null;
+    let spNoiseBuf = null;
     let spTimers = [];
     let spPlayingId = null;
     let spSpeed = 1.0;
     let spChordsOn = true;
+    let spVoiceOn = true;
+
+    const VOWEL_FORMANTS = {
+      a: [{ f: 780, q: 7, g: 1.0 }, { f: 1280, q: 9, g: 0.65 }, { f: 2650, q: 11, g: 0.25 }],
+      e: [{ f: 500, q: 7, g: 0.95 }, { f: 1900, q: 9, g: 0.7 }, { f: 2550, q: 11, g: 0.28 }],
+      i: [{ f: 310, q: 7, g: 0.95 }, { f: 2350, q: 10, g: 0.65 }, { f: 3050, q: 11, g: 0.25 }],
+      o: [{ f: 470, q: 7, g: 1.05 }, { f: 880, q: 9, g: 0.65 }, { f: 2500, q: 11, g: 0.22 }],
+    };
+
+    const SYL_PHONEMES = {
+      do:  { c: 'd', v: 'o' },
+      di:  { c: 'd', v: 'i' },
+      re:  { c: 'r', v: 'e' },
+      ri:  { c: 'r', v: 'i' },
+      ra:  { c: 'r', v: 'a' },
+      mi:  { c: 'm', v: 'i' },
+      me:  { c: 'm', v: 'e' },
+      fa:  { c: 'f', v: 'a' },
+      fi:  { c: 'f', v: 'i' },
+      sol: { c: 's', v: 'o' },
+      si:  { c: 's', v: 'i' },
+      se:  { c: 's', v: 'e' },
+      la:  { c: 'l', v: 'a' },
+      li:  { c: 'l', v: 'i' },
+      le:  { c: 'l', v: 'e' },
+      ti:  { c: 't', v: 'i' },
+      te:  { c: 't', v: 'e' },
+    };
 
     function midiToFreq(m) {
       return 440 * Math.pow(2, (m - 69) / 12);
@@ -718,9 +748,130 @@
       if (!spCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         spCtx = new AC();
+        const len = spCtx.sampleRate * 0.25;
+        spNoiseBuf = spCtx.createBuffer(1, len, spCtx.sampleRate);
+        const data = spNoiseBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
       }
       if (spCtx.state === 'suspended') spCtx.resume();
       return spCtx;
+    }
+
+    function playConsonant(ctx, cons, startAt, durSec, gainScale) {
+      if (!spNoiseBuf || !cons) return;
+      const specs = {
+        s: { f: 5600, q: 2.2, d: 0.065, g: 0.14, type: 'bandpass' },
+        f: { f: 2600, q: 1.5, d: 0.052, g: 0.12, type: 'bandpass' },
+        t: { f: 3800, q: 1.2, d: 0.032, g: 0.18, type: 'highpass' },
+        d: { f: 1800, q: 2.0, d: 0.026, g: 0.14, type: 'bandpass' },
+        r: { f: 1000, q: 2.5, d: 0.024, g: 0.10, type: 'bandpass' },
+      };
+      const sp = specs[cons];
+      if (!sp) return;
+      const d = Math.min(sp.d, durSec * 0.35);
+      const src = ctx.createBufferSource();
+      src.buffer = spNoiseBuf;
+      const flt = ctx.createBiquadFilter();
+      flt.type = sp.type;
+      flt.frequency.setValueAtTime(sp.f, startAt);
+      flt.Q.setValueAtTime(sp.q, startAt);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, startAt);
+      g.gain.linearRampToValueAtTime(sp.g * gainScale, startAt + Math.min(0.008, d * 0.3));
+      g.gain.exponentialRampToValueAtTime(0.0001, startAt + d);
+      src.connect(flt);
+      flt.connect(g);
+      g.connect(ctx.destination);
+      src.start(startAt);
+      src.stop(startAt + d + 0.01);
+    }
+
+    function playSolfegeVoice(freq, startAt, durSec, solfText, gainVal) {
+      const ctx = getSpAudioCtx();
+      const key = (solfText || 'do').toLowerCase().trim();
+      const ph = SYL_PHONEMES[key] || { c: '', v: 'o' };
+      const formants = VOWEL_FORMANTS[ph.v] || VOWEL_FORMANTS.o;
+
+      // Consonant burst for s/f/t/d/r
+      playConsonant(ctx, ph.c, startAt, durSec, 1.0);
+
+      const vowelStart = startAt + (ph.c === 's' || ph.c === 'f' ? Math.min(0.045, durSec * 0.2) : 0.0);
+
+      // Glottal source: sawtooth + gentle vibrato
+      const osc = ctx.createOscillator();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, startAt);
+
+      // Slight pitch scoop for consonant onset (sounds vocal/human)
+      if (ph.c === 'r' || ph.c === 'l' || ph.c === 'd') {
+        osc.frequency.setValueAtTime(freq * 0.975, startAt);
+        osc.frequency.exponentialRampToValueAtTime(freq, startAt + Math.min(0.04, durSec * 0.25));
+      }
+
+      // Natural singing vibrato on longer notes
+      let lfo = null;
+      if (durSec > 0.28) {
+        lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.frequency.setValueAtTime(5.2, startAt);
+        lfoGain.gain.setValueAtTime(0.0001, startAt);
+        lfoGain.gain.linearRampToValueAtTime(freq * 0.0085, startAt + Math.min(0.22, durSec * 0.55));
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+        lfo.start(startAt);
+        lfo.stop(startAt + durSec + 0.03);
+      }
+
+      // Soft warm master envelope for the voice
+      const env = ctx.createGain();
+      const atk = (ph.c === 'm' || ph.c === 'l') ? Math.min(0.055, durSec * 0.25) : Math.min(0.025, durSec * 0.15);
+      const rel = Math.min(0.085, durSec * 0.28);
+      env.gain.setValueAtTime(0.0001, vowelStart);
+      env.gain.linearRampToValueAtTime(gainVal, vowelStart + atk);
+      env.gain.setValueAtTime(gainVal * 0.88, Math.max(vowelStart + atk, startAt + durSec - rel));
+      env.gain.exponentialRampToValueAtTime(0.0001, startAt + durSec);
+
+      // Parallel formant bandpass filters (vocal tract)
+      const mix = ctx.createGain();
+      mix.gain.setValueAtTime(1.0, startAt);
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(3600, startAt);
+
+      formants.forEach(fm => {
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(fm.f, vowelStart);
+        bp.Q.setValueAtTime(fm.q, vowelStart);
+        const fg = ctx.createGain();
+        fg.gain.setValueAtTime(fm.g * 2.2, vowelStart);
+        // For nasal/liquid 'm' / 'l', open F1 slightly from muffled start
+        if (ph.c === 'm' || ph.c === 'l') {
+          bp.frequency.setValueAtTime(Math.max(250, fm.f * 0.65), startAt);
+          bp.frequency.linearRampToValueAtTime(fm.f, startAt + Math.min(0.05, durSec * 0.25));
+        }
+        osc.connect(bp);
+        bp.connect(fg);
+        fg.connect(mix);
+      });
+
+      // Slight breathy fundamental support for clarity on low notes
+      const sub = ctx.createOscillator();
+      const subG = ctx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(freq, startAt);
+      subG.gain.setValueAtTime(0.32, startAt);
+      sub.connect(subG);
+      subG.connect(mix);
+
+      mix.connect(lp);
+      lp.connect(env);
+      env.connect(ctx.destination);
+
+      osc.start(startAt);
+      sub.start(startAt);
+      osc.stop(startAt + durSec + 0.03);
+      sub.stop(startAt + durSec + 0.03);
     }
 
     function playTone(freq, startAt, durSec, type, gainVal) {
@@ -747,6 +898,7 @@
       if (spCtx) {
         try { spCtx.close(); } catch (e) {}
         spCtx = null;
+        spNoiseBuf = null;
       }
       const prevId = spPlayingId;
       spPlayingId = null;
@@ -754,7 +906,7 @@
         const btn = document.getElementById(`play-btn-${prevId}`);
         if (btn) {
           btn.classList.remove('playing');
-          btn.textContent = '▶ 移動ド再生';
+          btn.textContent = '▶ 移動ド歌唱';
         }
       }
       if (hidePlayer) {
@@ -767,6 +919,17 @@
       document.getElementById('sp-speed-07').classList.toggle('active', spd === 0.7);
       document.getElementById('sp-speed-10').classList.toggle('active', spd === 1.0);
       document.getElementById('sp-speed-125').classList.toggle('active', spd === 1.25);
+      if (spPlayingId) {
+        const cur = spPlayingId;
+        playSolfegeSong(cur, true);
+      }
+    }
+
+    function togglePlayerVoice() {
+      spVoiceOn = !spVoiceOn;
+      const b = document.getElementById('sp-voice-toggle');
+      b.classList.toggle('active', spVoiceOn);
+      b.textContent = spVoiceOn ? '🎤 歌声 ON' : '🎵 楽器音';
       if (spPlayingId) {
         const cur = spPlayingId;
         playSolfegeSong(cur, true);
@@ -817,14 +980,18 @@
       const secPerBeat = 60 / bpm;
       const baseTime = ctx.currentTime + 0.08;
 
-      // Schedule melody (warm flute-like triangle + sine blend)
+      // Schedule melody (Formant Singing Voice or soft flute-like tone)
       pb.n.forEach((n, idx) => {
         const [onsetB, durB, midi, solf] = n;
         const t = baseTime + onsetB * secPerBeat;
-        const d = Math.max(0.08, durB * secPerBeat * 0.94);
+        const d = Math.max(0.09, durB * secPerBeat * 0.94);
         const freq = midiToFreq(midi);
-        playTone(freq, t, d, 'triangle', 0.17);
-        playTone(freq, t, d, 'sine', 0.10);
+        if (spVoiceOn) {
+          playSolfegeVoice(freq, t, d, solf, 0.22);
+        } else {
+          playTone(freq, t, d, 'triangle', 0.17);
+          playTone(freq, t, d, 'sine', 0.10);
+        }
 
         const delayMs = Math.max(0, (t - ctx.currentTime) * 1000);
         spTimers.push(setTimeout(() => {
@@ -923,7 +1090,7 @@
               </div>
             </div>
             <div class="score-actions">
-              <button type="button" class="score-btn score-btn-listen" id="play-btn-${escHtml(item.id)}" onclick="playSolfegeSong('${escHtml(item.id)}')">▶ 移動ド再生</button>
+              <button type="button" class="score-btn score-btn-listen" id="play-btn-${escHtml(item.id)}" onclick="playSolfegeSong('${escHtml(item.id)}')">▶ 移動ド歌唱</button>
               <a class="score-btn score-btn-pdf" href="${escHtml(item.pdf)}" target="_blank" rel="noopener">PDF (通常)</a>
               <a class="score-btn score-btn-solfege" href="${escHtml(item.solfege_pdf)}" target="_blank" rel="noopener">PDF (移動ド)</a>
               <a class="score-btn score-btn-xml" href="${escHtml(item.xml)}" download>XML</a>
