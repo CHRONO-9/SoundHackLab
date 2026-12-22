@@ -9,24 +9,25 @@ import os
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
 
-# Map international Do-based solfege to Japanese single-mora singing syllables for Sinsy (Japanese mode)
+# Map international Do-based solfege to Japanese pronunciation syllables for NEUTRINO/Sinsy
+# (hiragana without "ー" long-vowel dash so NEUTRINO parses cleanly without errors)
 SOLF_TO_HIRA = {
-    "do": "ど",
+    "do": "どう",
     "di": "でぃ",
     "ra": "ら",
-    "re": "れ",
+    "re": "れい",
     "ri": "り",
-    "me": "め",
+    "me": "めい",
     "mi": "み",
     "fa": "ふぁ",
     "fi": "ふぃ",
-    "se": "せ",
-    "sol": "そ",
+    "se": "せい",
+    "sol": "そうる",
     "si": "し",
-    "le": "れ",
+    "le": "れい",
     "la": "ら",
     "li": "り",
-    "te": "て",
+    "te": "てい",
     "ti": "てぃ",
 }
 
@@ -124,8 +125,11 @@ def main():
 3. 本フォルダ内の `*.musicxml` をアップロードして合成し、ダウンロードした音声（`.wav` または `.mp3`）を `audio/solfege/<同じファイル名>.wav`（または `.mp3`）として配置します。
 4. `scores.html` で該当曲の「▶ 移動ド歌唱」を押すと、配置した Sinsy 音源が自動的に優先再生されます（未配置の曲は内蔵フォルマント歌声シンセで再生されます）。
 
-## 変換ルール（do基準・全調共通）
-- `do`→ど / `re`→れ / `me`→め / `mi`→み / `fa`→ふぁ / `sol`→そ / `le`→れ / `la`→ら / `te`→て / `ti`→てぃ
+## 変換ルール（do基準・全調共通／英語発音ベース）
+- `do`→どう（ドウ） / `re`→れい（レイ） / `mi`→み（ミー） / `fa`→ふぁ（ファー） / `sol`→そうる（ソウル） / `la`→ら（ラー） / `ti`→てぃ（ティー）
+- 上昇（♯）: `di`→でぃ / `ri`→り / `fi`→ふぃ / `si`→し / `li`→り
+- 下降（♭）: `ra`→ら / `me`→めい / `se`→せい / `le`→れい / `te`→てい
+- ※NEUTRINO のパーサーで長音記号「ー」による音切れ・エラーを防ぐため、ひらがな表記に正規化しています。
 - コード記号・余計なレイアウト要素を除去し、Sinsy が安定して読み取れる単旋律構成に整えています。
 - 公開・クレジット表記の際は Sinsy の利用規約に従い、開発元（Sinsy / 名古屋工業大学）を明記してください。
 """
