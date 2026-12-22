@@ -1171,12 +1171,9 @@
               </div>
             </div>
             <div class="score-actions">
+              <a class="score-btn score-btn-pdf" href="${escHtml(item.solfege_pdf)}" target="_blank" rel="noopener">楽譜PDF</a>
+              <a class="score-btn score-btn-xml" href="${escHtml(item.solfege_xml)}" download>楽譜XML</a>
               <button type="button" class="score-btn score-btn-listen" id="play-btn-${escHtml(item.id)}" onclick="playSolfegeSong('${escHtml(item.id)}')">▶ 移動ド歌唱</button>
-              <a class="score-btn score-btn-pdf" href="${escHtml(item.pdf)}" target="_blank" rel="noopener">PDF (通常)</a>
-              <a class="score-btn score-btn-solfege" href="${escHtml(item.solfege_pdf)}" target="_blank" rel="noopener">PDF (移動ド)</a>
-              <a class="score-btn score-btn-xml" href="${escHtml(item.xml)}" download>XML</a>
-              <a class="score-btn score-btn-xml" href="${escHtml(item.solfege_xml)}" download title="移動ド付き MusicXML">XML(移動ド)</a>
-              <button type="button" class="score-btn score-btn-play" onclick="previewTonic('${escHtml(item.key)}', '${escHtml(item.title)}')">主音 (${escHtml(item.key)})</button>
             </div>
           </article>
         `;
