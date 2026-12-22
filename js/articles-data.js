@@ -1114,229 +1114,421 @@ window.SOUNDHACK_COLUMNS = [
  */
 window.SOUNDHACK_COURSES = [
   {
-    id: "flute-band",
-    badge: "COURSE 01",
-    difficulty: 4,
-    title: "大人からのフルート × 吹奏楽デビュー",
-    url: "course-flute.html",
-    startUrl: "article-30.html",
-    startLabel: "第1回（構え方と呼吸）から始める",
-    description: "楽器の構え・最初の1音から、加線の譜読み・♭系スケール・純正律のハモり・合奏実践まで、吹奏楽団で演奏するための最短ルートです。",
-    phases: [
+    "id": "zero-basics",
+    "badge": "COURSE 01",
+    "difficulty": 1,
+    "title": "完全ゼロからの「はじめての楽譜と鍵盤」入門コース",
+    "url": "course-basics.html",
+    "startUrl": "article-3.html",
+    "startLabel": "第1回（鍵盤の並びとリズムの基本）から始める",
+    "description": "楽譜が読めない・楽器経験ゼロの方へ。ドの位置・音の名前・リズムの基本・強弱や反復記号まで、★1の記事だけで無理なく最初の土台をつかむ超入門コースです。",
+    "phases": [
       {
-        id: "flute-phase-1",
-        title: "Phase 1：最初の1音と譜読み・リズムの基礎",
-        description: "楽器の組み立て・呼吸・アンブシュアから、加線の読み方・運指・タンギング・リズムの基本までを身につけます。",
-        articleIds: [
-          "article-30", "article-31", "article-36",
-          "article-2", "article-32", "article-33", "article-7", "article-9",
-          "article-10", "article-11", "article-16", "article-17", "article-18",
-          "article-34", "article-35", "article-13"
+        "id": "basics-phase-1",
+        "title": "Phase 1：鍵盤・音名・譜面の最小限ルール",
+        "description": "鍵盤での「ド」の位置、五線譜とヘ音記号、音の呼び方や臨時記号（♯・♭・♮）の基本を押さえます。",
+        "articleIds": [
+          "article-3",
+          "article-2",
+          "article-7",
+          "article-9",
+          "article-12"
         ]
       },
       {
-        id: "flute-phase-2",
-        title: "Phase 2：倍音・調号・吹奏楽の音の仕組み",
-        description: "オクターブ吹き分けの倍音原理、純正律と平均律、移調楽器（B♭管・E♭管）と吹奏楽で頻出する♭系スケールを理解します。",
-        articleIds: [
-          "article-37", "article-1", "article-19", "article-20",
-          "article-8", "article-22", "article-38", "article-39",
-          "article-23", "article-24", "article-25", "article-40"
-        ]
-      },
-      {
-        id: "flute-phase-3",
-        title: "Phase 3：単旋律から和音・ハモりを知る",
-        description: "セブンスコードや機能和声の骨格を知り、和音の中での自分の役割（1・3・5・7度）と純正律のハモり方を掴みます。",
-        articleIds: [
-          "article-27", "article-41", "article-42", "article-43",
-          "article-44", "article-45", "article-46"
-        ]
-      },
-      {
-        id: "flute-phase-4",
-        title: "Phase 4：吹奏楽団で合奏する",
-        description: "耳でのチューニング、音域別の音程補正、指揮のアインザッツ、木管・金管とのバランス調整など合奏の実践へ進みます。",
-        articleIds: [
-          "article-47", "article-48", "article-49",
-          "article-50", "article-51", "article-52", "article-53"
+        "id": "basics-phase-2",
+        "title": "Phase 2：リズム・表情記号と指の基本",
+        "description": "四分・八分音符や3拍子のリズム、強弱・テンポなどの表情記号、指を動かす基本フォームを学びます。",
+        "articleIds": [
+          "article-10",
+          "article-11",
+          "article-13",
+          "article-14"
         ]
       }
     ]
   },
   {
-    id: "zero-compose",
-    badge: "COURSE 02",
-    difficulty: 3,
-    title: "音楽知識ゼロ・楽器経験ゼロから作曲コース",
-    url: "course-compose.html",
-    startUrl: "article-54.html",
-    startLabel: "第1回（楽器なしで曲が作れる理由）から始める",
-    description: "楽譜が読めなくても、楽器が弾けなくても大丈夫。ピアノロール（鍵盤画面）とコード進行・メロディ・伴奏の型を使ってオリジナル1曲を完成させるコースです。",
-    phases: [
+    "id": "flute-intro",
+    "badge": "COURSE 02",
+    "difficulty": 1,
+    "title": "フルート超入門「最初の1音から吹く」コース",
+    "url": "course-flute-intro.html",
+    "startUrl": "article-30.html",
+    "startLabel": "第1回（構え方と呼吸）から始める",
+    "description": "フルートを始めたばかりの方へ。吹奏楽コースに入る前のミニ最短ルートとして、構え・呼吸・最初の1音・運指・タンギング・加線の譜読みを★1の9記事に絞りました。",
+    "phases": [
       {
-        id: "compose-phase-1",
-        title: "Phase 1：ゼロからの準備と音・リズムの基礎",
-        description: "作曲の3要素と打ち込みの基本を知り、最小限の譜読み・鍵盤の並び・リズム感を身につけます。",
-        articleIds: [
-          "article-54", "article-55",
-          "article-2", "article-3", "article-7", "article-9",
-          "article-10", "article-11", "article-16", "article-17"
+        "id": "flute-intro-phase-1",
+        "title": "Phase 1：構え・呼吸・最初の1音を鳴らす",
+        "description": "楽器の組み立てと腹式呼吸、アンブシュア、安定したロングトーンと個人練習の進め方を身につけます。",
+        "articleIds": [
+          "article-30",
+          "article-31",
+          "article-36"
         ]
       },
       {
-        id: "compose-phase-2",
-        title: "Phase 2：響きの仕組みとスケールの道具箱",
-        description: "明るい・暗い響きの法則、外れない5音（ペンタトニック）、3和音と滑らかなつなぎ方を理解します。",
-        articleIds: [
-          "article-1", "article-4", "article-5", "article-8",
-          "article-22", "article-23", "article-24", "article-25",
-          "article-26", "article-27", "article-28"
-        ]
-      },
-      {
-        id: "compose-phase-3",
-        title: "Phase 3：コード進行とメロディを作る",
-        description: "王道コード進行と機能和声を使い、モチーフの反復とクライマックス設計でメロディを組み立てます。",
-        articleIds: [
-          "article-41", "article-42", "article-43",
-          "article-56", "article-57",
-          "article-44", "article-46",
-          "article-58", "article-59"
-        ]
-      },
-      {
-        id: "compose-phase-4",
-        title: "Phase 4：伴奏・アレンジと1曲の完成",
-        description: "ドラム・ベース・伴奏パターンを重ね、Aメロ〜サビの全体構成と音量バランスを整えて1曲を完成させます。",
-        articleIds: [
-          "article-60", "article-6", "article-61", "article-62",
-          "article-40", "article-63", "article-64", "article-65"
+        "id": "flute-intro-phase-2",
+        "title": "Phase 2：運指・譜読み・表情をつけて吹く",
+        "description": "五線の上の加線や運指の基本、タンギング・アーティキュレーション・強弱記号までを押さえます。",
+        "articleIds": [
+          "article-2",
+          "article-32",
+          "article-33",
+          "article-34",
+          "article-35",
+          "article-13"
         ]
       }
     ]
   },
   {
-    id: "rhythm-groove",
-    badge: "COURSE 03",
-    difficulty: 2,
-    title: "リズム感・グルーヴ徹底克服コース",
-    url: "course-rhythm.html",
-    startUrl: "article-10.html",
-    startLabel: "第1回（リズム道場①）から始める",
-    description: "「裏拍・シンコペーションが苦手」「演奏や打ち込みがノらない」を短期集中で解消。リズム道場からシャッフル、裏拍メトロノーム、ビート実践までを一気に身につけます。",
-    phases: [
+    "id": "rhythm-groove",
+    "badge": "COURSE 03",
+    "difficulty": 2,
+    "title": "リズム感・グルーヴ徹底克服コース",
+    "url": "course-rhythm.html",
+    "startUrl": "article-10.html",
+    "startLabel": "第1回（リズム道場①）から始める",
+    "description": "「裏拍・シンコペーションが苦手」「演奏や打ち込みがノらない」を短期集中で解消。リズム道場からシャッフル、裏拍メトロノーム、ビート実践までを一気に身につけます。",
+    "phases": [
       {
-        id: "rhythm-phase-1",
-        title: "Phase 1：拍子と基本リズムの土台",
-        description: "四分・八分・十六分音符や休符、3/4・6/8・変拍子まで、リズム道場①〜④で体に刻みます。",
-        articleIds: ["article-10", "article-11", "article-16", "article-17", "article-18"]
-      },
-      {
-        id: "rhythm-phase-2",
-        title: "Phase 2：跳ね感・推進力・裏拍の体感",
-        description: "シャッフル（スウィング）の跳ね方、小節線をまたぐアウフタクト、裏拍で感じるメトロノーム練習を学びます。",
-        articleIds: ["article-66", "article-40", "article-67"]
-      },
-      {
-        id: "rhythm-phase-3",
-        title: "Phase 3：ビートとアンサンブルのグルーヴ",
-        description: "ドラムの合いの手や8/16ビート、ベースライン・伴奏刻みと噛み合う実践的なノリを掴みます。",
-        articleIds: ["article-6", "article-60", "article-61", "article-62"]
-      }
-    ]
-  },
-  {
-    id: "adult-restart",
-    badge: "COURSE 04",
-    difficulty: 2,
-    title: "「丸暗記から卒業」大人の音楽やり直しコース",
-    url: "course-restart.html",
-    startUrl: "article-2.html",
-    startLabel: "第1回（最小限の譜面基礎）から始める",
-    description: "昔習っていたけれど丸暗記で挫折した大人の方へ。音律（2:3）・倍音・度数・五度圏・転回形・機能和声を「なぜそうなるのか」の仕組みでつなぎ直します。",
-    phases: [
-      {
-        id: "restart-phase-1",
-        title: "Phase 1：基礎を「納得できる地図」として見直す",
-        description: "五線譜・ヘ音記号・音名の呼び方・半音と全音・表現記号を最小限のルールで整理します。",
-        articleIds: ["article-2", "article-7", "article-9", "article-12", "article-13"]
-      },
-      {
-        id: "restart-phase-2",
-        title: "Phase 2：丸暗記ゼロの音律・度数・スケール",
-        description: "なぜドとソは澄むのか、長調と短調の仕組み、調号や五度圏の法則を物理と耳で腑に落とします。",
-        articleIds: [
-          "article-1", "article-19", "article-20",
-          "article-4", "article-5", "article-21",
-          "article-8", "article-22", "article-23"
+        "id": "rhythm-phase-1",
+        "title": "Phase 1：拍子と基本リズムの土台",
+        "description": "四分・八分・十六分音符や休符、3/4・6/8・変拍子まで、リズム道場①〜④で体に刻みます。",
+        "articleIds": [
+          "article-10",
+          "article-11",
+          "article-16",
+          "article-17",
+          "article-18"
         ]
       },
       {
-        id: "restart-phase-3",
-        title: "Phase 3：和音のつながりとコード進行",
-        description: "3和音・セブンス・転回形（声部連結）からダイアトニックコードと機能和声までを一本の線でつなぎます。",
-        articleIds: ["article-27", "article-28", "article-41", "article-42", "article-43"]
+        "id": "rhythm-phase-2",
+        "title": "Phase 2：跳ね感・推進力・裏拍の体感",
+        "description": "シャッフル（スウィング）の跳ね方、小節線をまたぐアウフタクト、裏拍で感じるメトロノーム練習を学びます。",
+        "articleIds": [
+          "article-66",
+          "article-40",
+          "article-67"
+        ]
+      },
+      {
+        "id": "rhythm-phase-3",
+        "title": "Phase 3：ビートとアンサンブルのグルーヴ",
+        "description": "ドラムの合いの手や8/16ビート、ベースライン・伴奏刻みと噛み合う実践的なノリを掴みます。",
+        "articleIds": [
+          "article-6",
+          "article-60",
+          "article-61",
+          "article-62"
+        ]
       }
     ]
   },
   {
-    id: "adlib-improv",
-    badge: "COURSE 05",
-    difficulty: 4,
-    title: "アドリブ・即興演奏デビューコース",
-    url: "course-adlib.html",
-    startUrl: "article-26.html",
-    startLabel: "第1回（外れない5音・ペンタトニック）から始める",
-    description: "楽譜なしでも自由にフレーズを紡ぎたい人向け。外れない5音（ペンタ）からスタートし、コードトーン・ガイドトーン・コール＆レスポンスまで会話のように即興します。",
-    phases: [
+    "id": "adult-restart",
+    "badge": "COURSE 04",
+    "difficulty": 2,
+    "title": "「丸暗記から卒業」大人の音楽やり直しコース",
+    "url": "course-restart.html",
+    "startUrl": "article-2.html",
+    "startLabel": "第1回（最小限の譜面基礎）から始める",
+    "description": "昔習っていたけれど丸暗記で挫折した大人の方へ。音律（2:3）・倍音・度数・五度圏・転回形・機能和声を「なぜそうなるのか」の仕組みでつなぎ直します。",
+    "phases": [
       {
-        id: "adlib-phase-1",
-        title: "Phase 1：外れない音の地図とリズムの推進力",
-        description: "まずは5音だけで外れない安心感を手に入れ、度数・明暗・アウフタクトの歌い方を掴みます。",
-        articleIds: ["article-26", "article-4", "article-5", "article-40"]
+        "id": "restart-phase-1",
+        "title": "Phase 1：基礎を「納得できる地図」として見直す",
+        "description": "五線譜・ヘ音記号・音名の呼び方・半音と全音・表現記号を最小限のルールで整理します。",
+        "articleIds": [
+          "article-2",
+          "article-7",
+          "article-9",
+          "article-12",
+          "article-13"
+        ]
       },
       {
-        id: "adlib-phase-2",
-        title: "Phase 2：コードの上で「歌うフレーズ」を作る",
-        description: "コード構成音（1・3・5・7度）と非和声音の使い分け、モチーフの反復で即興にまとまりを出します。",
-        articleIds: ["article-44", "article-46", "article-58", "article-59"]
+        "id": "restart-phase-2",
+        "title": "Phase 2：丸暗記ゼロの音律・度数・スケール",
+        "description": "なぜドとソは澄むのか、長調と短調の仕組み、調号や五度圏の法則を物理と耳で腑に落とします。",
+        "articleIds": [
+          "article-1",
+          "article-19",
+          "article-20",
+          "article-4",
+          "article-5",
+          "article-21",
+          "article-8",
+          "article-22",
+          "article-23"
+        ]
       },
       {
-        id: "adlib-phase-3",
-        title: "Phase 3：実践・会話するアドリブへ",
-        description: "1コードでの即興遊びからコードチェンジの着地（ガイドトーン）、2小節のコール＆レスポンスを実践します。",
-        articleIds: ["article-68", "article-69", "article-70", "article-6"]
+        "id": "restart-phase-3",
+        "title": "Phase 3：和音のつながりとコード進行",
+        "description": "3和音・セブンス・転回形（声部連結）からダイアトニックコードと機能和声までを一本の線でつなぎます。",
+        "articleIds": [
+          "article-27",
+          "article-28",
+          "article-41",
+          "article-42",
+          "article-43"
+        ]
       }
     ]
   },
   {
-    id: "earcopy-chords",
-    badge: "COURSE 06",
-    difficulty: 3,
-    title: "耳コピ＆コード伴奏（弾き語り・アレンジ）コース",
-    url: "course-earcopy.html",
-    startUrl: "article-3.html",
-    startLabel: "第1回（鍵盤と音名）から始める",
-    description: "好きな曲を耳コピして自分でコードを当て、弾き語りやピアノ・ギター風伴奏を作れるようになるコースです。",
-    phases: [
+    "id": "zero-compose",
+    "badge": "COURSE 05",
+    "difficulty": 3,
+    "title": "音楽知識ゼロ・楽器経験ゼロから作曲コース",
+    "url": "course-compose.html",
+    "startUrl": "article-54.html",
+    "startLabel": "第1回（楽器なしで曲が作れる理由）から始める",
+    "description": "楽譜が読めなくても、楽器が弾けなくても大丈夫。ピアノロール（鍵盤画面）とコード進行・メロディ・伴奏の型を使ってオリジナル1曲を完成させるコースです。",
+    "phases": [
       {
-        id: "earcopy-phase-1",
-        title: "Phase 1：耳コピの土台（キーとベース音）",
-        description: "鍵盤と音名、スケールと五度圏を武器に、曲のキー（主音）と一番低いベース音を耳で拾います。",
-        articleIds: ["article-3", "article-7", "article-8", "article-23", "article-71"]
+        "id": "compose-phase-1",
+        "title": "Phase 1：ゼロからの準備と音・リズムの基礎",
+        "description": "作曲の3要素と打ち込みの基本を知り、最小限の譜読み・鍵盤の並び・リズム感を身につけます。",
+        "articleIds": [
+          "article-54",
+          "article-55",
+          "article-2",
+          "article-3",
+          "article-7",
+          "article-9",
+          "article-10",
+          "article-11",
+          "article-16",
+          "article-17"
+        ]
       },
       {
-        id: "earcopy-phase-2",
-        title: "Phase 2：コードの性格と王道進行を知る",
-        description: "トライアド・セブンス・ダイアトニック・機能和声・王道進行を知ることで「次に来るコード」が予測できるようになります。",
-        articleIds: ["article-27", "article-41", "article-42", "article-43", "article-56"]
+        "id": "compose-phase-2",
+        "title": "Phase 2：響きの仕組みとスケールの道具箱",
+        "description": "明るい・暗い響きの法則、外れない5音（ペンタトニック）、3和音と滑らかなつなぎ方を理解します。",
+        "articleIds": [
+          "article-1",
+          "article-4",
+          "article-5",
+          "article-8",
+          "article-22",
+          "article-23",
+          "article-24",
+          "article-25",
+          "article-26",
+          "article-27",
+          "article-28"
+        ]
       },
       {
-        id: "earcopy-phase-3",
-        title: "Phase 3：コード付けと引き算の伴奏アレンジ",
-        description: "メロディにI・IV・Vを当てはめ、転回形とアルペジオ・刻み・引き算のテクニックで歌を引き立てます。",
-        articleIds: ["article-72", "article-28", "article-62", "article-73"]
+        "id": "compose-phase-3",
+        "title": "Phase 3：コード進行とメロディを作る",
+        "description": "王道コード進行と機能和声を使い、モチーフの反復とクライマックス設計でメロディを組み立てます。",
+        "articleIds": [
+          "article-41",
+          "article-42",
+          "article-43",
+          "article-56",
+          "article-57",
+          "article-44",
+          "article-46",
+          "article-58",
+          "article-59"
+        ]
+      },
+      {
+        "id": "compose-phase-4",
+        "title": "Phase 4：伴奏・アレンジと1曲の完成",
+        "description": "ドラム・ベース・伴奏パターンを重ね、Aメロ〜サビの全体構成と音量バランスを整えて1曲を完成させます。",
+        "articleIds": [
+          "article-60",
+          "article-6",
+          "article-61",
+          "article-62",
+          "article-40",
+          "article-63",
+          "article-64",
+          "article-65"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earcopy-chords",
+    "badge": "COURSE 06",
+    "difficulty": 3,
+    "title": "耳コピ＆コード伴奏（弾き語り・アレンジ）コース",
+    "url": "course-earcopy.html",
+    "startUrl": "article-3.html",
+    "startLabel": "第1回（鍵盤と音名）から始める",
+    "description": "好きな曲を耳コピして自分でコードを当て、弾き語りやピアノ・ギター風伴奏を作れるようになるコースです。",
+    "phases": [
+      {
+        "id": "earcopy-phase-1",
+        "title": "Phase 1：耳コピの土台（キーとベース音）",
+        "description": "鍵盤と音名、スケールと五度圏を武器に、曲のキー（主音）と一番低いベース音を耳で拾います。",
+        "articleIds": [
+          "article-3",
+          "article-7",
+          "article-8",
+          "article-23",
+          "article-71"
+        ]
+      },
+      {
+        "id": "earcopy-phase-2",
+        "title": "Phase 2：コードの性格と王道進行を知る",
+        "description": "トライアド・セブンス・ダイアトニック・機能和声・王道進行を知ることで「次に来るコード」が予測できるようになります。",
+        "articleIds": [
+          "article-27",
+          "article-41",
+          "article-42",
+          "article-43",
+          "article-56"
+        ]
+      },
+      {
+        "id": "earcopy-phase-3",
+        "title": "Phase 3：コード付けと引き算の伴奏アレンジ",
+        "description": "メロディにI・IV・Vを当てはめ、転回形とアルペジオ・刻み・引き算のテクニックで歌を引き立てます。",
+        "articleIds": [
+          "article-72",
+          "article-28",
+          "article-62",
+          "article-73"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flute-band",
+    "badge": "COURSE 07",
+    "difficulty": 4,
+    "title": "大人からのフルート × 吹奏楽デビュー",
+    "url": "course-flute.html",
+    "startUrl": "article-30.html",
+    "startLabel": "第1回（構え方と呼吸）から始める",
+    "description": "楽器の構え・最初の1音から、加線の譜読み・♭系スケール・純正律のハモり・合奏実践まで、吹奏楽団で演奏するための最短ルートです。",
+    "phases": [
+      {
+        "id": "flute-phase-1",
+        "title": "Phase 1：最初の1音と譜読み・リズムの基礎",
+        "description": "楽器の組み立て・呼吸・アンブシュアから、加線の読み方・運指・タンギング・リズムの基本までを身につけます。",
+        "articleIds": [
+          "article-30",
+          "article-31",
+          "article-36",
+          "article-2",
+          "article-32",
+          "article-33",
+          "article-7",
+          "article-9",
+          "article-10",
+          "article-11",
+          "article-16",
+          "article-17",
+          "article-18",
+          "article-34",
+          "article-35",
+          "article-13"
+        ]
+      },
+      {
+        "id": "flute-phase-2",
+        "title": "Phase 2：倍音・調号・吹奏楽の音の仕組み",
+        "description": "オクターブ吹き分けの倍音原理、純正律と平均律、移調楽器（B♭管・E♭管）と吹奏楽で頻出する♭系スケールを理解します。",
+        "articleIds": [
+          "article-37",
+          "article-1",
+          "article-19",
+          "article-20",
+          "article-8",
+          "article-22",
+          "article-38",
+          "article-39",
+          "article-23",
+          "article-24",
+          "article-25",
+          "article-40"
+        ]
+      },
+      {
+        "id": "flute-phase-3",
+        "title": "Phase 3：単旋律から和音・ハモりを知る",
+        "description": "セブンスコードや機能和声の骨格を知り、和音の中での自分の役割（1・3・5・7度）と純正律のハモり方を掴みます。",
+        "articleIds": [
+          "article-27",
+          "article-41",
+          "article-42",
+          "article-43",
+          "article-44",
+          "article-45",
+          "article-46"
+        ]
+      },
+      {
+        "id": "flute-phase-4",
+        "title": "Phase 4：吹奏楽団で合奏する",
+        "description": "耳でのチューニング、音域別の音程補正、指揮のアインザッツ、木管・金管とのバランス調整など合奏の実践へ進みます。",
+        "articleIds": [
+          "article-47",
+          "article-48",
+          "article-49",
+          "article-50",
+          "article-51",
+          "article-52",
+          "article-53"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adlib-improv",
+    "badge": "COURSE 08",
+    "difficulty": 4,
+    "title": "アドリブ・即興演奏デビューコース",
+    "url": "course-adlib.html",
+    "startUrl": "article-26.html",
+    "startLabel": "第1回（外れない5音・ペンタトニック）から始める",
+    "description": "楽譜なしでも自由にフレーズを紡ぎたい人向け。外れない5音（ペンタ）からスタートし、コードトーン・ガイドトーン・コール＆レスポンスまで会話のように即興します。",
+    "phases": [
+      {
+        "id": "adlib-phase-1",
+        "title": "Phase 1：外れない音の地図とリズムの推進力",
+        "description": "まずは5音だけで外れない安心感を手に入れ、度数・明暗・アウフタクトの歌い方を掴みます。",
+        "articleIds": [
+          "article-26",
+          "article-4",
+          "article-5",
+          "article-40"
+        ]
+      },
+      {
+        "id": "adlib-phase-2",
+        "title": "Phase 2：コードの上で「歌うフレーズ」を作る",
+        "description": "コード構成音（1・3・5・7度）と非和声音の使い分け、モチーフの反復で即興にまとまりを出します。",
+        "articleIds": [
+          "article-44",
+          "article-46",
+          "article-58",
+          "article-59"
+        ]
+      },
+      {
+        "id": "adlib-phase-3",
+        "title": "Phase 3：実践・会話するアドリブへ",
+        "description": "1コードでの即興遊びからコードチェンジの着地（ガイドトーン）、2小節のコール＆レスポンスを実践します。",
+        "articleIds": [
+          "article-68",
+          "article-69",
+          "article-70",
+          "article-6"
+        ]
       }
     ]
   }

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>完全ゼロからの「はじめての楽譜と鍵盤」入門コース | オトトキ</title>
+  <meta name="description" content="楽譜が読めない・楽器経験ゼロの方へ。ドの位置・音の名前・リズムの基本・強弱や反復記号までを、常設鍵盤で触りながら一通り理解できる難易度1の超入門コースです。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261221h">
+</head>
+<body>
+  <div class="bg-landscape" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><img src="images/favicon.svg" alt="" class="brand-icon" width="28" height="28">オト<span>トキ</span></a>
+        <span class="brand-sub">音の仕組みを解き学ぶ、実践音楽理論ラボ</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html#courses" style="color:var(--ink-primary); font-weight:700;">学びのロードマップ</a>
+        <a href="index.html#finder">カテゴリ別ガイド</a>
+        <a href="index.html#columns">コラム</a>
+        <a href="index.html#apps">アプリ</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="margin-bottom: 28px;">
+    <nav class="level-breadcrumb" aria-label="パンくずリスト">
+      <a href="index.html">トップ</a>
+      <span>›</span>
+      <span>学びのロードマップ</span>
+      <span>›</span>
+      <span>完全ゼロからの「はじめての楽譜と鍵盤」入門コース</span>
+    </nav>
+    <span class="hero-kicker">MODEL COURSE 01 / FIRST STEPS</span>
+    <h1>完全ゼロからの<br>「はじめての楽譜と鍵盤」入門。</h1>
+    <p class="hero-lead">
+      楽譜が読めなくても、楽器経験がゼロでも大丈夫。ドの位置・音の名前・リズムの基本・強弱や反復記号まで、★1の記事だけで無理なく最初の土台をつかむコースです。
+    </p>
+    <div class="course-hero-actions" id="course-hero-actions"></div>
+  </section>
+
+  <main class="container">
+    <div id="course-phases-root"></div>
+
+    <div class="step-nav" style="margin-top: 36px;">
+      <a href="index.html">← トップページへ戻る</a>
+      <a href="article-3.html">第1回：鍵盤の並びとリズムの基本から始める →</a>
+    </div>
+  </main>
+
+  <div class="piano-dock collapsed" id="piano-dock">
+    <div class="piano-dock-bar">
+      <div class="dock-title">Experiment Keyboard（実験用鍵盤）</div>
+      <div class="dock-status" id="dock-status">クリックまたはPCキーボード（A〜L / W,E,T,Y,U）で和音も鳴らせます</div>
+      <button class="dock-toggle-btn" onclick="toggleDock()" id="dock-toggle-btn">開く</button>
+    </div>
+    <div class="piano-dock-body">
+      <div class="piano-keys">
+        <div class="key-white" data-note="C4" onclick="dockPlayKey('C4', this)">A</div>
+        <div class="key-white" data-note="D4" onclick="dockPlayKey('D4', this)">S</div>
+        <div class="key-white" data-note="E4" onclick="dockPlayKey('E4', this)">D</div>
+        <div class="key-white" data-note="F4" onclick="dockPlayKey('F4', this)">F</div>
+        <div class="key-white" data-note="G4" onclick="dockPlayKey('G4', this)">G</div>
+        <div class="key-white" data-note="A4" onclick="dockPlayKey('A4', this)">H</div>
+        <div class="key-white" data-note="B4" onclick="dockPlayKey('B4', this)">J</div>
+        <div class="key-white" data-note="C5" onclick="dockPlayKey('C5', this)">K</div>
+        <div class="key-white" data-note="D5" onclick="dockPlayKey('D5', this)">L</div>
+        <div class="key-white" data-note="E5" onclick="dockPlayKey('E5', this)">;</div>
+        <div class="key-white" data-note="F5" onclick="dockPlayKey('F5', this)"></div>
+        <div class="key-white" data-note="G5" onclick="dockPlayKey('G5', this)"></div>
+        <div class="key-black" data-note="C#4" style="left:5.5%;" onclick="dockPlayKey('C#4', this)">W</div>
+        <div class="key-black" data-note="D#4" style="left:13.8%;" onclick="dockPlayKey('D#4', this)">E</div>
+        <div class="key-black" data-note="F#4" style="left:30.5%;" onclick="dockPlayKey('F#4', this)">T</div>
+        <div class="key-black" data-note="G#4" style="left:38.8%;" onclick="dockPlayKey('G#4', this)">Y</div>
+        <div class="key-black" data-note="A#4" style="left:47.1%;" onclick="dockPlayKey('A#4', this)">U</div>
+        <div class="key-black" data-note="C#5" style="left:63.8%;" onclick="dockPlayKey('C#5', this)">O</div>
+        <div class="key-black" data-note="D#5" style="left:72.1%;" onclick="dockPlayKey('D#5', this)">P</div>
+        <div class="key-black" data-note="F#5" style="left:88.8%;" onclick="dockPlayKey('F#5', this)"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/articles-data.js?v=20261221h"></script>
+  <script src="js/level-page.js?v=20261221h"></script>
+  <script src="js/piano-dock.js?v=20261221h"></script>
+  <script>
+    renderCoursePage('zero-basics');
+  </script>
+</body>
+</html>
