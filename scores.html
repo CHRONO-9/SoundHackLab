@@ -731,6 +731,7 @@
     let spCtx = null;
     let spNoiseBuf = null;
     let spAudioEl = null;
+    let spRafId = null;
     let spTimers = [];
     let spPlayingId = null;
     let spSpeed = 1.0;
@@ -919,6 +920,10 @@
     function stopSolfegePlayback(hidePlayer = false) {
       spTimers.forEach(t => clearTimeout(t));
       spTimers = [];
+      if (spRafId !== null) {
+        cancelAnimationFrame(spRafId);
+        spRafId = null;
+      }
       if (spAudioEl) {
         try { spAudioEl.pause(); spAudioEl.currentTime = 0; } catch (e) {}
         spAudioEl = null;
@@ -977,8 +982,8 @@
 
     async function tryPlaySinsyAudio(songId, spSpeedVal) {
       const candidates = [
-        `audio/solfege/${songId}.mp3`,
-        `audio/solfege/${songId}.wav`,
+        `audio/solfege/${songId}.mp3?v=20261222c`,
+        `audio/solfege/${songId}.wav?v=20261222c`,
       ];
       for (const url of candidates) {
         try {
@@ -1028,26 +1033,49 @@
       if (sinsyAudio && spPlayingId === songId) {
         spAudioEl = sinsyAudio;
         document.getElementById('sp-meta').textContent = `Key: ${meta.key} / ${meta.time} / ♪=${bpm} (歌声音源)`;
-        const secPerBeat = 60 / bpm;
-        pb.n.forEach((n, idx) => {
-          const [onsetB, , , solf] = n;
-          spTimers.push(setTimeout(() => {
+        const origSecPerBeat = 60 / (pb.t || 100);
+        let lastNoteIdx = -1;
+        let lastChordIdx = -1;
+
+        function syncLoop() {
+          if (spPlayingId !== songId || !spAudioEl) return;
+          const beatNow = spAudioEl.currentTime / origSecPerBeat;
+
+          // Update active solfege note
+          let nIdx = -1;
+          for (let i = 0; i < pb.n.length; i++) {
+            if (beatNow >= pb.n[i][0]) nIdx = i;
+            else break;
+          }
+          if (nIdx !== lastNoteIdx && nIdx >= 0) {
+            lastNoteIdx = nIdx;
+            const solf = pb.n[nIdx][3];
             document.getElementById('sp-now-solf').textContent = solf || '—';
             const prev = ribbon.querySelector('.sp-syl.current');
             if (prev) { prev.classList.remove('current'); prev.classList.add('past'); }
-            const cur = document.getElementById(`sp-syl-${idx}`);
+            const cur = document.getElementById(`sp-syl-${nIdx}`);
             if (cur) {
               cur.classList.add('current');
               cur.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
             }
-          }, onsetB * secPerBeat * 1000));
-        });
-        pb.c.forEach((ch) => {
-          const [onsetB, cname] = ch;
-          spTimers.push(setTimeout(() => {
-            document.getElementById('sp-now-chord').textContent = cname;
-          }, onsetB * secPerBeat * 1000));
-        });
+          }
+
+          // Update active chord
+          let cIdx = -1;
+          for (let i = 0; i < pb.c.length; i++) {
+            if (beatNow >= pb.c[i][0]) cIdx = i;
+            else break;
+          }
+          if (cIdx !== lastChordIdx && cIdx >= 0) {
+            lastChordIdx = cIdx;
+            document.getElementById('sp-now-chord').textContent = pb.c[cIdx][1];
+          }
+
+          if (!spAudioEl.paused && !spAudioEl.ended) {
+            spRafId = requestAnimationFrame(syncLoop);
+          }
+        }
+        spRafId = requestAnimationFrame(syncLoop);
         sinsyAudio.addEventListener('ended', () => {
           if (spPlayingId === songId) {
             stopSolfegePlayback(false);
