@@ -1863,6 +1863,13 @@ a.column-strip .column-strip-badge {
   flex-wrap: wrap;
 }
 
+.article-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .article-date {
   font-size: 0.76rem;
   color: var(--ink-muted);

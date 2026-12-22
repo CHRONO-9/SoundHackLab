@@ -2,9 +2,15 @@
  * オトトキ — Level Page Renderer (Category Tile View)
  */
 (function () {
+  function renderStars(level) {
+    const n = Math.max(1, Math.min(5, Number(level) || 3));
+    return `<span class="course-difficulty" aria-label="難易度 ${n} / 5">難易度 <span class="course-stars">${'★'.repeat(n)}${n < 5 ? `<span class="star-empty">${'☆'.repeat(5 - n)}</span>` : ''}</span></span>`;
+  }
+
   function renderArticleTile(article, stepNum) {
     const stepLabel = `STEP ${String(stepNum).padStart(2, '0')}`;
     const dateLabel = article.date ? `<span class="article-tile-date">${article.date.replace(/-/g, '.')}</span>` : '';
+    const diffHtml = article.difficulty ? renderStars(article.difficulty) : '<span></span>';
     return `
       <div class="article-tile" onclick="openTileArticle(event, '${article.url}')">
         <div>
@@ -16,6 +22,7 @@
           <div class="article-tile-practice">${article.practice}</div>
         </div>
         <div class="article-tile-footer">
+          ${diffHtml}
           <a href="${article.url}" class="article-tile-read">記事を開く →</a>
         </div>
       </div>

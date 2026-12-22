@@ -375,18 +375,31 @@
     const byId = new Map(allItems.map(item => [item.id, item]));
     const current = byId.get(itemId);
 
-    if (current && current.date) {
+    if (current && (current.date || current.difficulty)) {
       const kickerEl = document.querySelector('.article-body .article-kicker');
-      if (kickerEl && !document.querySelector('.article-body .article-date')) {
+      if (kickerEl && !document.querySelector('.article-body .article-meta-bar')) {
         const bar = document.createElement('div');
         bar.className = 'article-meta-bar';
         kickerEl.parentNode.insertBefore(bar, kickerEl);
         bar.appendChild(kickerEl);
-        const timeEl = document.createElement('time');
-        timeEl.className = 'article-date';
-        timeEl.setAttribute('datetime', current.date);
-        timeEl.textContent = '公開日：' + current.date.replace(/-/g, '.');
-        bar.appendChild(timeEl);
+        const metaRight = document.createElement('div');
+        metaRight.className = 'article-meta-right';
+        if (current.difficulty) {
+          const n = Math.max(1, Math.min(5, Number(current.difficulty) || 3));
+          const diffEl = document.createElement('span');
+          diffEl.className = 'course-difficulty';
+          diffEl.setAttribute('aria-label', `難易度 ${n} / 5`);
+          diffEl.innerHTML = `難易度 <span class="course-stars">${'★'.repeat(n)}${n < 5 ? `<span class="star-empty">${'☆'.repeat(5 - n)}</span>` : ''}</span>`;
+          metaRight.appendChild(diffEl);
+        }
+        if (current.date) {
+          const timeEl = document.createElement('time');
+          timeEl.className = 'article-date';
+          timeEl.setAttribute('datetime', current.date);
+          timeEl.textContent = '公開日：' + current.date.replace(/-/g, '.');
+          metaRight.appendChild(timeEl);
+        }
+        bar.appendChild(metaRight);
       }
     }
 
