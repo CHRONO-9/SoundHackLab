@@ -34,7 +34,7 @@ jobs:
               cp "$f" _site/
             fi
           done
-          cp -r css js images scores _site/
+          cp -r css js images scores audio _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
