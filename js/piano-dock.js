@@ -282,9 +282,9 @@
             <h4>学習ガイド</h4>
             <ul class="footer-links">
               <li><a href="index.html">トップ（目的別コース・カテゴリ）</a></li>
-              <li><a href="apps.html">実践アプリ・ツール一覧</a></li>
+              <li><a href="index.html#apps">実践アプリ</a></li>
               <li><a href="rhythm-dojo.html">リズム道場</a></li>
-              <li><a href="columns.html">読み物コラム一覧</a></li>
+              <li><a href="index.html#columns">読み物コラム</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -489,7 +489,7 @@
       <div class="related-footer-links">
         ${levelBackLink}
         <a href="index.html">トップページ</a>
-        <a href="columns.html">読み物コラム一覧 →</a>
+        <a href="index.html#columns">読み物コラム →</a>
       </div>
     `;
     target.replaceWith(container);
