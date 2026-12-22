@@ -66,23 +66,6 @@
       私たちが音の仕組みを学ぶのは、人々の心の豊かさと平和のために、この贈り物をより自由に、深く分かち合うためです。
     </div>
 
-    <div class="hero-app-box">
-      <div class="hero-app-header">
-        <span class="hero-app-label">INTERACTIVE APPS（実践アプリを選ぶ）</span>
-        <a href="apps.html" class="hero-app-all">アプリ一覧ページを見る →</a>
-      </div>
-      <div class="hero-app-controls">
-        <select id="hero-app-select" class="hero-app-select" aria-label="実践アプリを選択">
-          <option value="app-playground.html">コード進行 × 光る鍵盤プレイグラウンド（即興・MIDI作曲）</option>
-          <option value="app-tuner.html">純正律ハモり＆耳のチューニングトレーナー（マイク・耳トレ）</option>
-          <option value="app-rhythm.html">リズム道場 Pro（裏拍・シャッフル・無音テスト）</option>
-          <option value="app-circle.html">触れる五度圏 × 移調楽器ナビゲーター（C/B♭/E♭/F管）</option>
-          <option value="app-flute-quiz.html">フルート加線＆運指フラッシュカード（中高音域トレーニング）</option>
-          <option value="rhythm-dojo.html">リズム道場（Lv1〜20＋修了試験）</option>
-        </select>
-        <button type="button" class="next-step-cta" onclick="openSelectedApp()">アプリを開く →</button>
-      </div>
-    </div>
   </section>
 
   <main class="container">
@@ -295,13 +278,6 @@
         `;
       }).join('');
     }
-
-    window.openSelectedApp = function () {
-      const sel = document.getElementById('hero-app-select');
-      if (sel && sel.value) {
-        window.location.href = sel.value;
-      }
-    };
 
     renderCourseTiles();
     renderBottomColumns();
