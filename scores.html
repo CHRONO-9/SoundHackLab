@@ -252,6 +252,69 @@
     .score-btn-play:hover {
       background: rgba(214, 158, 46, 0.24);
     }
+    .solfege-guide {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(47, 133, 90, 0.25);
+      border-left: 4px solid #2f855a;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 0 0 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .solfege-guide h2 {
+      font-size: 1.08rem;
+      margin: 0 0 10px;
+      color: #22543d;
+    }
+    .solfege-guide p {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--ink-secondary, #4a5568);
+    }
+    .solfege-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+    .solfege-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .solfege-table th, .solfege-table td {
+      border: 1px solid rgba(25, 39, 68, 0.1);
+      padding: 7px 10px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .solfege-table th {
+      background: rgba(47, 133, 90, 0.1);
+      color: #22543d;
+      font-weight: 700;
+    }
+    .solfege-table td code {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #1a202c;
+      background: transparent;
+      padding: 0;
+    }
+    .solfege-table tr td:first-child {
+      font-weight: 700;
+      text-align: left;
+      background: rgba(248, 250, 252, 0.9);
+    }
+    .solfege-demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--ink-secondary, #4a5568);
+    }
     @media (max-width: 640px) {
       .scores-grid {
         grid-template-columns: 1fr;
@@ -305,6 +368,74 @@
       <p>
         <strong>学習用「移動ド付き」スコアについて：</strong>すべての曲に、音符の下へ移動ド（階名）を添えた学習用PDF・MusicXMLも用意しています。長調・短調を問わず<strong>主音＝「do」</strong>のド基準（長調＝<strong>do re mi fa sol la ti do</strong>／短調＝<strong>do re me fa sol le te do</strong>、変化音は上昇 <code>di/ri/fi/si/li</code>・下降 <code>ra/me/se/le/te</code>）で統一しているため、どのキーでも音程の役割やコードとの関係を直感的に体感できます。
       </p>
+    </section>
+
+    <section class="solfege-guide" id="solfege-guide">
+      <h2>移動ド（do基準ソルフェージュ）の読み方</h2>
+      <p>
+        本ページの学習用スコアは、調号が変わっても常に<strong>主音（キーの中心音）を <code>do</code></strong> とする国際標準の<strong>ド基準・移動ド</strong>（ローマ字表記）で記譜しています。短調もラ基準ではなく <code>do</code> 基準で統一しているため、長調と短調の音程の違い（3度・6度・7度）がひと目で分かります。
+      </p>
+      <div class="solfege-table-wrap">
+        <table class="solfege-table">
+          <thead>
+            <tr>
+              <th>音階 / 度数</th>
+              <th>1</th>
+              <th>♯1 / ♭2</th>
+              <th>2</th>
+              <th>♯2 / ♭3</th>
+              <th>3</th>
+              <th>4</th>
+              <th>♯4 / ♭5</th>
+              <th>5</th>
+              <th>♯5 / ♭6</th>
+              <th>6</th>
+              <th>♯6 / ♭7</th>
+              <th>7</th>
+              <th>8</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>長調 (Major)</td>
+              <td><code>do</code></td>
+              <td>di / ra</td>
+              <td><code>re</code></td>
+              <td>ri / me</td>
+              <td><code>mi</code></td>
+              <td><code>fa</code></td>
+              <td>fi / se</td>
+              <td><code>sol</code></td>
+              <td>si / le</td>
+              <td><code>la</code></td>
+              <td>li / te</td>
+              <td><code>ti</code></td>
+              <td><code>do</code></td>
+            </tr>
+            <tr>
+              <td>短調 (Minor / do基準)</td>
+              <td><code>do</code></td>
+              <td>ra</td>
+              <td><code>re</code></td>
+              <td><code>me</code></td>
+              <td>mi</td>
+              <td><code>fa</code></td>
+              <td>fi / se</td>
+              <td><code>sol</code></td>
+              <td><code>le</code></td>
+              <td>la</td>
+              <td><code>te</code></td>
+              <td>ti</td>
+              <td><code>do</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="solfege-demo-row">
+        <button type="button" class="score-btn score-btn-solfege" onclick="playSolfegeScale('major')">長調を試聴 (do re mi fa sol la ti do)</button>
+        <button type="button" class="score-btn score-btn-xml" onclick="playSolfegeScale('minor')">短調を試聴 (do re me fa sol le te do)</button>
+        <span>※タイで繋がった2音目以降には階名を重複表記していません。参考：<a href="https://tissimo.co/ja/articles/solfege-explained-movable-do-fixed-do-sight-singing" target="_blank" rel="noopener">Tissimo ソルフェージュ解説</a></span>
+      </div>
     </section>
 
     <div class="scores-controls">
@@ -391,6 +522,30 @@
         const st = document.getElementById('dock-status');
         if (st) st.textContent = `「${title}」の主音（Key: ${keyStr} / ${note}）を試聴しました`;
       }
+    }
+
+    function playSolfegeScale(mode) {
+      const seq = mode === 'minor'
+        ? [
+            { note: 'C4', label: 'do' }, { note: 'D4', label: 're' },
+            { note: 'D#4', label: 'me' }, { note: 'F4', label: 'fa' },
+            { note: 'G4', label: 'sol' }, { note: 'G#4', label: 'le' },
+            { note: 'A#4', label: 'te' }, { note: 'C5', label: 'do' }
+          ]
+        : [
+            { note: 'C4', label: 'do' }, { note: 'D4', label: 're' },
+            { note: 'E4', label: 'mi' }, { note: 'F4', label: 'fa' },
+            { note: 'G4', label: 'sol' }, { note: 'A4', label: 'la' },
+            { note: 'B4', label: 'ti' }, { note: 'C5', label: 'do' }
+          ];
+      const st = document.getElementById('dock-status');
+      seq.forEach((item, i) => {
+        setTimeout(() => {
+          const el = document.querySelector(`.piano-keys [data-note="${item.note}"]`);
+          if (typeof dockPlayKey === 'function') dockPlayKey(item.note, el);
+          if (st) st.textContent = `移動ド試聴 (${mode === 'minor' ? '短調 do基準' : '長調'}): ${item.label} (${item.note})`;
+        }, i * 380);
+      });
     }
 
     function escHtml(s) {
