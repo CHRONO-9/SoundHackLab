@@ -239,6 +239,7 @@ body {
   border-bottom: 1px solid var(--ink-primary);
   padding-bottom: 10px;
   margin: 60px 0 26px;
+  scroll-margin-top: 84px;
 }
 
 .section-head h2 {
