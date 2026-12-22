@@ -11,25 +11,57 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css?v=20261221j">
   <style>
+    .tq-article {
+      padding-top: 20px !important;
+      padding-bottom: 24px !important;
+    }
+    .tq-article .article-kicker {
+      margin-bottom: 4px;
+      font-size: 0.72rem;
+    }
+    .tq-article h1 {
+      font-size: 1.45rem;
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .tq-lead {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
     .tq-panel {
       background: #fafafa;
       border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 22px 24px;
-      margin: 24px 0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 0 0 16px;
+    }
+    /* Setup view */
+    .tq-setup-view {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tq-setup-view[hidden],
+    .tq-play-view[hidden] {
+      display: none !important;
     }
     .tq-controls {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 14px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px 14px;
     }
     .tq-ctrl-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px 16px;
+      gap: 8px 16px;
     }
     .tq-ctrl-group {
       display: flex;
@@ -41,14 +73,14 @@
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--ink-muted);
-      margin-right: 4px;
+      margin-right: 2px;
       white-space: nowrap;
     }
     .tq-chip {
       background: #ffffff;
       border: 1px solid #d4d4d8;
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 4px 11px;
       font-size: 0.78rem;
       font-family: inherit;
       color: var(--ink-secondary);
@@ -69,35 +101,105 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--ink-secondary);
       cursor: pointer;
       user-select: none;
+    }
+    .tq-start-area {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #111827;
+      color: #f4f4f5;
+      border-radius: 6px;
+    }
+    .tq-start-meta {
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .tq-start-meta strong {
+      color: #fbbf24;
+    }
+    .tq-start-btn {
+      background: #d97706;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 34px;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .tq-start-btn:hover {
+      background: #b45309;
+      transform: translateY(-1px);
+    }
+    .tq-start-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Playing view */
+    .tq-play-view {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
     .tq-stats-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 8px 12px;
       background: #111827;
       color: #f4f4f5;
-      padding: 12px 18px;
-      border-radius: 4px;
-      margin-bottom: 14px;
-      font-size: 0.88rem;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
     }
-    .tq-stats-bar strong { color: #fbbf24; font-size: 1.05rem; }
+    .tq-stats-items {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+    .tq-stats-bar strong { color: #fbbf24; font-size: 0.96rem; }
+    .tq-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tq-mini-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f4f4f5;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    .tq-mini-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
     .tq-timer-wrap {
       display: none;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
     }
     .tq-timer-wrap.active { display: flex; }
     .tq-timer-track {
       flex: 1;
-      height: 8px;
+      height: 6px;
       background: #e4e4e7;
       border-radius: 999px;
       overflow: hidden;
@@ -113,68 +215,118 @@
       background: #ef4444;
     }
     .tq-timer-text {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--ink-primary);
       font-variant-numeric: tabular-nums;
-      min-width: 44px;
+      min-width: 40px;
       text-align: right;
     }
     .tq-timer-text.danger { color: #b91c1c; }
+
     .tq-staff-box {
       background: #ffffff;
       border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 16px 12px 14px;
+      border-radius: 6px;
+      padding: 8px 12px;
       text-align: center;
-      margin-bottom: 16px;
-    }
-    .tq-staff-actions {
       display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 6px;
     }
+    .tq-staff-svg {
+      width: 100%;
+      max-width: 340px;
+      max-height: 152px;
+      height: auto;
+      display: block;
+    }
+
+    .tq-feedback {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tq-feedback.is-idle {
+      background: #f4f4f5;
+      color: var(--ink-muted);
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+    .tq-feedback.is-ok {
+      background: #ecfdf5;
+      border-color: #10b981;
+    }
+    .tq-feedback.is-ng {
+      background: #fef2f2;
+      border-color: #ef4444;
+    }
+    .tq-feedback-text {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
+    .tq-feedback-text strong {
+      font-size: 0.92rem;
+    }
+    .tq-feedback-text span {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+    .tq-fb-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tq-fb-actions .minimal-btn {
+      padding: 5px 12px;
+      font-size: 0.78rem;
+    }
+    .tq-fb-actions[hidden] {
+      display: none !important;
+    }
+
     .tq-answer-section {
       display: flex;
       flex-direction: column;
+      gap: 6px;
+    }
+    .tq-answer-row {
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
     .tq-answer-row-label {
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--ink-muted);
-      margin-top: 2px;
+      width: 24px;
+      text-align: center;
+      flex-shrink: 0;
     }
     .tq-answer-grid {
+      flex: 1;
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-    }
-    .tq-answer-grid.cols-6 {
-      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
     }
     .tq-answer-grid.cols-5 {
       grid-template-columns: repeat(5, 1fr);
     }
-    @media (max-width: 640px) {
-      .tq-panel { padding: 16px 14px; }
-      .tq-answer-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-      .tq-answer-grid.cols-6 {
-        grid-template-columns: repeat(4, 1fr);
-      }
-      .tq-answer-grid.cols-5 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
     .tq-note-btn {
       background: #ffffff;
       border: 1px solid #d4d4d8;
-      border-radius: 4px;
-      padding: 12px 4px;
+      border-radius: 5px;
+      padding: 8px 4px;
       text-align: center;
       cursor: pointer;
       font-family: inherit;
@@ -195,16 +347,16 @@
     }
     .tq-note-main {
       display: block;
-      font-size: 1rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--ink-primary);
-      line-height: 1.25;
+      line-height: 1.2;
     }
     .tq-note-sub {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--ink-muted);
-      margin-top: 2px;
+      margin-top: 1px;
     }
     .tq-note-btn.is-correct {
       background: #ecfdf5;
@@ -218,36 +370,29 @@
       opacity: 1;
     }
     .tq-note-btn.is-wrong .tq-note-main { color: #b91c1c; }
-    .tq-feedback {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 4px;
-      border: 1px solid var(--line);
-      background: #ffffff;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .tq-feedback.show { display: flex; }
-    .tq-feedback-text strong {
-      display: block;
-      font-size: 1rem;
-      margin-bottom: 2px;
-    }
-    .tq-feedback-text span {
-      font-size: 0.85rem;
-      color: var(--ink-secondary);
-    }
+
     .tq-tips {
-      margin-top: 18px;
-      padding: 14px 18px;
+      padding: 10px 14px;
       background: #fffbeb;
       border-left: 3px solid var(--accent);
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       color: var(--ink-secondary);
-      line-height: 1.7;
+      line-height: 1.6;
+      border-radius: 0 4px 4px 0;
+    }
+    .tq-footer-links {
+      margin-top: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .tq-panel { padding: 12px; }
+      .tq-start-area { flex-direction: column; align-items: stretch; text-align: center; }
+      .tq-start-btn { width: 100%; }
+      .tq-answer-row { flex-direction: column; align-items: stretch; gap: 3px; }
+      .tq-answer-row-label { width: auto; text-align: left; }
+      .tq-answer-grid { grid-template-columns: repeat(4, 1fr); }
+      .tq-answer-grid.cols-5 { grid-template-columns: repeat(3, 1fr); }
+      .tq-note-btn { padding: 9px 4px; }
     }
   </style>
 </head>
@@ -272,99 +417,114 @@
   </header>
 
   <main class="container">
-    <article class="article-body">
+    <article class="article-body tq-article">
       <span class="article-kicker">INTERACTIVE APP / TREBLE CLEF FLASHCARDS</span>
       <h1>ト音記号 音符フラッシュカード</h1>
-
-      <p>
-        五線譜に現れるト音記号の音符をパッと答える譜読みトレーニングアプリです。<strong>時間制限（5秒／3秒／2秒）</strong>で反射神経を鍛えられるほか、<strong>半音階（♯・♭）</strong>の臨時記号や加線も含めて実践的に練習できます。
+      <p class="tq-lead">
+        設定を選んで<strong>スタート</strong>を押すと出題が始まります。回答ボタンをクリックしてテンポよく譜読みを鍛えましょう（時間制限・♯/♭・加線対応）。
       </p>
 
       <div class="tq-panel">
-        <div class="tq-controls">
-          <div class="tq-ctrl-row">
-            <div class="tq-ctrl-group" role="group" aria-label="出題範囲">
-              <span class="tq-ctrl-label">範囲：</span>
-              <button type="button" class="tq-chip" data-range="beginner">入門（ド〜ソ）</button>
-              <button type="button" class="tq-chip" data-range="staff">五線内（ミ〜ファ）</button>
-              <button type="button" class="tq-chip active" data-range="basic">基本（C4〜G5）</button>
-              <button type="button" class="tq-chip" data-range="ledger">加線あり（A3〜C6）</button>
+        <!-- 1. 設定・スタート画面 -->
+        <div class="tq-setup-view" id="tq-setup-view">
+          <div class="tq-controls">
+            <div class="tq-ctrl-row">
+              <div class="tq-ctrl-group" role="group" aria-label="出題範囲">
+                <span class="tq-ctrl-label">範囲：</span>
+                <button type="button" class="tq-chip" data-range="beginner">入門（ド〜ソ）</button>
+                <button type="button" class="tq-chip" data-range="staff">五線内（ミ〜ファ）</button>
+                <button type="button" class="tq-chip active" data-range="basic">基本（C4〜G5）</button>
+                <button type="button" class="tq-chip" data-range="ledger">加線あり（A3〜C6）</button>
+              </div>
+              <div class="tq-ctrl-group" role="group" aria-label="表記スタイル">
+                <span class="tq-ctrl-label">表記：</span>
+                <button type="button" class="tq-chip active" data-label="both">両方</button>
+                <button type="button" class="tq-chip" data-label="doremi">ドレミ</button>
+                <button type="button" class="tq-chip" data-label="alpha">CDEFG</button>
+              </div>
             </div>
-            <div class="tq-ctrl-group" role="group" aria-label="表記スタイル">
-              <span class="tq-ctrl-label">表記：</span>
-              <button type="button" class="tq-chip active" data-label="both">両方</button>
-              <button type="button" class="tq-chip" data-label="doremi">ドレミ</button>
-              <button type="button" class="tq-chip" data-label="alpha">CDEFG</button>
+
+            <div class="tq-ctrl-row">
+              <div class="tq-ctrl-group" role="group" aria-label="半音階モード">
+                <span class="tq-ctrl-label">臨時記号：</span>
+                <button type="button" class="tq-chip active" data-acc="natural">白鍵のみ</button>
+                <button type="button" class="tq-chip" data-acc="sharp">♯あり</button>
+                <button type="button" class="tq-chip" data-acc="flat">♭あり</button>
+                <button type="button" class="tq-chip" data-acc="both">♯・♭両方</button>
+              </div>
+              <div class="tq-ctrl-group" role="group" aria-label="時間制限">
+                <span class="tq-ctrl-label">制限時間：</span>
+                <button type="button" class="tq-chip active" data-time="0">なし</button>
+                <button type="button" class="tq-chip" data-time="5">5秒</button>
+                <button type="button" class="tq-chip" data-time="3">3秒</button>
+                <button type="button" class="tq-chip" data-time="2">2秒</button>
+              </div>
+            </div>
+
+            <div class="tq-ctrl-row">
+              <label class="tq-toggle-label">
+                <input type="checkbox" id="tq-auto-next" checked>
+                正解したら自動で次の問題へ進む（OFFにすると毎回「次へ」で確認）
+              </label>
             </div>
           </div>
 
-          <div class="tq-ctrl-row">
-            <div class="tq-ctrl-group" role="group" aria-label="半音階モード">
-              <span class="tq-ctrl-label">臨時記号：</span>
-              <button type="button" class="tq-chip active" data-acc="natural">白鍵のみ</button>
-              <button type="button" class="tq-chip" data-acc="sharp">♯あり</button>
-              <button type="button" class="tq-chip" data-acc="flat">♭あり</button>
-              <button type="button" class="tq-chip" data-acc="both">♯・♭両方</button>
+          <div class="tq-start-area">
+            <div class="tq-start-meta">
+              現在の設定：<strong id="tq-setup-summary">C4〜G5 ／ 白鍵のみ ／ 制限なし</strong><br>
+              これまでの最高連続正解：<strong id="tq-setup-best">0</strong> 回
             </div>
-            <div class="tq-ctrl-group" role="group" aria-label="時間制限">
-              <span class="tq-ctrl-label">制限時間：</span>
-              <button type="button" class="tq-chip active" data-time="0">なし</button>
-              <button type="button" class="tq-chip" data-time="5">5秒</button>
-              <button type="button" class="tq-chip" data-time="3">3秒</button>
-              <button type="button" class="tq-chip" data-time="2">2秒</button>
+            <button type="button" class="tq-start-btn" id="tq-start-btn">▶ スタート</button>
+          </div>
+
+          <div class="tq-tips">
+            <strong>覚え方のコツ：</strong>
+            ト音記号の中心は<strong>第2線（ソ / G4）</strong>。線は下から<strong>ミ・ソ・シ・レ・ファ</strong>、間は<strong>ファ・ラ・ド・ミ（FACE）</strong>。
+          </div>
+        </div>
+
+        <!-- 2. プレイ画面（1画面に収まるコンパクト配置） -->
+        <div class="tq-play-view" id="tq-play-view" hidden>
+          <div class="tq-stats-bar">
+            <div class="tq-stats-items">
+              <span>連続 <strong id="tq-streak">0</strong> 回（最高 <span id="tq-best">0</span>）</span>
+              <span>正答率 <strong id="tq-rate">— %</strong>（<span id="tq-counts">0 / 0</span>）</span>
+              <span>範囲 <strong id="tq-range-label">C4〜G5</strong></span>
+            </div>
+            <div class="tq-bar-actions">
+              <button type="button" class="tq-mini-btn" id="tq-hint-play-btn">♪ ヒント音</button>
+              <button type="button" class="tq-mini-btn" id="tq-reset-btn">↺ リセット</button>
+              <button type="button" class="tq-mini-btn" id="tq-back-btn">⚙ 設定へ</button>
             </div>
           </div>
 
-          <div class="tq-ctrl-row">
-            <label class="tq-toggle-label">
-              <input type="checkbox" id="tq-auto-next">
-              正解したら自動で次の問題へ（連続反射トレ）
-            </label>
+          <div class="tq-timer-wrap" id="tq-timer-wrap" aria-live="polite">
+            <div class="tq-timer-track">
+              <div class="tq-timer-bar" id="tq-timer-bar"></div>
+            </div>
+            <span class="tq-timer-text" id="tq-timer-text">5.0s</span>
           </div>
-        </div>
 
-        <div class="tq-stats-bar">
-          <div>連続正解：<strong id="tq-streak">0</strong> 回（最高 <span id="tq-best">0</span> 回）</div>
-          <div>正答率：<strong id="tq-rate">— %</strong>（<span id="tq-counts">0 / 0</span>）</div>
-          <div>範囲：<strong id="tq-range-label">C4〜G5</strong></div>
-        </div>
-
-        <div class="tq-timer-wrap" id="tq-timer-wrap" aria-live="polite">
-          <div class="tq-timer-track">
-            <div class="tq-timer-bar" id="tq-timer-bar"></div>
+          <div class="tq-staff-box">
+            <svg id="tq-staff-svg" class="tq-staff-svg" viewBox="0 18 360 156" role="img" aria-label="ト音記号の五線譜と音符"></svg>
           </div>
-          <span class="tq-timer-text" id="tq-timer-text">5.0s</span>
-        </div>
 
-        <div class="tq-staff-box">
-          <svg id="tq-staff-svg" viewBox="0 0 360 190" width="100%" style="max-width:360px; height:auto;" role="img" aria-label="ト音記号の五線譜と音符"></svg>
-          <div class="tq-staff-actions">
-            <button type="button" class="minimal-btn" id="tq-hint-play-btn">♪ ヒントで音を聴く</button>
-            <button type="button" class="minimal-btn" id="tq-reset-btn">成績リセット</button>
+          <div class="tq-feedback is-idle" id="tq-feedback" aria-live="polite">
+            <div class="tq-feedback-text">
+              <strong id="tq-fb-title">この音符をクリックして答えてください</strong>
+              <span id="tq-fb-detail"></span>
+            </div>
+            <div class="tq-fb-actions" id="tq-fb-actions" hidden>
+              <button type="button" class="minimal-btn" id="tq-replay-btn">♪ もう一度聴く</button>
+              <button type="button" class="minimal-btn active" id="tq-next-btn">次の問題へ →</button>
+            </div>
           </div>
-        </div>
 
-        <div class="tq-answer-section" id="tq-choices"></div>
-
-        <div class="tq-feedback" id="tq-feedback">
-          <div class="tq-feedback-text">
-            <strong id="tq-fb-title"></strong>
-            <span id="tq-fb-detail"></span>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="minimal-btn" id="tq-replay-btn">♪ もう一度聴く</button>
-            <button type="button" class="minimal-btn active" id="tq-next-btn">次の問題へ →</button>
-          </div>
-        </div>
-
-        <div class="tq-tips">
-          <strong>覚え方・反射トレのコツ：</strong>
-          ト音記号の中心は<strong>第2線（ソ / G4）</strong>。線は下から <strong>ミ・ソ・シ・レ・ファ</strong>、間は <strong>ファ・ラ・ド・ミ（FACE）</strong>。
-          まずは「制限なし」で位置をつかみ、慣れてきたら <strong>5秒 → 3秒 → 2秒 ＋ 自動次問</strong> へ進むと譜読みの反応が一気に速くなります。
+          <div class="tq-answer-section" id="tq-choices"></div>
         </div>
       </div>
 
-      <div class="step-nav">
+      <div class="step-nav tq-footer-links">
         <a href="article-2.html">← 「初心者のための譜面の読み方」へ</a>
         <a href="course-basics.html">完全ゼロからの入門コース →</a>
       </div>
@@ -525,6 +685,7 @@
       let labelMode = 'both';
       let accMode = 'natural';
       let timeLimitSec = 0;
+      let isPlaying = false;
       let currentNote = null;
       let lastNoteId = null;
       let answered = false;
@@ -536,9 +697,49 @@
       let autoNextHandle = null;
       let deadlineMs = 0;
 
+      const setupView = document.getElementById('tq-setup-view');
+      const playView = document.getElementById('tq-play-view');
+      const feedbackEl = document.getElementById('tq-feedback');
+      const fbTitleEl = document.getElementById('tq-fb-title');
+      const fbDetailEl = document.getElementById('tq-fb-detail');
+      const fbActionsEl = document.getElementById('tq-fb-actions');
+
       try {
         bestStreak = Number(localStorage.getItem(BEST_KEY) || 0) || 0;
       } catch (e) {}
+
+      function updateSetupSummary() {
+        const accLabel = accMode === 'natural' ? '白鍵のみ' : accMode === 'sharp' ? '♯あり' : accMode === 'flat' ? '♭あり' : '♯・♭両方';
+        const timeLabel = timeLimitSec > 0 ? `制限 ${timeLimitSec}秒` : '制限なし';
+        document.getElementById('tq-setup-summary').textContent = `${RANGES[rangeKey].label} ／ ${accLabel} ／ ${timeLabel}`;
+        document.getElementById('tq-setup-best').textContent = String(bestStreak);
+      }
+
+      function setFeedbackIdle() {
+        feedbackEl.className = 'tq-feedback is-idle';
+        fbTitleEl.textContent = 'この音符をクリックして答えてください';
+        fbTitleEl.style.color = '';
+        fbDetailEl.textContent = '';
+        fbActionsEl.hidden = true;
+      }
+
+      function startSession() {
+        isPlaying = true;
+        setupView.hidden = true;
+        playView.hidden = false;
+        pickQuestion();
+        playView.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function backToSetup() {
+        isPlaying = false;
+        clearTimers();
+        currentNote = null;
+        answered = false;
+        playView.hidden = true;
+        setupView.hidden = false;
+        updateSetupSummary();
+      }
 
       function clearTimers() {
         if (timerHandle) {
@@ -686,36 +887,30 @@
         const container = document.getElementById('tq-choices');
         container.innerHTML = '';
 
+        function appendRow(labelText, items, colsClass, isAcc) {
+          const row = document.createElement('div');
+          row.className = 'tq-answer-row';
+          if (labelText) {
+            const lbl = document.createElement('div');
+            lbl.className = 'tq-answer-row-label';
+            lbl.textContent = labelText;
+            row.appendChild(lbl);
+          }
+          const grid = document.createElement('div');
+          grid.className = 'tq-answer-grid' + (colsClass ? ' ' + colsClass : '');
+          items.forEach(item => grid.appendChild(makeBtn(item, isAcc)));
+          row.appendChild(grid);
+          container.appendChild(row);
+        }
+
+        const showRowLabels = accMode !== 'natural';
         if (accMode === 'sharp' || accMode === 'both') {
-          if (accMode === 'both') {
-            const lbl = document.createElement('div');
-            lbl.className = 'tq-answer-row-label';
-            lbl.textContent = '♯（シャープ）';
-            container.appendChild(lbl);
-          }
-          const gSharp = document.createElement('div');
-          gSharp.className = 'tq-answer-grid cols-5';
-          SHARPS.forEach(s => gSharp.appendChild(makeBtn(s, true)));
-          container.appendChild(gSharp);
+          appendRow('♯', SHARPS, 'cols-5', true);
         }
-
         if (accMode === 'flat' || accMode === 'both') {
-          if (accMode === 'both') {
-            const lbl = document.createElement('div');
-            lbl.className = 'tq-answer-row-label';
-            lbl.textContent = '♭（フラット）';
-            container.appendChild(lbl);
-          }
-          const gFlat = document.createElement('div');
-          gFlat.className = 'tq-answer-grid cols-5';
-          FLATS.forEach(f => gFlat.appendChild(makeBtn(f, true)));
-          container.appendChild(gFlat);
+          appendRow('♭', FLATS, 'cols-5', true);
         }
-
-        const gNat = document.createElement('div');
-        gNat.className = 'tq-answer-grid';
-        NATURALS.forEach(n => gNat.appendChild(makeBtn(n, false)));
-        container.appendChild(gNat);
+        appendRow(showRowLabels ? '♮' : '', NATURALS, '', false);
       }
 
       function refreshButtonLabels() {
@@ -764,20 +959,21 @@
         updateStats();
         playPianoTone(currentNote.freq);
 
-        const fbTitle = document.getElementById('tq-fb-title');
-        const fbDetail = document.getElementById('tq-fb-detail');
         if (isTimeout) {
-          fbTitle.textContent = `タイムアップ！ 正解は「${currentNote.doremi}（${currentNote.alpha}${currentNote.oct}）」`;
-          fbTitle.style.color = '#b91c1c';
+          feedbackEl.className = 'tq-feedback is-ng';
+          fbTitleEl.textContent = `タイムアップ！ 正解は「${currentNote.doremi}（${currentNote.alpha}${currentNote.oct}）」`;
+          fbTitleEl.style.color = '#b91c1c';
         } else if (isCorrect) {
-          fbTitle.textContent = `正解！ ${currentNote.doremi}（${currentNote.alpha}${currentNote.oct}）`;
-          fbTitle.style.color = '#047857';
+          feedbackEl.className = 'tq-feedback is-ok';
+          fbTitleEl.textContent = `正解！ ${currentNote.doremi}（${currentNote.alpha}${currentNote.oct}）`;
+          fbTitleEl.style.color = '#047857';
         } else {
-          fbTitle.textContent = `おしい！ 正解は「${currentNote.doremi}（${currentNote.alpha}${currentNote.oct}）」`;
-          fbTitle.style.color = '#b91c1c';
+          feedbackEl.className = 'tq-feedback is-ng';
+          fbTitleEl.textContent = `おしい！ 正解は「${currentNote.doremi}（${currentNote.alpha}${currentNote.oct}）」`;
+          fbTitleEl.style.color = '#b91c1c';
         }
-        fbDetail.textContent = `位置：${currentNote.pos}`;
-        document.getElementById('tq-feedback').classList.add('show');
+        fbDetailEl.textContent = `位置：${currentNote.pos}`;
+        fbActionsEl.hidden = false;
 
         if (isCorrect && document.getElementById('tq-auto-next').checked) {
           autoNextHandle = setTimeout(pickQuestion, 520);
@@ -797,7 +993,7 @@
       function pickQuestion() {
         clearTimers();
         answered = false;
-        document.getElementById('tq-feedback').classList.remove('show');
+        setFeedbackIdle();
         const pool = buildPool();
         let next = pool[Math.floor(Math.random() * pool.length)];
         if (pool.length > 1) {
@@ -820,7 +1016,8 @@
           document.querySelectorAll('.tq-chip[data-range]').forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
           rangeKey = chip.dataset.range;
-          pickQuestion();
+          updateSetupSummary();
+          if (isPlaying) pickQuestion();
         });
       });
 
@@ -829,7 +1026,7 @@
           document.querySelectorAll('.tq-chip[data-label]').forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
           labelMode = chip.dataset.label;
-          refreshButtonLabels();
+          if (isPlaying) refreshButtonLabels();
         });
       });
 
@@ -838,7 +1035,8 @@
           document.querySelectorAll('.tq-chip[data-acc]').forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
           accMode = chip.dataset.acc;
-          pickQuestion();
+          updateSetupSummary();
+          if (isPlaying) pickQuestion();
         });
       });
 
@@ -847,10 +1045,13 @@
           document.querySelectorAll('.tq-chip[data-time]').forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
           timeLimitSec = Number(chip.dataset.time) || 0;
-          pickQuestion();
+          updateSetupSummary();
+          if (isPlaying) pickQuestion();
         });
       });
 
+      document.getElementById('tq-start-btn').addEventListener('click', startSession);
+      document.getElementById('tq-back-btn').addEventListener('click', backToSetup);
       document.getElementById('tq-hint-play-btn').addEventListener('click', () => {
         if (currentNote) playPianoTone(currentNote.freq);
       });
@@ -863,10 +1064,24 @@
         correctCount = 0;
         streak = 0;
         updateStats();
-        pickQuestion();
+        if (isPlaying) pickQuestion();
       });
 
-      pickQuestion();
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON')) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          if (!isPlaying) {
+            e.preventDefault();
+            startSession();
+          } else if (answered) {
+            e.preventDefault();
+            pickQuestion();
+          }
+        }
+      });
+
+      updateSetupSummary();
+      updateStats();
     })();
   </script>
 </body>
