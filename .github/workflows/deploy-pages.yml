@@ -34,6 +34,11 @@ jobs:
               cp "$f" _site/
             fi
           done
+          for f in CNAME robots.txt sitemap.xml ads.txt; do
+            if [ -f "$f" ]; then
+              cp "$f" _site/
+            fi
+          done
           cp -r css js images scores audio _site/
 
       - name: Setup Pages

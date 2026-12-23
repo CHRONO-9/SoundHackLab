@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chrono-9.github.io/oto-toki/sitemap.xml
+Sitemap: https://oto-toki.com/sitemap.xml
